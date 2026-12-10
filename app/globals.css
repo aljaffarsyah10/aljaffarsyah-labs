@@ -141,18 +141,49 @@
   }
 }
 
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Flowing abstract background line animations */
+.bg-line-flow {
+  stroke-dasharray: 240 1600;
+  stroke-dashoffset: 1840;
+  animation: lineFlow 14s linear infinite;
 }
 
-.dark .grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+.bg-line-flow-delayed {
+  stroke-dasharray: 200 1640;
+  stroke-dashoffset: 1840;
+  animation: lineFlow 18s linear infinite -6s;
+}
+
+.bg-line-flow-slow {
+  stroke-dasharray: 280 1560;
+  stroke-dashoffset: 1840;
+  animation: lineFlow 22s linear infinite -11s;
+}
+
+@keyframes lineFlow {
+  0% {
+    stroke-dashoffset: 1840;
+  }
+  100% {
+    stroke-dashoffset: -1840;
+  }
+}
+
+.bg-orb-drift {
+  animation: orbDrift 20s ease-in-out infinite alternate;
+}
+
+.bg-orb-drift-reverse {
+  animation: orbDrift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes orbDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(32px, -24px, 0) scale(1.06);
+  }
 }
 
 .glass-card {
@@ -286,7 +317,12 @@
 
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .bg-line-flow,
+  .bg-line-flow-delayed,
+  .bg-line-flow-slow,
+  .bg-orb-drift,
+  .bg-orb-drift-reverse {
     animation: none;
   }
 

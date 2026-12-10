@@ -48,10 +48,6 @@ export default function HomePage() {
 
   return (
     <div className="relative overflow-hidden pt-20">
-      <div className="fixed inset-0 grid-bg pointer-events-none -z-10" />
-      <div className="fixed top-0 left-[18%] h-[520px] w-[520px] blur-[130px] glow-accent pointer-events-none -z-10 opacity-80" />
-      <div className="fixed top-1/3 right-[12%] h-[420px] w-[420px] blur-[120px] glow-secondary pointer-events-none -z-10 opacity-80" />
-
       {/* Hero Section */}
       <section className="min-h-[85vh] flex items-center px-6 py-20 sm:px-8">
         <div className="mx-auto w-full max-w-5xl space-y-8">

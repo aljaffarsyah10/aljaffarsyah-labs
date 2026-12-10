@@ -4,9 +4,6 @@ import { ArrowLeft, Compass } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="relative min-h-[80vh] flex items-center justify-center px-6 py-24 sm:px-8 overflow-hidden">
-      <div className="fixed inset-0 grid-bg pointer-events-none -z-10" />
-      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 h-[450px] w-[450px] blur-[120px] glow-accent pointer-events-none -z-10" />
-
       <div className="glass-card max-w-lg w-full rounded-3xl border border-border p-10 sm:p-14 text-center space-y-8">
         <div className="mx-auto inline-flex p-4 rounded-2xl bg-indigo-500/10 dark:bg-sky-400/10 border border-indigo-500/20 dark:border-sky-400/20 text-indigo-600 dark:text-sky-300">
           <Compass className="h-8 w-8" />

@@ -29,10 +29,6 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="relative min-h-screen pt-28 pb-20 overflow-hidden">
-      <div className="fixed inset-0 grid-bg pointer-events-none -z-10" />
-      <div className="fixed top-0 right-[20%] h-[500px] w-[500px] blur-[120px] glow-accent pointer-events-none -z-10" />
-      <div className="fixed bottom-0 left-[15%] h-[400px] w-[400px] blur-[120px] glow-secondary pointer-events-none -z-10" />
-
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 space-y-16">
         {/* Header */}
         <section className="space-y-4 max-w-2xl">

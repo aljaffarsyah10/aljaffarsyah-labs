@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { ScrollToTop } from "@/components/shared/ScrollToTop";
+import { AnimatedLinesBackground } from "@/components/shared/AnimatedLinesBackground";
 import { getPublishedProjects } from "@/lib/projects";
 
 const inter = Inter({
@@ -111,6 +112,7 @@ export default function RootLayout({
             Skip to main content
           </a>
           <Navbar projects={paletteProjects} />
+          <AnimatedLinesBackground />
           <main id="main-content" className="flex-1">
             {children}
           </main>

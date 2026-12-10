@@ -144,9 +144,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           __html: JSON.stringify(breadcrumbStructuredData),
         }}
       />
-      <div className="fixed inset-0 grid-bg pointer-events-none -z-10" />
-      <div className="fixed top-0 left-[20%] h-[500px] w-[500px] blur-[120px] glow-accent pointer-events-none -z-10" />
-      <div className="fixed bottom-0 right-[15%] h-[400px] w-[400px] blur-[120px] glow-secondary pointer-events-none -z-10" />
 
       {/* Back button & Breadcrumb */}
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 pb-8 space-y-4">
