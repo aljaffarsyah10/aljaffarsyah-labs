@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Terminal, Zap, Shield, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Terminal, Zap, Shield, Sparkles } from "lucide-react";
 import { getFeaturedProjects, getPublishedProjects } from "@/lib/projects";
+import { ProjectCard } from "@/components/project/ProjectCard";
 
 export const metadata: Metadata = {
   title: "Aljaffarsyah Labs | Software & SaaS Portfolio",
@@ -131,55 +131,12 @@ export default function HomePage() {
 
           {/* Featured Grid */}
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {featuredProjects.map((project) => (
-              <Link
+            {featuredProjects.map((project, index) => (
+              <ProjectCard
                 key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="group glass-card flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 p-5 shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
-              >
-                <div className="space-y-4">
-                  {/* Thumbnail Cover */}
-                  {project.heroImage?.src && (
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/40">
-                      <Image
-                        src={project.heroImage.src}
-                        alt={project.heroImage.alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute top-3 left-3">
-                        <span className="rounded-full bg-black/80 backdrop-blur-md px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-slate-200 border border-white/10 shadow-sm">
-                          {project.category}
-                        </span>
-                      </div>
-                      <div className="absolute top-3 right-3 rounded-full bg-black/70 backdrop-blur-md p-1.5 text-slate-300 opacity-0 group-hover:opacity-100 transition-all border border-white/10">
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </div>
-                    </div>
-                  )}
-
-                  <div>
-                    <h3 className="text-xl font-bold text-white group-hover:text-slate-100 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300 line-clamp-3">
-                      {project.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-1.5">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] font-medium text-slate-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </Link>
+                project={project}
+                priority={index < 3}
+              />
             ))}
           </div>
         </div>

@@ -1,12 +1,11 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight, Search, X, Sparkles } from "lucide-react";
+import { Search, X, Sparkles } from "lucide-react";
 import type { Project, ProjectCategory } from "@/types/project";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { ProjectCard } from "@/components/project/ProjectCard";
 
 const categories: ("All" | ProjectCategory)[] = [
   "All",
@@ -131,66 +130,12 @@ export function ProjectsCatalogClient({
       {/* Projects Grid or Empty State */}
       {filteredProjects.length > 0 ? (
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => (
-            <article
+          {filteredProjects.map((project, index) => (
+            <ProjectCard
               key={project.slug}
-              className="group glass-card flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 p-5 shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-white/25 focus-within:border-white/30"
-            >
-              <div className="space-y-4">
-                {/* Thumbnail Cover */}
-                {project.heroImage?.src && (
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/40">
-                    <Image
-                      src={project.heroImage.src}
-                      alt={project.heroImage.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="rounded-full bg-black/80 backdrop-blur-md px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-slate-200 border border-white/10 shadow-sm">
-                        {project.category}
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <h2 className="text-xl font-bold text-white group-hover:text-slate-100 transition-colors">
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 rounded"
-                    >
-                      {project.title}
-                    </Link>
-                  </h2>
-
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300 line-clamp-3 font-normal">
-                    {project.description}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] font-medium text-slate-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <Link
-                  href={`/projects/${project.slug}`}
-                  aria-label={`Explore ${project.title} case study`}
-                  className="rounded-full p-2 text-slate-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
-                >
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </article>
+              project={project}
+              priority={index < 3}
+            />
           ))}
         </div>
       ) : (
