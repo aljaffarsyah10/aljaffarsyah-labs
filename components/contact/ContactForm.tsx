@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, AlertCircle, Loader2, Send, Sparkles } from "lucide-react";
+import { CheckCircle2, AlertCircle, Loader2, Send, Sparkles, RotateCcw } from "lucide-react";
 import {
   submitContactInquiry,
   type ContactActionResult,
@@ -211,16 +211,35 @@ export function ContactForm() {
   const nameError = result?.fieldErrors?.name?.[0];
   const emailError = result?.fieldErrors?.email?.[0];
   const messageError = result?.fieldErrors?.message?.[0];
+  const hasDraftContent = Boolean(draft.name || draft.email || draft.message);
 
   return (
     <div className="glass-card rounded-3xl border border-border p-8 sm:p-10 space-y-6">
-      <div className="border-b border-border pb-4">
-        <h2 className="text-xl font-semibold text-foreground">
-          Project Inquiry
-        </h2>
-        <p className="text-xs text-muted-foreground mt-1">
-          Share your project scope or questions below.
-        </p>
+      <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
+        <div>
+          <h2 className="text-xl font-semibold text-foreground">
+            Project Inquiry
+          </h2>
+          <p className="text-xs text-muted-foreground mt-1">
+            Share your project scope or questions below.
+          </p>
+        </div>
+        {hasDraftContent && (
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={() => {
+              clearDraft();
+              setSelectedTopic(null);
+              setResult(null);
+            }}
+            aria-label="Clear saved form draft"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1 font-mono text-[11px] text-muted-foreground transition hover:text-foreground hover:border-rose-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <RotateCcw className="h-3 w-3" />
+            <span>Clear Draft</span>
+          </button>
+        )}
       </div>
 
       {projectParam && (
@@ -362,9 +381,11 @@ export function ContactForm() {
             </label>
             <span
               className={`font-mono text-[11px] ${
-                message.length > 2700
-                  ? "text-amber-600 dark:text-amber-400"
-                  : "text-muted-foreground"
+                message.length >= MAX_MESSAGE_LENGTH
+                  ? "text-rose-600 dark:text-rose-400 font-semibold"
+                  : message.length > 2700
+                    ? "text-amber-600 dark:text-amber-400"
+                    : "text-muted-foreground"
               }`}
             >
               {message.length} / {MAX_MESSAGE_LENGTH}

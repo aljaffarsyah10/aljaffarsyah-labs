@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (18/18 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (19/19 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -134,6 +134,12 @@
 - [x] **Removable Active-Filter Chips pada Katalog (`/projects`)**
   - File terkait: `components/project/ProjectsCatalogClient.tsx`
   - Tampilkan chip filter aktif yang dapat dihapus satu per satu (`Query: "..." ×`, `Category: ... ×`, `Featured Only ×`) di baris ringkasan hasil `/projects` sehingga pengguna bisa melepas filter tertentu tanpa me-reset semuanya.
+- [x] **Tombol `Clear Draft` & Indikator Batas Karakter Berwarna pada `ContactForm`**
+  - File terkait: `components/contact/ContactForm.tsx`
+  - Tambahkan tombol `Clear Draft` (muncul saat ada isi form/draf) untuk mengosongkan input dan `sessionStorage` dalam satu klik, serta beri warna peringatan pada penghitung karakter saat mendekati atau melewati batas `3000` karakter.
+- [x] **Indikator Jumlah Screenshot (`+N views`) pada `ProjectCard`**
+  - File terkait: `components/project/ProjectCard.tsx`
+  - Tampilkan badge ringkas jumlah tampilan/screenshot pada `ProjectCard` untuk proyek yang memiliki multi-screenshot `gallery` agar studi kasus dengan galeri visual lebih menonjol di katalog.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -220,3 +226,6 @@
 - [x] **Bounded Map & Stale-Entry Pruning pada Rate Limiter (`lib/rate-limit.ts`)**
   - File terkait: `lib/rate-limit.ts`, `tests/portfolio.test.ts`
   - Tambahkan pembersihan otomatis entri kedaluwarsa dan batas kapasitas `Map` pada `lib/rate-limit.ts` agar penggunaan memori tetap terkendali pada proses jangka panjang, serta tambahkan skenario uji di `tests/portfolio.test.ts`.
+- [x] **Pengujian `generateStaticParams()` & `generateMetadata()` Detail Proyek di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi `generateStaticParams()` menghasilkan 16 slug dan `generateMetadata()` mengembalikan canonical URL, judul OG, serta fallback `"Project Not Found"` untuk slug tidak valid.

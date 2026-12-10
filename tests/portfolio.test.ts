@@ -20,6 +20,10 @@ import { GET as getFeedXml } from "../app/feed.xml/route";
 import { GET as getHealth } from "../app/api/health/route";
 import manifest from "../app/manifest";
 import nextConfig from "../next.config";
+import {
+  generateStaticParams as generateProjectStaticParams,
+  generateMetadata as generateProjectMetadata,
+} from "../app/projects/[slug]/page";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -320,6 +324,33 @@ export async function runEndToEndVerification() {
     const invalid = getProjectBySlug("non-existent-case-study");
     assert(invalid === undefined, "Invalid slug must resolve to undefined (triggers 404 notFound)");
     return `All ${slugs.length} unique published slugs resolve with complete case studies; invalid slug returns undefined`;
+  });
+
+  // 5a-bis. Project Detail SSG Params & Metadata
+  await recordTest("Project Detail SSG Params & Metadata", "Routing & SEO", async () => {
+    const staticParams = generateProjectStaticParams();
+    assert(staticParams.length === 16, `Expected 16 static params, got ${staticParams.length}`);
+    const firstSlug = staticParams[0].slug;
+    const validMeta = await generateProjectMetadata({
+      params: Promise.resolve({ slug: firstSlug }),
+    });
+    assert(
+      validMeta.alternates?.canonical === `/projects/${firstSlug}`,
+      `Expected canonical /projects/${firstSlug}, got ${String(validMeta.alternates?.canonical)}`
+    );
+    assert(
+      typeof validMeta.openGraph?.title === "string" &&
+        validMeta.openGraph.title.includes("Aljaffarsyah Labs"),
+      "Valid project metadata must include Aljaffarsyah Labs OG title"
+    );
+    const missingMeta = await generateProjectMetadata({
+      params: Promise.resolve({ slug: "non-existent-case-study" }),
+    });
+    assert(
+      missingMeta.title === "Project Not Found",
+      `Expected "Project Not Found" fallback title, got ${String(missingMeta.title)}`
+    );
+    return `Verified ${staticParams.length} static params, canonical OG metadata, and 404 metadata fallback`;
   });
 
   // 5b. PublicProjectCategory Coverage & Validity

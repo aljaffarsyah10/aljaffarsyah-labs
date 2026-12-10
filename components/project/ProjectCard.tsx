@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Images, Sparkles } from "lucide-react";
 import type { Project } from "@/types/project";
 import { TechBadge } from "@/components/project/TechBadge";
 
@@ -10,6 +10,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const summary = project.description || project.tagline || "";
+  const galleryCount = project.gallery?.length ?? 0;
 
   return (
     <Link
@@ -49,6 +50,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <div className="absolute top-3 right-3 rounded-full border border-white/15 bg-slate-950/75 p-1.5 text-slate-200 opacity-0 transition-all group-hover:opacity-100 backdrop-blur-md">
             <ArrowUpRight className="h-3.5 w-3.5" />
           </div>
+
+          {galleryCount > 0 && (
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] text-slate-100 shadow-sm backdrop-blur-md">
+              <Images className="h-3 w-3" />+{galleryCount}{" "}
+              {galleryCount === 1 ? "view" : "views"}
+            </span>
+          )}
         </div>
 
         <div>
