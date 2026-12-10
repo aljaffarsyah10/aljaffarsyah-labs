@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, Images, Sparkles } from "lucide-react";
 import type { Project } from "@/types/project";
 import { TechBadge } from "@/components/project/TechBadge";
+import { ProjectCardImage } from "@/components/project/ProjectCardImage";
 
 interface ProjectCardProps {
   project: Project;
@@ -19,19 +19,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
     >
       <div className="space-y-4">
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-slate-900/95 dark:bg-zinc-950">
-          {project.heroImage?.src ? (
-            <Image
-              src={project.heroImage.src}
-              alt={project.heroImage.alt}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center font-mono text-xs uppercase tracking-wider text-slate-400">
-              No Preview
-            </div>
-          )}
+          <ProjectCardImage
+            src={project.heroImage?.src}
+            alt={project.heroImage?.alt || project.title}
+          />
 
           <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 pr-12">
             <span className="rounded-full border border-white/15 bg-slate-950/80 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-slate-100 shadow-sm backdrop-blur-md">

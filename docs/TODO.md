@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (22/22 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (23/23 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -164,6 +164,12 @@
 - [x] **Deep-Link Slide Awal (`?slide=<slug>`) pada `ProjectCarousel` & `ProjectsCatalogClient`**
   - File terkait: `components/project/ProjectCarousel.tsx`, `components/project/ProjectsCatalogClient.tsx`
   - Dukung parameter URL `?slide=<slug>` untuk langsung membuka slide proyek tertentu saat mengakses `/projects?view=carousel&slide=...` dan perbarui query `slide` secara ringan saat pengguna berpindah slide secara manual.
+- [x] **Shortcut `Space`/`P` Play-Pause & Tombol `Copy Slide Link` pada `ProjectCarousel`**
+  - File terkait: `components/project/ProjectCarousel.tsx`
+  - Dukung tombol `p` / `Space` (saat fokus di container carousel) untuk toggle Play/Pause auto-advance, serta tambahkan tombol `Copy Slide Link` untuk menyalin URL `?view=carousel&slide=<slug>` langsung ke clipboard.
+- [x] **Graceful Image Error Fallback pada `ProjectCard`**
+  - File terkait: `components/project/ProjectCard.tsx`, `components/project/ProjectCardImage.tsx`
+  - Pisahkan komponen client ringan `ProjectCardImage` dengan handler `onError` agar kartu proyek di halaman utama dan katalog `/projects` menampilkan fallback rapi bila thumbnail gagal dimuat.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -262,3 +268,6 @@
 - [x] **Verifikasi Canonical URL & Carousel Integration di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memvalidasi konsistensi URL kanonis antara `sitemap.ts`, `feed.xml`, dan `projects.json`, serta memastikan `ProjectCarousel` dan mode `?view=carousel` terintegrasi di `ProjectsCatalogClient`.
+- [x] **Unit Tests untuk `trapDialogFocus` (`lib/focus-trap.ts`) & `cn` (`lib/utils.ts`) di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan pengujian perilaku `trapDialogFocus` (wrap `Tab` / `Shift+Tab`, mengabaikan tombol non-Tab, aman terhadap container `null`) dan utilitas `cn` di `tests/portfolio.test.ts`.

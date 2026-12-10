@@ -7,8 +7,10 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Check,
   CheckCircle2,
   ImageOff,
+  Link2,
   Pause,
   Play,
   Star,
@@ -39,6 +41,7 @@ export function ProjectCarousel({
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
+  const [copiedSlide, setCopiedSlide] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const total = projects.length;
@@ -56,6 +59,17 @@ export function ProjectCarousel({
 
   const goPrev = () => goTo(activeIndex - 1);
   const goNext = () => goTo(activeIndex + 1);
+
+  const handleCopySlideLink = async () => {
+    try {
+      const url = `${window.location.origin}/projects?view=carousel&slide=${encodeURIComponent(activeProject.slug)}`;
+      await navigator.clipboard.writeText(url);
+      setCopiedSlide(true);
+      window.setTimeout(() => setCopiedSlide(false), 2000);
+    } catch {
+      setCopiedSlide(false);
+    }
+  };
 
   const isAutoAdvancing = isPlaying && !isHovered && !isFocused && total > 1;
 
@@ -107,6 +121,17 @@ export function ProjectCarousel({
         } else if (e.key === "End") {
           e.preventDefault();
           goTo(total - 1);
+        } else if (
+          e.key.toLowerCase() === "p" &&
+          !e.ctrlKey &&
+          !e.metaKey &&
+          !e.altKey
+        ) {
+          e.preventDefault();
+          setIsPlaying((prev) => !prev);
+        } else if (e.key === " " && e.target === e.currentTarget) {
+          e.preventDefault();
+          setIsPlaying((prev) => !prev);
         }
       }}
       onTouchStart={(e) => {
@@ -150,6 +175,25 @@ export function ProjectCarousel({
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleCopySlideLink}
+            aria-label={`Copy direct link to slide ${activeProject.title}`}
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card/80 px-3.5 font-mono text-xs text-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {copiedSlide ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
+                <span className="hidden sm:inline">Copied</span>
+              </>
+            ) : (
+              <>
+                <Link2 className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Copy Slide Link</span>
+              </>
+            )}
+          </button>
+
           {total > 1 && (
             <button
               type="button"

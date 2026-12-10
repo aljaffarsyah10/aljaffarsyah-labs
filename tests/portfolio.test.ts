@@ -29,6 +29,8 @@ import ErrorBoundary from "../app/error";
 import GlobalErrorBoundary from "../app/global-error";
 import NotFoundPage from "../app/not-found";
 import { ProjectCarousel } from "../components/project/ProjectCarousel";
+import { trapDialogFocus } from "../lib/focus-trap";
+import { cn } from "../lib/utils";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -518,6 +520,77 @@ export async function runEndToEndVerification() {
     const size = getRateLimitStoreSize();
     assert(size <= maxEntries, `Expected rate limit store size <= ${maxEntries}, got ${size}`);
     return `Store capacity bounded at ${size}/${maxEntries} entries after inserting 5 distinct identifiers`;
+  });
+
+  // 9. Focus Trap & ClassName Utility
+  await recordTest("Focus Trap & ClassName Utility", "Accessibility & Utilities", () => {
+    const merged = cn("px-2 py-1", "px-4", false && "hidden");
+    assert(merged === "py-1 px-4", `Expected "py-1 px-4", got "${merged}"`);
+
+    let prevented = false;
+    const baseEvent = {
+      key: "Escape",
+      shiftKey: false,
+      preventDefault: () => {
+        prevented = true;
+      },
+    } as unknown as KeyboardEvent;
+    trapDialogFocus(baseEvent, null);
+    assert(!prevented, "trapDialogFocus must ignore non-Tab keys and null container");
+
+    let focusedTarget = "";
+    const firstEl = {
+      offsetParent: {},
+      focus: () => {
+        focusedTarget = "first";
+      },
+    } as unknown as HTMLElement;
+    const lastEl = {
+      offsetParent: {},
+      focus: () => {
+        focusedTarget = "last";
+      },
+    } as unknown as HTMLElement;
+
+    const mockContainer = {
+      querySelectorAll: () => [firstEl, lastEl],
+      contains: () => true,
+    } as unknown as HTMLElement;
+
+    const prevDocument = (globalThis as { document?: Document }).document;
+    try {
+      (globalThis as { document: unknown }).document = { activeElement: lastEl };
+      prevented = false;
+      trapDialogFocus(
+        {
+          key: "Tab",
+          shiftKey: false,
+          preventDefault: () => {
+            prevented = true;
+          },
+        } as unknown as KeyboardEvent,
+        mockContainer
+      );
+      assert(prevented && focusedTarget === "first", "Tab on last element must wrap focus to first");
+
+      (globalThis as { document: unknown }).document = { activeElement: firstEl };
+      prevented = false;
+      trapDialogFocus(
+        {
+          key: "Tab",
+          shiftKey: true,
+          preventDefault: () => {
+            prevented = true;
+          },
+        } as unknown as KeyboardEvent,
+        mockContainer
+      );
+      assert(prevented && focusedTarget === "last", "Shift+Tab on first element must wrap focus to last");
+    } finally {
+      (globalThis as { document?: Document }).document = prevDocument;
+    }
+
+    return "Verified cn() Tailwind merge and trapDialogFocus Tab/Shift+Tab wrapping";
   });
 
   // Print Summary Table
