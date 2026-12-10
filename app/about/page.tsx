@@ -102,9 +102,28 @@ const techStackGroups = [
 
 export default function AboutPage() {
   const publishedProjects = getPublishedProjects();
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aljaffarsyah.com";
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    name: "About | Aljaffarsyah Labs",
+    description:
+      "Engineering philosophy, shipped product domains, and core technologies behind Aljaffarsyah Labs.",
+    url: `${siteUrl}/about`,
+    mainEntity: {
+      "@type": "Person",
+      name: "Aljaffarsyah",
+      url: siteUrl,
+      jobTitle: "Software & SaaS Engineer",
+    },
+  };
 
   return (
     <div className="relative min-h-screen pt-28 pb-20 overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <div className="fixed inset-0 grid-bg pointer-events-none -z-10" />
       <div className="fixed top-0 left-[20%] h-[500px] w-[500px] blur-[120px] glow-accent pointer-events-none -z-10" />
       <div className="fixed bottom-0 right-[15%] h-[400px] w-[400px] blur-[120px] glow-secondary pointer-events-none -z-10" />
@@ -193,7 +212,13 @@ export default function AboutPage() {
                       </span>
                     </div>
                     <h3 className="text-lg font-bold text-foreground">
-                      {domain.category}
+                      <Link
+                        href={`/projects?category=${encodeURIComponent(domain.category)}`}
+                        className="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                      >
+                        <span>{domain.category}</span>
+                        <ArrowRight className="h-4 w-4 opacity-70" />
+                      </Link>
                     </h3>
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       {domain.summary}

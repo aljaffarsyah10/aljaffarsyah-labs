@@ -275,7 +275,11 @@ export function ProjectsCatalogClient({
       </div>
 
       {/* Results Count Banner */}
-      <div className="flex items-center justify-between text-xs tracking-wide text-muted-foreground px-2 font-medium">
+      <div
+        aria-live="polite"
+        aria-atomic="true"
+        className="flex items-center justify-between text-xs tracking-wide text-muted-foreground px-2 font-medium"
+      >
         <span>
           Showing <strong className="text-foreground">{filteredProjects.length}</strong> of{" "}
           {initialProjects.length} projects

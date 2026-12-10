@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import {
   getAllPublishedProjectSlugs,
   getProjectBySlug,
@@ -96,18 +96,99 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     },
   };
 
+  const breadcrumbStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Projects",
+        item: `${siteUrl}/projects`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.category,
+        item: `${siteUrl}/projects?category=${encodeURIComponent(project.category)}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: project.title,
+        item: `${siteUrl}/projects/${project.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="relative min-h-screen pt-28 pb-24 overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbStructuredData),
+        }}
+      />
       <div className="fixed inset-0 grid-bg pointer-events-none -z-10" />
       <div className="fixed top-0 left-[20%] h-[500px] w-[500px] blur-[120px] glow-accent pointer-events-none -z-10" />
       <div className="fixed bottom-0 right-[15%] h-[400px] w-[400px] blur-[120px] glow-secondary pointer-events-none -z-10" />
 
       {/* Back button & Breadcrumb */}
-      <div className="mx-auto max-w-[1200px] px-6 sm:px-8 pb-8">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-8 pb-8 space-y-4">
+        <nav aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-muted-foreground">
+            <li>
+              <Link
+                href="/"
+                className="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+              >
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="h-3.5 w-3.5" />
+            </li>
+            <li>
+              <Link
+                href="/projects"
+                className="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+              >
+                Projects
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="h-3.5 w-3.5" />
+            </li>
+            <li>
+              <Link
+                href={`/projects?category=${encodeURIComponent(project.category)}`}
+                className="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+              >
+                {project.category}
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="h-3.5 w-3.5" />
+            </li>
+            <li
+              aria-current="page"
+              className="text-foreground font-medium truncate max-w-[220px] sm:max-w-none"
+            >
+              {project.title}
+            </li>
+          </ol>
+        </nav>
+
         <Link
           href="/projects"
           className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
@@ -265,7 +346,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {group.items.map((item) => (
-                      <TechBadge key={item} label={item} />
+                      <TechBadge
+                        key={item}
+                        label={item}
+                        href={`/projects?q=${encodeURIComponent(item)}`}
+                      />
                     ))}
                   </div>
                 </div>

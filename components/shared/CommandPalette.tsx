@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
@@ -42,19 +42,24 @@ export function CommandPalette({
   const { resolvedTheme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen((prev) => !prev);
-      } else if (e.key === "Escape") {
-        setOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    if (open) {
+      wasOpenRef.current = true;
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = previousOverflow;
+      };
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      triggerRef.current?.focus();
+    }
+  }, [open]);
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -73,17 +78,82 @@ export function CommandPalette({
     return pageItems.filter((item) => item.label.toLowerCase().includes(q));
   }, [query]);
 
+  const totalItems = 1 + filteredPages.length + filteredProjects.length;
+  const safeActiveIndex =
+    totalItems > 0 ? Math.min(activeIndex, totalItems - 1) : 0;
+
   const navigateTo = (href: string) => {
     setOpen(false);
     setQuery("");
+    setActiveIndex(0);
     router.push(href);
   };
+
+  const executeItemAtIndex = (index: number) => {
+    if (index === 0) {
+      setTheme(resolvedTheme === "dark" ? "light" : "dark");
+      setOpen(false);
+      return;
+    }
+    const pageIndex = index - 1;
+    if (pageIndex >= 0 && pageIndex < filteredPages.length) {
+      navigateTo(filteredPages[pageIndex].href);
+      return;
+    }
+    const projectIndex = pageIndex - filteredPages.length;
+    if (projectIndex >= 0 && projectIndex < filteredProjects.length) {
+      navigateTo(`/projects/${filteredProjects[projectIndex].slug}`);
+    }
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen((prev) => {
+          if (!prev) setActiveIndex(0);
+          return !prev;
+        });
+        return;
+      }
+      if (!open) return;
+
+      if (e.key === "Escape") {
+        setOpen(false);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (totalItems > 0) {
+          setActiveIndex((prev) => (prev + 1) % totalItems);
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (totalItems > 0) {
+          setActiveIndex((prev) => (prev - 1 + totalItems) % totalItems);
+        }
+      } else if (e.key === "Enter") {
+        if (e.target instanceof HTMLButtonElement) return;
+        e.preventDefault();
+        executeItemAtIndex(safeActiveIndex);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  });
+
+  useEffect(() => {
+    if (!open) return;
+    itemRefs.current[safeActiveIndex]?.scrollIntoView({ block: "nearest" });
+  }, [open, safeActiveIndex]);
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setActiveIndex(0);
+          setOpen(true);
+        }}
         aria-label="Open quick command palette (Ctrl+K)"
         title="Quick Jump (Ctrl+K)"
         className={
@@ -121,7 +191,10 @@ export function CommandPalette({
                 type="text"
                 autoFocus
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveIndex(0);
+                }}
                 placeholder="Jump to project, page, or switch theme..."
                 className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
@@ -142,12 +215,20 @@ export function CommandPalette({
                   Appearance
                 </p>
                 <button
+                  ref={(el) => {
+                    itemRefs.current[0] = el;
+                  }}
                   type="button"
+                  onMouseEnter={() => setActiveIndex(0)}
                   onClick={() => {
                     setTheme(resolvedTheme === "dark" ? "light" : "dark");
                     setOpen(false);
                   }}
-                  className="flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-left text-sm text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className={`flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-left text-sm text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    safeActiveIndex === 0
+                      ? "bg-muted ring-1 ring-indigo-500/40 dark:ring-sky-400/40"
+                      : ""
+                  }`}
                 >
                   <span className="inline-flex items-center gap-2.5">
                     {resolvedTheme === "dark" ? (
@@ -170,14 +251,24 @@ export function CommandPalette({
                     Pages
                   </p>
                   <div className="space-y-1">
-                    {filteredPages.map((item) => {
+                    {filteredPages.map((item, idx) => {
                       const Icon = item.icon;
+                      const itemIndex = 1 + idx;
+                      const isActive = safeActiveIndex === itemIndex;
                       return (
                         <button
                           key={item.href}
+                          ref={(el) => {
+                            itemRefs.current[itemIndex] = el;
+                          }}
                           type="button"
+                          onMouseEnter={() => setActiveIndex(itemIndex)}
                           onClick={() => navigateTo(item.href)}
-                          className="flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-left text-sm text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className={`flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-left text-sm text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                            isActive
+                              ? "bg-muted ring-1 ring-indigo-500/40 dark:ring-sky-400/40"
+                              : ""
+                          }`}
                         >
                           <span className="inline-flex items-center gap-2.5">
                             <Icon className="h-4 w-4 text-indigo-600 dark:text-sky-300" />
@@ -198,13 +289,24 @@ export function CommandPalette({
                     Projects ({filteredProjects.length})
                   </p>
                   <div className="space-y-1">
-                    {filteredProjects.map((project) => (
-                      <button
-                        key={project.slug}
-                        type="button"
-                        onClick={() => navigateTo(`/projects/${project.slug}`)}
-                        className="flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-left text-sm text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
+                    {filteredProjects.map((project, idx) => {
+                      const itemIndex = 1 + filteredPages.length + idx;
+                      const isActive = safeActiveIndex === itemIndex;
+                      return (
+                        <button
+                          key={project.slug}
+                          ref={(el) => {
+                            itemRefs.current[itemIndex] = el;
+                          }}
+                          type="button"
+                          onMouseEnter={() => setActiveIndex(itemIndex)}
+                          onClick={() => navigateTo(`/projects/${project.slug}`)}
+                          className={`flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-left text-sm text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                            isActive
+                              ? "bg-muted ring-1 ring-indigo-500/40 dark:ring-sky-400/40"
+                              : ""
+                          }`}
+                        >
                         <span className="inline-flex items-center gap-2.5 truncate pr-2">
                           <span className="font-mono text-xs text-indigo-600 dark:text-sky-300">
                             {project.numberLabel || "•"}
@@ -217,7 +319,8 @@ export function CommandPalette({
                           {project.category}
                         </span>
                       </button>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}

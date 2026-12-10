@@ -11,7 +11,7 @@
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
 | Automated Suite | `npx tsx tests/phase9.test.ts` | **PASS** (9/9 skenario lulus) |
-| Production Build | `npm run build` | **PASS** (28/28 static/SSG routes) |
+| Production Build | `npm run build` | **PASS** (45/45 static/SSG routes) |
 
 ---
 
@@ -53,6 +53,12 @@
   - File terkait: `components/project/ProjectsCatalogClient.tsx`
 - [x] **Hormati `prefers-reduced-motion` & Polish Scrollbar Tema**
   - File terkait: `app/globals.css`
+- [x] **Navigasi Keyboard (`ArrowUp`/`ArrowDown`/`Enter`), Scroll Lock & Focus Management pada Modal**
+  - File terkait: `components/shared/CommandPalette.tsx`, `components/project/ScreenshotLightbox.tsx`
+  - Tambahkan navigasi panah atas/bawah + `Enter` untuk memilih hasil di `CommandPalette`, kunci `body` scroll saat dialog terbuka, dan pulihkan fokus ke tombol pemicu saat ditutup (serta fokus otomatis ke tombol tutup pada `ScreenshotLightbox`).
+- [x] **Interaktif Tech Tag Cross-Linking, Category Deep-Linking & `aria-live` Filter Status**
+  - File terkait: `components/project/TechBadge.tsx`, `app/projects/[slug]/page.tsx`, `app/about/page.tsx`, `components/project/ProjectsCatalogClient.tsx`
+  - Dukung prop `href` opsional pada `TechBadge` agar badge stack di `/projects/[slug]` mengarah ke `/projects?q=<tag>`, tambahkan tautan kategori di kartu domain `/about` menuju `/projects?category=...`, serta tambahkan region `aria-live="polite"` untuk mengumumkan jumlah hasil filter di `/projects`.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -61,6 +67,9 @@
   - File terkait: `app/opengraph-image.tsx`
 - [x] **Tambahkan JSON-LD Structured Data & Canonical URLs**
   - File terkait: `app/layout.tsx`, `app/projects/[slug]/page.tsx`, `app/page.tsx`, `app/projects/page.tsx`, `app/about/page.tsx`, `app/contact/page.tsx`
+- [x] **Semantic Breadcrumb Navigation & `BreadcrumbList` / `CollectionPage` / `ProfilePage` JSON-LD**
+  - File terkait: `app/projects/[slug]/page.tsx`, `app/projects/page.tsx`, `app/about/page.tsx`
+  - Tambahkan navigasi breadcrumb semantik (`Home / Projects / [Category] / [Title]` dengan link kategori ke `/projects?category=...`) beserta JSON-LD `BreadcrumbList` pada `/projects/[slug]`, serta JSON-LD `CollectionPage` pada `/projects` dan `ProfilePage` pada `/about`.
 
 ### 3. Kebersihan Repository (Cleanup File Sisa)
 - [x] **Hapus File Stub 0-Byte Sisa Scaffold Awal**

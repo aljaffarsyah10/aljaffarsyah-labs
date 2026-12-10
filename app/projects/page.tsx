@@ -15,9 +15,32 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   const publishedProjects = getPublishedProjects();
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aljaffarsyah.com";
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Projects | Aljaffarsyah Labs",
+    description:
+      "Curated project archive of 16 software engineering, monitoring, desktop utility, and SaaS products by Aljaffarsyah Labs.",
+    url: `${siteUrl}/projects`,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: publishedProjects.length,
+      itemListElement: publishedProjects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: project.title,
+        url: `${siteUrl}/projects/${project.slug}`,
+      })),
+    },
+  };
 
   return (
     <div className="relative min-h-screen pt-28 pb-24 overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <div className="fixed inset-0 grid-bg pointer-events-none -z-10" />
       <div className="fixed top-0 left-[20%] h-[500px] w-[500px] blur-[120px] glow-accent pointer-events-none -z-10" />
       <div className="fixed bottom-0 right-[15%] h-[400px] w-[400px] blur-[120px] glow-secondary pointer-events-none -z-10" />
