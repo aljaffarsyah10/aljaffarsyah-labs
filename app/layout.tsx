@@ -77,6 +77,7 @@ export default function RootLayout({
     slug: p.slug,
     title: p.title,
     category: p.category,
+    tagline: p.tagline,
     numberLabel: p.numberLabel,
     tags: p.tags,
   }));

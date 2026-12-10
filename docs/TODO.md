@@ -107,6 +107,15 @@
 - [x] **Zero-Result Recovery Chips di `/projects` & Category Quick-Links pada Halaman `404`**
   - File terkait: `components/project/ProjectsCatalogClient.tsx`, `app/not-found.tsx`
   - Saat pencarian di `/projects` menghasilkan 0 proyek, tampilkan chip saran stack populer untuk pemulihan satu klik selain tombol Clear Filters; serta tambahkan tautan cepat kategori pada `app/not-found.tsx`.
+- [x] **`CommandPalette` Tagline Search & Subtitle Preview**
+  - File terkait: `app/layout.tsx`, `components/shared/CommandPalette.tsx`
+  - Sertakan `tagline` pada `paletteProjects` di `app/layout.tsx` agar pencarian `Cmd+K`/`Ctrl+K` juga mencocokkan deskripsi singkat proyek (mis. `"uptime"`, `"speed test"`, `"youtube"`, `"shortener"`) dan tampilkan `tagline` sebagai subjudul ringkas di hasil pencarian.
+- [x] **Reading Progress Bar pada Halaman Detail Studi Kasus (`/projects/[slug]`)**
+  - File terkait: `components/project/ReadingProgressBar.tsx`, `app/projects/[slug]/page.tsx`
+  - Tambahkan progress bar tipis (`fixed top-20 left-0 right-0 z-40 h-0.5 print:hidden`) di halaman detail proyek yang mengikuti progres scroll halaman secara halus.
+- [x] **Draft Persistence (`sessionStorage`) pada `ContactForm` & Tautan `/projects.json` di Footer**
+  - File terkait: `components/contact/ContactForm.tsx`, `components/layout/footer.tsx`
+  - Simpan draf input `name`, `email`, dan `message` di `sessionStorage` pada `ContactForm` (dibersihkan otomatis setelah submit sukses) agar tidak hilang saat berpindah halaman, serta tambahkan tautan `/projects.json` di footer melengkapi `/llms.txt` dan `/feed.xml`.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**

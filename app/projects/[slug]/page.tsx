@@ -12,6 +12,7 @@ import { ScreenshotLightbox } from "@/components/project/ScreenshotLightbox";
 import { ShareProjectButton } from "@/components/project/ShareProjectButton";
 import { PrintProjectButton } from "@/components/project/PrintProjectButton";
 import { ProjectKeyboardNav } from "@/components/project/ProjectKeyboardNav";
+import { ReadingProgressBar } from "@/components/project/ReadingProgressBar";
 import { ProjectCard } from "@/components/project/ProjectCard";
 
 type PageProps = {
@@ -136,6 +137,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <div className="relative min-h-screen pt-28 pb-24 overflow-hidden">
+      <ReadingProgressBar />
       <ProjectKeyboardNav
         previousSlug={previousProject?.slug}
         nextSlug={nextProject?.slug}

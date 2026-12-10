@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, AlertCircle, Loader2, Send, Sparkles } from "lucide-react";
 import {
@@ -20,28 +20,110 @@ const quickTopics = [
 ];
 
 const MAX_MESSAGE_LENGTH = 3000;
+const DRAFT_STORAGE_KEY = "aljaffarsyah_contact_draft_v1";
+
+type ContactDraft = {
+  name: string;
+  email: string;
+  message: string;
+};
+
+const EMPTY_DRAFT: ContactDraft = { name: "", email: "", message: "" };
+let cachedRawDraft: string | null = null;
+let cachedDraft: ContactDraft = EMPTY_DRAFT;
+const draftListeners = new Set<() => void>();
+
+function subscribeDraft(listener: () => void) {
+  draftListeners.add(listener);
+  return () => {
+    draftListeners.delete(listener);
+  };
+}
+
+function getDraftSnapshot(): ContactDraft {
+  if (typeof window === "undefined") return EMPTY_DRAFT;
+  try {
+    const raw = window.sessionStorage.getItem(DRAFT_STORAGE_KEY);
+    if (raw === cachedRawDraft) return cachedDraft;
+    cachedRawDraft = raw;
+    if (!raw) {
+      cachedDraft = EMPTY_DRAFT;
+      return cachedDraft;
+    }
+    const parsed = JSON.parse(raw) as Partial<ContactDraft>;
+    cachedDraft = {
+      name: typeof parsed.name === "string" ? parsed.name : "",
+      email: typeof parsed.email === "string" ? parsed.email : "",
+      message: typeof parsed.message === "string" ? parsed.message : "",
+    };
+    return cachedDraft;
+  } catch {
+    return EMPTY_DRAFT;
+  }
+}
+
+function getServerDraftSnapshot(): ContactDraft {
+  return EMPTY_DRAFT;
+}
+
+function writeDraft(next: ContactDraft) {
+  if (typeof window === "undefined") return;
+  try {
+    const serialized = JSON.stringify(next);
+    window.sessionStorage.setItem(DRAFT_STORAGE_KEY, serialized);
+    cachedRawDraft = serialized;
+    cachedDraft = next;
+    draftListeners.forEach((listener) => listener());
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+function clearDraft() {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+    cachedRawDraft = null;
+    cachedDraft = EMPTY_DRAFT;
+    draftListeners.forEach((listener) => listener());
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 export function ContactForm() {
   const searchParams = useSearchParams();
   const projectParam = searchParams.get("project")?.trim() || "";
   const [isPending, setIsPending] = useState(false);
   const [result, setResult] = useState<ContactActionResult | null>(null);
-  const [message, setMessage] = useState(() =>
-    projectParam
-      ? `Hi, I'm interested in discussing a project similar to ${projectParam}.\n\n`
-      : ""
+  const draft = useSyncExternalStore(
+    subscribeDraft,
+    getDraftSnapshot,
+    getServerDraftSnapshot
   );
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+
+  const defaultProjectMessage = projectParam
+    ? `Hi, I'm interested in discussing a project similar to ${projectParam}.\n\n`
+    : "";
+  const message = draft.message || defaultProjectMessage;
+
+  const updateDraftField = (field: keyof ContactDraft, value: string) => {
+    writeDraft({
+      name: field === "name" ? value : draft.name,
+      email: field === "email" ? value : draft.email,
+      message: field === "message" ? value : message,
+    });
+  };
 
   const handleSelectTopic = (topic: string) => {
     setSelectedTopic(topic);
     const prefix = `[${topic}] `;
     const existingPrefixMatch = message.match(/^\[[^\]]+\]\s*/);
-    if (existingPrefixMatch) {
-      setMessage(prefix + message.slice(existingPrefixMatch[0].length));
-    } else {
-      setMessage(prefix + message);
-    }
+    const nextMessage = existingPrefixMatch
+      ? prefix + message.slice(existingPrefixMatch[0].length)
+      : prefix + message;
+    updateDraftField("message", nextMessage);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -84,7 +166,7 @@ export function ContactForm() {
       setResult(res);
       if (res.success) {
         form.reset();
-        setMessage("");
+        clearDraft();
         setSelectedTopic(null);
       }
     } catch {
@@ -196,6 +278,8 @@ export function ContactForm() {
           <Input
             id="name"
             name="name"
+            value={draft.name}
+            onChange={(e) => updateDraftField("name", e.target.value)}
             placeholder="e.g. Alex Smith"
             required
             disabled={isPending}
@@ -221,6 +305,8 @@ export function ContactForm() {
             id="email"
             name="email"
             type="email"
+            value={draft.email}
+            onChange={(e) => updateDraftField("email", e.target.value)}
             placeholder="alex@company.com"
             required
             disabled={isPending}
@@ -288,7 +374,7 @@ export function ContactForm() {
             id="message"
             name="message"
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={(e) => updateDraftField("message", e.target.value)}
             maxLength={MAX_MESSAGE_LENGTH}
             placeholder="Describe your product requirements, scope, timeline, or questions..."
             rows={5}

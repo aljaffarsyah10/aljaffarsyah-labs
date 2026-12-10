@@ -19,6 +19,7 @@ export type CommandPaletteProject = {
   slug: string;
   title: string;
   category: string;
+  tagline?: string;
   numberLabel?: string;
   tags?: string[];
 };
@@ -69,6 +70,7 @@ export function CommandPalette({
       (p) =>
         p.title.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
+        (p.tagline || "").toLowerCase().includes(q) ||
         (p.numberLabel || "").toLowerCase().includes(q) ||
         (p.tags || []).some((tag) => tag.toLowerCase().includes(q))
     );
@@ -327,12 +329,19 @@ export function CommandPalette({
                               : ""
                           }`}
                         >
-                        <span className="inline-flex items-center gap-2.5 truncate pr-2">
-                          <span className="font-mono text-xs text-indigo-600 dark:text-sky-300">
+                        <span className="inline-flex items-center gap-2.5 min-w-0 pr-2">
+                          <span className="font-mono text-xs text-indigo-600 dark:text-sky-300 shrink-0">
                             {project.numberLabel || "•"}
                           </span>
-                          <span className="truncate font-medium">
-                            {project.title}
+                          <span className="min-w-0">
+                            <span className="block truncate font-medium">
+                              {project.title}
+                            </span>
+                            {project.tagline && (
+                              <span className="block truncate text-xs text-muted-foreground">
+                                {project.tagline}
+                              </span>
+                            )}
                           </span>
                         </span>
                         <span className="flex shrink-0 items-center gap-2">
