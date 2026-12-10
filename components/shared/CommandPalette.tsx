@@ -518,6 +518,11 @@ export function CommandPalette({
                 </div>
               )}
             </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted/40 px-4 py-2 font-mono text-[11px] text-muted-foreground">
+              <span>↑ ↓ Navigate · Enter Select · Esc Close</span>
+              <span>Ctrl K</span>
+            </div>
           </div>
         </div>
       )}

@@ -8,6 +8,7 @@ const shortcuts = [
   { keys: ["Ctrl", "K"], description: "Open Quick Command Palette" },
   { keys: ["/"], description: "Focus search input on Projects catalog" },
   { keys: ["V"], description: "Toggle Grid / Carousel view on Projects catalog" },
+  { keys: ["R"], description: "Reset active filters on Projects catalog" },
   { keys: ["P", "Space"], description: "Play / pause Project Carousel auto-advance" },
   { keys: ["["], description: "Go to Previous project (case study)" },
   { keys: ["]"], description: "Go to Next project (case study)" },

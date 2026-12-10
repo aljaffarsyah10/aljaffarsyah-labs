@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (28/28 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (29/29 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -206,6 +206,12 @@
 - [x] **Sinkronkan `<Suspense>` Fallback `/projects` & Tambah `aria-keyshortcuts` pada Katalog**
   - File terkait: `app/projects/page.tsx`, `components/project/ProjectsCatalogClient.tsx`
   - Selaraskan `<Suspense fallback>` di `app/projects/page.tsx` dengan skeleton bar filter + view switcher agar bebas layout shift saat hidrasi, serta tambahkan `aria-keyshortcuts="/"` pada input search dan `aria-keyshortcuts="v"` pada view switcher.
+- [x] **Shortcut `R` Reset Filters pada Katalog `/projects` & Dokumentasi di `KeyboardShortcutsModal`**
+  - File terkait: `components/project/ProjectsCatalogClient.tsx`, `components/shared/KeyboardShortcutsModal.tsx`
+  - Tambahkan pintasan `r` (saat `hasActiveFilters` aktif dan fokus tidak di elemen form) untuk me-reset seluruh filter katalog, tambahkan `aria-keyshortcuts="r"` pada tombol Reset, dan dokumentasikan `R` di `KeyboardShortcutsModal`.
+- [x] **Keyboard Hint Footer (`↑ ↓ Navigate · Enter Select · Esc Close`) pada `CommandPalette`**
+  - File terkait: `components/shared/CommandPalette.tsx`
+  - Tambahkan bar petunjuk keyboard ringkas di bagian bawah dialog `CommandPalette` agar navigasi panah dan `Enter` langsung terlihat oleh pengguna.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -325,3 +331,6 @@
 - [x] **Verifikasi `autoComplete`, `aria-keyshortcuts` & Aksi Search `CommandPalette` di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memastikan `ContactForm` menyertakan `autoComplete="name"` & `autoComplete="email"`, `ProjectsCatalogClient` menyertakan `aria-keyshortcuts`, dan `CommandPalette` menyertakan aksi pencarian ke `/projects?q=`.
+- [x] **Verifikasi `ProjectCarousel` `?slide=`, `ProjectKeyboardNav` Prefetch & Shortcut `R` di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` yang memverifikasi dukungan `?slide=` & `P`/`Space` pada `ProjectCarousel`, pemanggilan `router.prefetch` di `ProjectKeyboardNav`, serta dokumentasi pintasan `R` di `KeyboardShortcutsModal`.

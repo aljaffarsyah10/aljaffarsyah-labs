@@ -70,6 +70,21 @@ export function ProjectsCatalogClient({
   const viewMode: ViewMode = viewParam === "carousel" ? "carousel" : "grid";
   const slideParam = searchParams.get("slide") || undefined;
 
+  const selectedCategory: "All" | PublicProjectCategory = categories.includes(
+    categoryParam as "All" | PublicProjectCategory
+  )
+    ? (categoryParam as "All" | PublicProjectCategory)
+    : "All";
+
+  const sortBy: SortOption =
+    sortParam === "title" || sortParam === "featured" ? sortParam : "order";
+
+  const hasActiveFilters =
+    searchQuery.trim() !== "" ||
+    selectedCategory !== "All" ||
+    sortBy !== "order" ||
+    featuredOnly;
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -102,20 +117,22 @@ export function ProjectsCatalogClient({
         router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
           scroll: false,
         });
+      } else if (e.key.toLowerCase() === "r" && hasActiveFilters) {
+        e.preventDefault();
+        const params = new URLSearchParams(searchParams.toString());
+        params.delete("q");
+        params.delete("category");
+        params.delete("sort");
+        params.delete("featured");
+        const queryString = params.toString();
+        router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+          scroll: false,
+        });
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [viewMode, searchParams, pathname, router]);
-
-  const selectedCategory: "All" | PublicProjectCategory = categories.includes(
-    categoryParam as "All" | PublicProjectCategory
-  )
-    ? (categoryParam as "All" | PublicProjectCategory)
-    : "All";
-
-  const sortBy: SortOption =
-    sortParam === "title" || sortParam === "featured" ? sortParam : "order";
+  }, [viewMode, hasActiveFilters, searchParams, pathname, router]);
 
   const updateViewMode = (nextView: ViewMode) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -232,12 +249,6 @@ export function ProjectsCatalogClient({
     return sorted;
   }, [initialProjects, searchQuery, selectedCategory, sortBy, featuredOnly]);
 
-  const hasActiveFilters =
-    searchQuery.trim() !== "" ||
-    selectedCategory !== "All" ||
-    sortBy !== "order" ||
-    featuredOnly;
-
   const handleResetFilters = () => {
     updateFilters("", "All", "order", false);
   };
@@ -318,6 +329,7 @@ export function ProjectsCatalogClient({
             {hasActiveFilters && (
               <Button
                 variant="outline"
+                aria-keyshortcuts="r"
                 onClick={handleResetFilters}
                 className="rounded-2xl border-border bg-card/80 text-xs uppercase tracking-wider text-foreground hover:bg-muted h-12 px-4 focus-visible:ring-2 focus-visible:ring-ring"
               >

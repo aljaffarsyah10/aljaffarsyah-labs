@@ -738,6 +738,43 @@ export async function runEndToEndVerification() {
     return "Verified ContactForm autoComplete, catalog aria-keyshortcuts, and CommandPalette search action";
   });
 
+  // 15. Carousel Deep-Link, Prefetch & Reset Shortcut
+  await recordTest("Carousel Deep-Link, Prefetch & Reset Shortcut", "Navigation & UX", () => {
+    const carouselSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ProjectCarousel.tsx"),
+      "utf-8"
+    );
+    assert(
+      carouselSrc.includes("initialSlideSlug") && carouselSrc.includes("onSlideChange"),
+      "ProjectCarousel must support initialSlideSlug and onSlideChange"
+    );
+    assert(
+      carouselSrc.includes('"p"') && carouselSrc.includes('" "'),
+      "ProjectCarousel must support P and Space play/pause shortcuts"
+    );
+
+    const catalogSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ProjectsCatalogClient.tsx"),
+      "utf-8"
+    );
+    assert(catalogSrc.includes('"slide"'), "ProjectsCatalogClient must handle slide query param");
+    assert(catalogSrc.includes('aria-keyshortcuts="r"'), 'ProjectsCatalogClient must set aria-keyshortcuts="r"');
+
+    const navSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ProjectKeyboardNav.tsx"),
+      "utf-8"
+    );
+    assert(navSrc.includes("router.prefetch"), "ProjectKeyboardNav must prefetch adjacent projects");
+
+    const shortcutsSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "shared", "KeyboardShortcutsModal.tsx"),
+      "utf-8"
+    );
+    assert(shortcutsSrc.includes('"R"'), 'KeyboardShortcutsModal must document "R" shortcut');
+
+    return "Verified Carousel ?slide=/P/Space, ProjectKeyboardNav prefetch, and Reset shortcut R";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");
