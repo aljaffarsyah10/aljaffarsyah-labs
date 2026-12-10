@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
+import { getPublishedProjects } from "@/lib/projects";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -64,6 +65,27 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aljaffarsyah.com";
+  const paletteProjects = getPublishedProjects().map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    category: p.category,
+    numberLabel: p.numberLabel,
+  }));
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Aljaffarsyah Labs",
+    url: siteUrl,
+    description:
+      "Engineering-led portfolio and showcase of 16 shipped SaaS products, monitoring platforms, Rust/Tauri desktop utilities, and web systems.",
+    author: {
+      "@type": "Person",
+      name: "Aljaffarsyah",
+    },
+  };
+
   return (
     <html
       lang="en"
@@ -71,6 +93,10 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased font-sans`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-indigo-500/20 selection:text-indigo-900 dark:selection:bg-sky-400/25 dark:selection:text-white transition-colors duration-300">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -83,7 +109,7 @@ export default function RootLayout({
           >
             Skip to main content
           </a>
-          <Navbar />
+          <Navbar projects={paletteProjects} />
           <main id="main-content" className="flex-1">
             {children}
           </main>

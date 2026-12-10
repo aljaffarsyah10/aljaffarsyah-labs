@@ -12,6 +12,10 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
+import {
+  CommandPalette,
+  type CommandPaletteProject,
+} from "@/components/shared/CommandPalette";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -20,7 +24,11 @@ const navItems = [
   { label: "Contact", href: "/contact" },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  projects?: CommandPaletteProject[];
+}
+
+export function Navbar({ projects = [] }: NavbarProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -76,8 +84,9 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Desktop Actions: Theme Toggle + CTA */}
+        {/* Desktop Actions: Command Palette + Theme Toggle + CTA */}
         <div className="hidden md:flex items-center gap-3">
+          <CommandPalette projects={projects} />
           <ThemeToggle />
           <Link
             href="/contact"

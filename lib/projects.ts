@@ -600,7 +600,20 @@ export const projects: Project[] = [
     heroImage: {
       src: "/images/projects/15-APIWatch2.png",
       alt: "APIWatch v2.0 enterprise real-time API monitoring platform",
+      caption: "APIWatch v2.0 Hardened Dashboard & Public Status Overview",
     },
+    gallery: [
+      {
+        src: "/images/projects/15-APIWatch2.png",
+        alt: "APIWatch v2.0 enterprise real-time API monitoring platform",
+        caption: "v2.0 Hardened Enterprise Monitoring & Public Status Board",
+      },
+      {
+        src: "/images/projects/15-APIWatch.png",
+        alt: "APIWatch v1.0 baseline automated API monitoring interface",
+        caption: "v1.0 Baseline Automated API Monitoring & Health Alerts",
+      },
+    ],
     techStack: [
       {
         title: "Frontend",

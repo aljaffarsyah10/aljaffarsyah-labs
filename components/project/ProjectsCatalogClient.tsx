@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Search, X, Sparkles } from "lucide-react";
+import { Search, X, Sparkles, ArrowUpDown } from "lucide-react";
 import type { Project, PublicProjectCategory } from "@/types/project";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,17 @@ const categories: ("All" | PublicProjectCategory)[] = [
   "GovTech & Data",
 ];
 
+const quickTechTags = [
+  "Rust",
+  "Next.js 16",
+  "Prisma",
+  "Redis",
+  "PostgreSQL",
+  "Docker",
+];
+
+type SortOption = "order" | "title" | "featured";
+
 interface ProjectsCatalogClientProps {
   initialProjects: Project[];
 }
@@ -30,15 +41,21 @@ export function ProjectsCatalogClient({
 
   const searchQuery = searchParams.get("q") || "";
   const categoryParam = searchParams.get("category");
+  const sortParam = searchParams.get("sort");
+
   const selectedCategory: "All" | PublicProjectCategory = categories.includes(
     categoryParam as "All" | PublicProjectCategory
   )
     ? (categoryParam as "All" | PublicProjectCategory)
     : "All";
 
+  const sortBy: SortOption =
+    sortParam === "title" || sortParam === "featured" ? sortParam : "order";
+
   const updateFilters = (
     nextQuery: string,
-    nextCategory: "All" | PublicProjectCategory
+    nextCategory: "All" | PublicProjectCategory,
+    nextSort: SortOption = sortBy
   ) => {
     const params = new URLSearchParams(searchParams.toString());
     if (nextQuery.trim()) {
@@ -51,6 +68,12 @@ export function ProjectsCatalogClient({
       params.set("category", nextCategory);
     } else {
       params.delete("category");
+    }
+
+    if (nextSort !== "order") {
+      params.set("sort", nextSort);
+    } else {
+      params.delete("sort");
     }
 
     const queryString = params.toString();
@@ -70,7 +93,7 @@ export function ProjectsCatalogClient({
   }, [initialProjects]);
 
   const filteredProjects = useMemo(() => {
-    return initialProjects.filter((project) => {
+    const filtered = initialProjects.filter((project) => {
       const matchesCategory =
         selectedCategory === "All" || project.category === selectedCategory;
 
@@ -84,6 +107,9 @@ export function ProjectsCatalogClient({
       const matchesTags = project.tags.some((tag) =>
         tag.toLowerCase().includes(query)
       );
+      const matchesTechStack = project.techStack.some((group) =>
+        group.items.some((item) => item.toLowerCase().includes(query))
+      );
 
       return (
         matchesCategory &&
@@ -91,21 +117,38 @@ export function ProjectsCatalogClient({
           matchesTagline ||
           matchesDesc ||
           matchesCategoryText ||
-          matchesTags)
+          matchesTags ||
+          matchesTechStack)
       );
     });
-  }, [initialProjects, searchQuery, selectedCategory]);
 
-  const hasActiveFilters = searchQuery.trim() !== "" || selectedCategory !== "All";
+    const sorted = [...filtered];
+    if (sortBy === "title") {
+      sorted.sort((a, b) => a.title.localeCompare(b.title));
+    } else if (sortBy === "featured") {
+      sorted.sort((a, b) => {
+        if (a.featured !== b.featured) return a.featured ? -1 : 1;
+        return (a.order ?? 999) - (b.order ?? 999);
+      });
+    } else {
+      sorted.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+    }
+    return sorted;
+  }, [initialProjects, searchQuery, selectedCategory, sortBy]);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== "" ||
+    selectedCategory !== "All" ||
+    sortBy !== "order";
 
   const handleResetFilters = () => {
-    updateFilters("", "All");
+    updateFilters("", "All", "order");
   };
 
   return (
     <div className="space-y-12">
-      {/* Filter and Search Bar */}
-      <div className="glass-card rounded-3xl border border-border p-6 space-y-6">
+      {/* Filter, Search & Sort Bar */}
+      <div className="glass-card rounded-3xl border border-border p-6 space-y-5">
         <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
           {/* Search Input */}
           <div className="relative flex-1">
@@ -130,22 +173,49 @@ export function ProjectsCatalogClient({
             )}
           </div>
 
-          {hasActiveFilters && (
-            <Button
-              variant="outline"
-              onClick={handleResetFilters}
-              className="rounded-2xl border-border bg-card/80 text-xs uppercase tracking-wider text-foreground hover:bg-muted h-12 px-5 focus-visible:ring-2 focus-visible:ring-ring"
+          {/* Sort Select */}
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="project-sort"
+              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground shrink-0"
             >
-              Reset Filters
-            </Button>
-          )}
+              <ArrowUpDown className="h-3.5 w-3.5" />
+              Sort:
+            </label>
+            <select
+              id="project-sort"
+              value={sortBy}
+              onChange={(e) =>
+                updateFilters(
+                  searchQuery,
+                  selectedCategory,
+                  e.target.value as SortOption
+                )
+              }
+              className="h-12 rounded-2xl border border-border bg-background/80 px-4 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <option value="order">Order (01–16)</option>
+              <option value="featured">Featured First</option>
+              <option value="title">Title (A–Z)</option>
+            </select>
+
+            {hasActiveFilters && (
+              <Button
+                variant="outline"
+                onClick={handleResetFilters}
+                className="rounded-2xl border-border bg-card/80 text-xs uppercase tracking-wider text-foreground hover:bg-muted h-12 px-4 focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Reset
+              </Button>
+            )}
+          </div>
         </div>
 
         {/* Category Pills */}
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/70"
+          className="flex flex-wrap items-center gap-2 pt-3 border-t border-border/70"
         >
           <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mr-2">
             Categories:
@@ -166,6 +236,38 @@ export function ProjectsCatalogClient({
                 }`}
               >
                 {category} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Quick Tech Tag Filters */}
+        <div
+          role="group"
+          aria-label="Quick filter by technology"
+          className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/50"
+        >
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground mr-1">
+            Quick Stack:
+          </span>
+          {quickTechTags.map((tag) => {
+            const isActive =
+              searchQuery.trim().toLowerCase() === tag.toLowerCase();
+            return (
+              <button
+                key={tag}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() =>
+                  updateFilters(isActive ? "" : tag, selectedCategory)
+                }
+                className={`rounded-full px-3 py-1 font-mono text-[11px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  isActive
+                    ? "bg-indigo-600 text-white dark:bg-sky-400 dark:text-slate-950 font-semibold"
+                    : "border border-indigo-500/20 dark:border-sky-400/20 bg-indigo-500/5 dark:bg-sky-400/10 text-indigo-700 dark:text-sky-200 hover:border-indigo-500/40 dark:hover:border-sky-400/40"
+                }`}
+              >
+                {tag}
               </button>
             );
           })}

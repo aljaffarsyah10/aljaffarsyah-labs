@@ -9,6 +9,7 @@ import {
 } from "@/lib/projects";
 import { TechBadge } from "@/components/project/TechBadge";
 import { ScreenshotLightbox } from "@/components/project/ScreenshotLightbox";
+import { ShareProjectButton } from "@/components/project/ShareProjectButton";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -34,6 +35,9 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.description,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
     openGraph: {
       title: `${project.title} | Aljaffarsyah Labs`,
       description: project.description,
@@ -79,8 +83,27 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const hasValidDemo = project.demoUrl && project.demoUrl !== "#";
   const hasValidGithub = project.githubUrl && project.githubUrl !== "#";
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aljaffarsyah.com";
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: project.title,
+    description: project.description,
+    applicationCategory: project.category,
+    url: `${siteUrl}/projects/${project.slug}`,
+    image: project.heroImage?.src ? `${siteUrl}${project.heroImage.src}` : undefined,
+    author: {
+      "@type": "Person",
+      name: "Aljaffarsyah",
+    },
+  };
+
   return (
     <div className="relative min-h-screen pt-28 pb-24 overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <div className="fixed inset-0 grid-bg pointer-events-none -z-10" />
       <div className="fixed top-0 left-[20%] h-[500px] w-[500px] blur-[120px] glow-accent pointer-events-none -z-10" />
       <div className="fixed bottom-0 right-[15%] h-[400px] w-[400px] blur-[120px] glow-secondary pointer-events-none -z-10" />
@@ -125,8 +148,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {project.overview}
           </p>
 
-          {(hasValidDemo || hasValidGithub) && (
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+          {(hasValidDemo || hasValidGithub || true) && (
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               {hasValidDemo && (
                 <a
                   href={project.demoUrl}
@@ -149,6 +172,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               )}
+              <ShareProjectButton title={project.title} />
             </div>
           )}
         </section>
@@ -160,6 +184,25 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             alt={project.heroImage.alt}
             caption={project.heroImage.caption}
           />
+        )}
+
+        {/* Multi-Screenshot Gallery (when available) */}
+        {project.gallery && project.gallery.length > 0 && (
+          <section className="space-y-6">
+            <h2 className="text-2xl font-bold text-foreground">
+              Visual Gallery
+            </h2>
+            <div className="grid gap-6 md:grid-cols-2">
+              {project.gallery.map((item, idx) => (
+                <ScreenshotLightbox
+                  key={`${item.src}-${idx}`}
+                  src={item.src}
+                  alt={item.alt}
+                  caption={item.caption}
+                />
+              ))}
+            </div>
+          </section>
         )}
 
         {/* Problem & Solution Cards */}

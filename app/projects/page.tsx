@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Projects",
   description:
     "Curated project archive of 16 software engineering, monitoring, desktop utility, and SaaS products by Aljaffarsyah Labs.",
+  alternates: {
+    canonical: "/projects",
+  },
 };
 
 export default function ProjectsPage() {

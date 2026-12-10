@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Get in touch with Aljaffarsyah Labs for project inquiries, software architecture, and collaboration.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {

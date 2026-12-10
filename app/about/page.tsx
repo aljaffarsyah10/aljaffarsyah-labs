@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Engineering philosophy, shipped product domains, and core technologies behind Aljaffarsyah Labs.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 const principles = [

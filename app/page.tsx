@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Aljaffarsyah Labs | Software & SaaS Portfolio",
   description:
     "Engineering-led portfolio and showcase of 16 shipped SaaS platforms, monitoring systems, Rust/Tauri desktop utilities, and modern web applications.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 const skills = [
