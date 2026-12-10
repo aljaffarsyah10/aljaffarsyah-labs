@@ -10,6 +10,7 @@ import { contactSchema } from "../lib/validations/contact";
 import { checkRateLimit, resetRateLimitStore } from "../lib/rate-limit";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
+import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
   name: string;
@@ -49,18 +50,13 @@ export async function runEndToEndVerification() {
     assert(urls.includes("https://aljaffarsyah.com/projects"), "Projects URL must exist");
     assert(urls.includes("https://aljaffarsyah.com/about"), "About URL must exist");
     assert(urls.includes("https://aljaffarsyah.com/contact"), "Contact URL must exist");
-    assert(
-      urls.includes("https://aljaffarsyah.com/projects/file-converter-rust"),
-      "file-converter-rust must be in sitemap"
-    );
-    assert(
-      urls.includes("https://aljaffarsyah.com/projects/lynkly"),
-      "lynkly must be in sitemap"
-    );
-    assert(
-      urls.includes("https://aljaffarsyah.com/projects/bps-sitaro-content-sync"),
-      "bps-sitaro-content-sync must be in sitemap"
-    );
+    const slugs = getAllPublishedProjectSlugs();
+    for (const slug of slugs) {
+      assert(
+        urls.includes(`https://aljaffarsyah.com/projects/${slug}`),
+        `Sitemap must include project route /projects/${slug}`
+      );
+    }
     return `Verified ${map.length} canonical URLs generated (4 static + ${published.length} project routes)`;
   });
 
@@ -68,6 +64,9 @@ export async function runEndToEndVerification() {
   recordTest("Robots.txt Public Rules", "SEO & Crawling", () => {
     const r = robots();
     assert(r.rules !== undefined, "Robots rules must be defined");
+    const rule = Array.isArray(r.rules) ? r.rules[0] : r.rules;
+    assert(rule?.allow === "/", "Robots must allow /");
+    assert(rule?.disallow === "/api/", "Robots must disallow /api/");
     assert(
       r.sitemap === "https://aljaffarsyah.com/sitemap.xml",
       "Sitemap index must be referenced"
@@ -104,11 +103,14 @@ export async function runEndToEndVerification() {
     return `Verified all ${published.length} project screenshots exist on disk under public/images/projects/`;
   });
 
-  // 5. Valid vs. Invalid Slug Resolution
+  // 5. Valid vs. Invalid Slug Resolution & Uniqueness
   recordTest("Valid vs. Invalid Slug Resolution", "Routing & 404", () => {
     const slugs = getAllPublishedProjectSlugs();
     assert(slugs.length === 16, `Expected 16 slugs, got ${slugs.length}`);
+    const uniqueSlugs = new Set(slugs);
+    assert(uniqueSlugs.size === 16, `Expected 16 unique slugs, got ${uniqueSlugs.size}`);
     for (const slug of slugs) {
+      assert(/^[a-z0-9-]+$/.test(slug), `Slug "${slug}" must match /^[a-z0-9-]+$/`);
       const proj = getProjectBySlug(slug);
       assert(proj !== undefined, `Slug ${slug} must resolve`);
       assert(proj!.title.length > 0, `Project ${slug} must have a title`);
@@ -117,7 +119,31 @@ export async function runEndToEndVerification() {
     }
     const invalid = getProjectBySlug("non-existent-case-study");
     assert(invalid === undefined, "Invalid slug must resolve to undefined (triggers 404 notFound)");
-    return `All ${slugs.length} published slugs resolve with complete case studies; invalid slug returns undefined`;
+    return `All ${slugs.length} unique published slugs resolve with complete case studies; invalid slug returns undefined`;
+  });
+
+  // 5b. PublicProjectCategory Coverage & Validity
+  recordTest("PublicProjectCategory Coverage (5 Categories)", "Data Integrity", () => {
+    const validCategories: PublicProjectCategory[] = [
+      "SaaS & Productivity",
+      "Monitoring & DevOps",
+      "Web Utility",
+      "Desktop & Utility",
+      "GovTech & Data",
+    ];
+    const published = getPublishedProjects();
+    const seen = new Set<PublicProjectCategory>();
+    for (const p of published) {
+      assert(
+        validCategories.includes(p.category),
+        `Project ${p.slug} has invalid category: ${p.category}`
+      );
+      seen.add(p.category);
+    }
+    for (const cat of validCategories) {
+      assert(seen.has(cat), `Category "${cat}" has no published projects`);
+    }
+    return `All ${validCategories.length} PublicProjectCategory values are valid and represented across ${published.length} projects`;
   });
 
   // 6. Contact Form Validations
@@ -154,7 +180,9 @@ export async function runEndToEndVerification() {
       message: "Spam payload message",
       website_url: "https://spam-payload.xyz",
     };
-    assert(Boolean(botSubmission.website_url), "Populated honeypot field identifies automated bot submissions");
+    const parsed = contactSchema.safeParse(botSubmission);
+    assert(parsed.success, "Honeypot payload parses via contactSchema");
+    assert(Boolean(parsed.data?.website_url), "Populated honeypot field identifies automated bot submissions");
     return "Honeypot trap catches automated submissions without user friction";
   });
 
