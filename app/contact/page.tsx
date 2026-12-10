@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MessageSquare, Clock } from "lucide-react";
+import { Mail, MessageSquare, Clock, ShieldCheck } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
@@ -91,6 +91,24 @@ export default function ContactPage() {
                     SaaS product engineering, monitoring &amp; DevOps dashboards,
                     local-first Rust/Tauri desktop utilities, and data
                     automation pipelines.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="glass-card rounded-3xl border border-border p-6 space-y-4">
+              <div className="flex items-start gap-4">
+                <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="text-sm font-semibold text-foreground">
+                    Privacy Notice
+                  </h2>
+                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                    Your name, email, and message are transmitted solely to
+                    respond to your inquiry. No inquiry data is stored in a
+                    public database or shared with third parties.
                   </p>
                 </div>
               </div>

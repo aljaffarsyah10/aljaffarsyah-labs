@@ -10,6 +10,7 @@ import {
 import { TechBadge } from "@/components/project/TechBadge";
 import { ScreenshotLightbox } from "@/components/project/ScreenshotLightbox";
 import { ShareProjectButton } from "@/components/project/ShareProjectButton";
+import { ProjectCard } from "@/components/project/ProjectCard";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -43,20 +44,11 @@ export async function generateMetadata({
       description: project.description,
       type: "article",
       url: `/projects/${project.slug}`,
-      images: project.heroImage?.src
-        ? [
-            {
-              url: project.heroImage.src,
-              alt: project.heroImage.alt,
-            },
-          ]
-        : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} | Aljaffarsyah Labs`,
       description: project.description,
-      images: project.heroImage?.src ? [project.heroImage.src] : undefined,
     },
   };
 }
@@ -79,6 +71,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     currentIndex >= 0 && currentIndex < publishedProjects.length - 1
       ? publishedProjects[currentIndex + 1]
       : null;
+  const relatedProjects = publishedProjects
+    .filter(
+      (item) =>
+        item.category === project.category && item.slug !== project.slug
+    )
+    .slice(0, 3);
 
   const hasValidDemo = project.demoUrl && project.demoUrl !== "#";
   const hasValidGithub = project.githubUrl && project.githubUrl !== "#";
@@ -271,6 +269,33 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     ))}
                   </div>
                 </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Related Projects in Same Category */}
+        {relatedProjects.length > 0 && (
+          <section className="space-y-6 pt-4 border-t border-border">
+            <div className="flex items-center justify-between gap-4">
+              <div className="space-y-1">
+                <span className="font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-sky-300">
+                  More in {project.category}
+                </span>
+                <h2 className="text-2xl font-bold text-foreground">
+                  Related Projects
+                </h2>
+              </div>
+              <Link
+                href={`/projects?category=${encodeURIComponent(project.category)}`}
+                className="font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+              >
+                View all
+              </Link>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {relatedProjects.map((related) => (
+                <ProjectCard key={related.slug} project={related} />
               ))}
             </div>
           </section>

@@ -24,6 +24,7 @@ export type CommandPaletteProject = {
 
 interface CommandPaletteProps {
   projects: CommandPaletteProject[];
+  compact?: boolean;
 }
 
 const pageItems = [
@@ -33,7 +34,10 @@ const pageItems = [
   { label: "Contact", href: "/contact", icon: Mail },
 ];
 
-export function CommandPalette({ projects }: CommandPaletteProps) {
+export function CommandPalette({
+  projects,
+  compact = false,
+}: CommandPaletteProps) {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
@@ -82,13 +86,21 @@ export function CommandPalette({ projects }: CommandPaletteProps) {
         onClick={() => setOpen(true)}
         aria-label="Open quick command palette (Ctrl+K)"
         title="Quick Jump (Ctrl+K)"
-        className="hidden lg:inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-2 text-xs text-muted-foreground backdrop-blur-md transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={
+          compact
+            ? "inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/80 text-foreground shadow-sm backdrop-blur-md transition-all hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            : "inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-2 text-xs text-muted-foreground backdrop-blur-md transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        }
       >
-        <Search className="h-3.5 w-3.5" />
-        <span>Search</span>
-        <kbd className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-foreground/80">
-          Ctrl K
-        </kbd>
+        <Search className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
+        {!compact && (
+          <>
+            <span>Search</span>
+            <kbd className="hidden lg:inline-block rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-foreground/80">
+              Ctrl K
+            </kbd>
+          </>
+        )}
       </button>
 
       {open && (

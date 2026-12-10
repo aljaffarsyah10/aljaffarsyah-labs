@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
+import { ScrollToTop } from "@/components/shared/ScrollToTop";
 import { getPublishedProjects } from "@/lib/projects";
 
 const inter = Inter({
@@ -114,6 +115,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <ScrollToTop />
         </ThemeProvider>
       </body>
     </html>

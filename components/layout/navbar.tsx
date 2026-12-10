@@ -96,8 +96,9 @@ export function Navbar({ projects = [] }: NavbarProps) {
           </Link>
         </div>
 
-        {/* Mobile Actions: Theme Toggle + Hamburger Sheet */}
+        {/* Mobile Actions: Quick Search + Theme Toggle + Hamburger Sheet */}
         <div className="flex md:hidden items-center gap-2">
+          <CommandPalette projects={projects} compact />
           <ThemeToggle />
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
