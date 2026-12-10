@@ -11,7 +11,7 @@
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
 | Automated Suite | `npx tsx tests/phase9.test.ts` | **PASS** (9/9 skenario lulus) |
-| Production Build | `npm run build` | **PASS** (45/45 static/SSG routes) |
+| Production Build | `npm run build` | **PASS** (46/46 static/SSG routes) |
 
 ---
 
@@ -71,6 +71,12 @@
 - [x] **Contextual Project Inquiry Deep-Link (`/contact?project=...`)**
   - File terkait: `app/projects/[slug]/page.tsx`, `app/contact/page.tsx`, `components/contact/ContactForm.tsx`
   - Kirim parameter `?project=<title>` dari tombol CTA `"Contact Developer"` di halaman detail proyek menuju `/contact`, lalu tampilkan banner konteks proyek dan pre-fill pembuka pesan di `ContactForm` (dibungkus `Suspense` agar tetap static/SSG friendly).
+- [x] **Loading Skeleton Halaman Detail Proyek (`app/projects/[slug]/loading.tsx`)**
+  - File terkait: `app/projects/[slug]/loading.tsx`
+  - Tambahkan skeleton loading state yang sesuai tata letak detail studi kasus (breadcrumb, header judul, preview screenshot 16:9, dan dua kartu Problem/Solution) agar transisi antar proyek terasa mulus.
+- [x] **Native Web Share Fallback & Print-Friendly Case Study Styles**
+  - File terkait: `components/project/ShareProjectButton.tsx`, `app/globals.css`
+  - Tambahkan dukungan `navigator.share` (dengan fallback `navigator.clipboard.writeText`) pada `ShareProjectButton`, serta aturan `@media print` di `app/globals.css` agar halaman studi kasus rapi saat dicetak atau disimpan sebagai PDF tanpa navbar fixed, efek glow, atau tombol floating.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -130,3 +136,6 @@
 - [x] **Konfigurasi AVIF/WebP Image Optimization di `next.config.ts` & Perluasan Automated Asset/Schema Tests**
   - File terkait: `next.config.ts`, `tests/phase9.test.ts`
   - Aktifkan `images: { formats: ["image/avif", "image/webp"] }` dan header `X-DNS-Prefetch-Control` di `next.config.ts`, serta perluas `tests/phase9.test.ts` untuk memverifikasi keberadaan seluruh file `gallery` image di `public/` dan konsistensi metadata proyek.
+- [x] **Hardening HTTP Headers (`Content-Security-Policy` & `Strict-Transport-Security`) & Verifikasi `/llms.txt`**
+  - File terkait: `next.config.ts`, `tests/phase9.test.ts`
+  - Tambahkan header `Content-Security-Policy` (kompatibel dengan SSG `next-themes` & JSON-LD) dan `Strict-Transport-Security` di `next.config.ts`, serta tambahkan pengujian di `tests/phase9.test.ts` untuk memvalidasi output endpoint `/llms.txt`.

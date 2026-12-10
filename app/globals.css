@@ -299,3 +299,33 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Print-friendly styles for case studies */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  header,
+  footer,
+  nav[aria-label="Breadcrumb"],
+  nav[aria-label="Project sequence navigation"],
+  .fixed {
+    display: none !important;
+  }
+
+  .glass-card {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    border-color: #cbd5e1 !important;
+    break-inside: avoid;
+  }
+
+  .gradient-text {
+    background: none !important;
+    -webkit-text-fill-color: #0f172a !important;
+    color: #0f172a !important;
+  }
+}

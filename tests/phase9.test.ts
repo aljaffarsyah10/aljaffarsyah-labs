@@ -10,6 +10,7 @@ import { contactSchema } from "../lib/validations/contact";
 import { checkRateLimit, resetRateLimitStore } from "../lib/rate-limit";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
+import { GET as getLlmsTxt } from "../app/llms.txt/route";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -21,9 +22,13 @@ type TestResult = {
 
 const results: TestResult[] = [];
 
-function recordTest(name: string, category: string, fn: () => string) {
+async function recordTest(
+  name: string,
+  category: string,
+  fn: () => string | Promise<string>
+) {
   try {
-    const evidence = fn();
+    const evidence = await fn();
     results.push({ name, category, status: "PASS", evidence });
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err);
@@ -37,7 +42,7 @@ function assert(condition: boolean, msg: string) {
 
 export async function runEndToEndVerification() {
   // 1. Sitemap Completeness (4 static + 16 projects = 20 URLs)
-  recordTest("Sitemap Completeness (16 Projects)", "Routing", () => {
+  await recordTest("Sitemap Completeness (16 Projects)", "Routing", () => {
     const map = sitemap();
     const published = getPublishedProjects();
     const expectedCount = 4 + published.length;
@@ -61,7 +66,7 @@ export async function runEndToEndVerification() {
   });
 
   // 2. Robots.txt Rules
-  recordTest("Robots.txt Public Rules", "SEO & Crawling", () => {
+  await recordTest("Robots.txt Public Rules", "SEO & Crawling", () => {
     const r = robots();
     assert(r.rules !== undefined, "Robots rules must be defined");
     const rule = Array.isArray(r.rules) ? r.rules[0] : r.rules;
@@ -74,8 +79,29 @@ export async function runEndToEndVerification() {
     return "Public crawling allowed on /; /api/ disallowed";
   });
 
+  // 2b. llms.txt Static Index Verification
+  await recordTest("llms.txt Static Index Completeness", "SEO & AI Discovery", async () => {
+    const response = getLlmsTxt();
+    assert(response.status === 200, `Expected 200 from /llms.txt, got ${response.status}`);
+    const contentType = response.headers.get("Content-Type") || "";
+    assert(
+      contentType.includes("text/plain"),
+      `Expected text/plain Content-Type, got ${contentType}`
+    );
+    const body = await response.text();
+    assert(body.includes("# Aljaffarsyah Labs"), "llms.txt must include site heading");
+    const slugs = getAllPublishedProjectSlugs();
+    for (const slug of slugs) {
+      assert(
+        body.includes(`/projects/${slug}`),
+        `llms.txt must include project route /projects/${slug}`
+      );
+    }
+    return `Static /llms.txt returns 200 text/plain with all ${slugs.length} project routes`;
+  });
+
   // 3. Single Source of Truth (16 Published + Featured)
-  recordTest("Single Source of Truth (16 Real Projects)", "Data Integrity", () => {
+  await recordTest("Single Source of Truth (16 Real Projects)", "Data Integrity", () => {
     const published = getPublishedProjects();
     const featured = getFeaturedProjects();
     assert(published.length === 16, `Expected 16 published projects, got ${published.length}`);
@@ -90,7 +116,7 @@ export async function runEndToEndVerification() {
   });
 
   // 4. Local Image Assets Integrity (Hero + Gallery)
-  recordTest("Local Screenshot Assets Existence", "Assets & Media", () => {
+  await recordTest("Local Screenshot Assets Existence", "Assets & Media", () => {
     const published = getPublishedProjects();
     let totalImages = 0;
     for (const p of published) {
@@ -129,7 +155,7 @@ export async function runEndToEndVerification() {
   });
 
   // 4b. Project Metadata & Order Consistency
-  recordTest("Project Metadata & Order Consistency", "Data Integrity", () => {
+  await recordTest("Project Metadata & Order Consistency", "Data Integrity", () => {
     const published = getPublishedProjects();
     const seenOrders = new Set<number>();
     for (const p of published) {
@@ -147,7 +173,7 @@ export async function runEndToEndVerification() {
   });
 
   // 5. Valid vs. Invalid Slug Resolution & Uniqueness
-  recordTest("Valid vs. Invalid Slug Resolution", "Routing & 404", () => {
+  await recordTest("Valid vs. Invalid Slug Resolution", "Routing & 404", () => {
     const slugs = getAllPublishedProjectSlugs();
     assert(slugs.length === 16, `Expected 16 slugs, got ${slugs.length}`);
     const uniqueSlugs = new Set(slugs);
@@ -166,7 +192,7 @@ export async function runEndToEndVerification() {
   });
 
   // 5b. PublicProjectCategory Coverage & Validity
-  recordTest("PublicProjectCategory Coverage (5 Categories)", "Data Integrity", () => {
+  await recordTest("PublicProjectCategory Coverage (5 Categories)", "Data Integrity", () => {
     const validCategories: PublicProjectCategory[] = [
       "SaaS & Productivity",
       "Monitoring & DevOps",
@@ -190,7 +216,7 @@ export async function runEndToEndVerification() {
   });
 
   // 6. Contact Form Validations
-  recordTest("Form Payload Validation (Valid & Invalid)", "Contact Flow", () => {
+  await recordTest("Form Payload Validation (Valid & Invalid)", "Contact Flow", () => {
     const valid = contactSchema.safeParse({
       name: "Budi Santoso",
       email: "budi@example.com",
@@ -216,7 +242,7 @@ export async function runEndToEndVerification() {
   });
 
   // 7. Honeypot Anti-Spam
-  recordTest("Honeypot Anti-Spam Detection", "Security", () => {
+  await recordTest("Honeypot Anti-Spam Detection", "Security", () => {
     const botSubmission = {
       name: "SpamBot",
       email: "bot@spammer.org",
@@ -230,7 +256,7 @@ export async function runEndToEndVerification() {
   });
 
   // 8. Sliding Window Rate Limiter
-  recordTest("Sliding Window Rate Limiter", "Security & Reliability", () => {
+  await recordTest("Sliding Window Rate Limiter", "Security & Reliability", () => {
     resetRateLimitStore();
     const testIp = "10.0.0.42";
     for (let i = 1; i <= 5; i++) {
