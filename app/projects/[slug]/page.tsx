@@ -80,6 +80,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   const hasValidDemo = project.demoUrl && project.demoUrl !== "#";
   const hasValidGithub = project.githubUrl && project.githubUrl !== "#";
+  const allScreenshots = [
+    ...(project.heroImage?.src ? [project.heroImage] : []),
+    ...(project.gallery ?? []),
+  ];
+  const heroOffset = project.heroImage?.src ? 1 : 0;
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aljaffarsyah.com";
   const structuredData = {
@@ -262,6 +267,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             src={project.heroImage.src}
             alt={project.heroImage.alt}
             caption={project.heroImage.caption}
+            images={allScreenshots}
+            initialIndex={0}
           />
         )}
 
@@ -278,6 +285,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   src={item.src}
                   alt={item.alt}
                   caption={item.caption}
+                  images={allScreenshots}
+                  initialIndex={heroOffset + idx}
                 />
               ))}
             </div>

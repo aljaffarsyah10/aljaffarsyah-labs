@@ -1,24 +1,45 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+
+export interface LightboxImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
 
 interface ScreenshotLightboxProps {
   src: string;
   alt: string;
   caption?: string;
+  images?: LightboxImage[];
+  initialIndex?: number;
 }
 
 export function ScreenshotLightbox({
   src,
   alt,
   caption,
+  images,
+  initialIndex = 0,
 }: ScreenshotLightboxProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+
+  const slides = useMemo<LightboxImage[]>(
+    () => (images && images.length > 0 ? images : [{ src, alt, caption }]),
+    [images, src, alt, caption]
+  );
+
+  const safeIndex =
+    slides.length > 0 ? Math.min(Math.max(activeIndex, 0), slides.length - 1) : 0;
+  const currentSlide = slides[safeIndex] ?? { src, alt, caption };
+  const hasMultiple = slides.length > 1;
 
   useEffect(() => {
     if (isOpen) {
@@ -30,6 +51,12 @@ export function ScreenshotLightbox({
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.key === "Escape") {
           setIsOpen(false);
+        } else if (hasMultiple && e.key === "ArrowLeft") {
+          e.preventDefault();
+          setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+        } else if (hasMultiple && e.key === "ArrowRight") {
+          e.preventDefault();
+          setActiveIndex((prev) => (prev + 1) % slides.length);
         }
       };
       window.addEventListener("keydown", handleKeyDown);
@@ -41,7 +68,20 @@ export function ScreenshotLightbox({
       wasOpenRef.current = false;
       triggerRef.current?.focus();
     }
-  }, [isOpen]);
+  }, [isOpen, hasMultiple, slides.length]);
+
+  const handleOpen = () => {
+    setActiveIndex(initialIndex);
+    setIsOpen(true);
+  };
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % slides.length);
+  };
 
   return (
     <>
@@ -49,7 +89,7 @@ export function ScreenshotLightbox({
         <button
           ref={triggerRef}
           type="button"
-          onClick={() => setIsOpen(true)}
+          onClick={handleOpen}
           aria-label={`Zoom screenshot: ${alt}`}
           className="group relative block w-full overflow-hidden rounded-3xl border border-border bg-slate-900/95 dark:bg-zinc-950 shadow-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
@@ -79,7 +119,7 @@ export function ScreenshotLightbox({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={alt}
+          aria-label={currentSlide.alt}
           onClick={() => setIsOpen(false)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 sm:p-8 backdrop-blur-md animate-in fade-in duration-200"
         >
@@ -88,26 +128,60 @@ export function ScreenshotLightbox({
             className="relative w-full max-w-6xl rounded-3xl border border-white/15 bg-zinc-950 p-3 sm:p-6 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between gap-4 px-1">
-              <p className="truncate font-mono text-xs text-slate-300">{alt}</p>
+              <div className="flex items-center gap-3 min-w-0">
+                {hasMultiple && (
+                  <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-200">
+                    {safeIndex + 1} / {slides.length}
+                  </span>
+                )}
+                <p className="truncate font-mono text-xs text-slate-300">
+                  {currentSlide.alt}
+                </p>
+              </div>
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close screenshot preview"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <div className="relative h-[75vh] w-full overflow-hidden rounded-2xl bg-black/60">
               <Image
-                src={src}
-                alt={alt}
+                src={currentSlide.src}
+                alt={currentSlide.alt}
                 fill
                 sizes="100vw"
                 className="object-contain"
               />
+              {hasMultiple && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous screenshot"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-950/75 text-slate-100 backdrop-blur-md transition hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next screenshot"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-950/75 text-slate-100 backdrop-blur-md transition hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
+              )}
             </div>
+            {currentSlide.caption && (
+              <p className="mt-3 text-center font-mono text-xs text-slate-400">
+                {currentSlide.caption}
+              </p>
+            )}
           </div>
         </div>
       )}

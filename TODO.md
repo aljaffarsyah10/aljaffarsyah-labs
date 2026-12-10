@@ -59,6 +59,12 @@
 - [x] **Interaktif Tech Tag Cross-Linking, Category Deep-Linking & `aria-live` Filter Status**
   - File terkait: `components/project/TechBadge.tsx`, `app/projects/[slug]/page.tsx`, `app/about/page.tsx`, `components/project/ProjectsCatalogClient.tsx`
   - Dukung prop `href` opsional pada `TechBadge` agar badge stack di `/projects/[slug]` mengarah ke `/projects?q=<tag>`, tambahkan tautan kategori di kartu domain `/about` menuju `/projects?category=...`, serta tambahkan region `aria-live="polite"` untuk mengumumkan jumlah hasil filter di `/projects`.
+- [x] **Navigasi Multi-Screenshot (`ArrowLeft`/`ArrowRight`) & Indikator Posisi pada `ScreenshotLightbox`**
+  - File terkait: `components/project/ScreenshotLightbox.tsx`, `app/projects/[slug]/page.tsx`
+  - Dukung array `images` + `initialIndex` pada `ScreenshotLightbox` agar proyek dengan hero + gallery screenshot dapat dijelajahi langsung di dalam modal menggunakan tombol Prev/Next dan keyboard `ArrowLeft`/`ArrowRight` lengkap dengan indikator `1 / N`.
+- [x] **One-Click Copy Email, Character Counter & Quick Inquiry Topics pada `/contact`**
+  - File terkait: `components/contact/ContactForm.tsx`, `components/contact/CopyEmailButton.tsx`, `app/contact/page.tsx`
+  - Tambahkan tombol copy email satu klik (`navigator.clipboard`) dengan feedback visual pada kartu Direct Email, serta tampilkan penghitung karakter (`0 / 3000`) dan pill topik cepat (`SaaS Architecture`, `Monitoring / DevOps`, `Desktop / Rust Tool`, `General Inquiry`) di `ContactForm`.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -112,3 +118,6 @@
   - File terkait: `components/shared/ScrollToTop.tsx`, `app/layout.tsx`
 - [x] **Tambahkan Endpoint Health Check (`app/api/health/route.ts`) & Catatan Privasi (`/contact`)**
   - File terkait: `app/api/health/route.ts`, `app/contact/page.tsx`
+- [x] **Konfigurasi AVIF/WebP Image Optimization di `next.config.ts` & Perluasan Automated Asset/Schema Tests**
+  - File terkait: `next.config.ts`, `tests/phase9.test.ts`
+  - Aktifkan `images: { formats: ["image/avif", "image/webp"] }` dan header `X-DNS-Prefetch-Control` di `next.config.ts`, serta perluas `tests/phase9.test.ts` untuk memverifikasi keberadaan seluruh file `gallery` image di `public/` dan konsistensi metadata proyek.

@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const securityHeaders = [
   {
+    key: "X-DNS-Prefetch-Control",
+    value: "on",
+  },
+  {
     key: "X-Frame-Options",
     value: "DENY",
   },
@@ -20,6 +24,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async headers() {
     return [
       {

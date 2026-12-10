@@ -89,18 +89,61 @@ export async function runEndToEndVerification() {
     return `Catalog has ${published.length} published projects; Homepage showcases ${featured.length} featured items from the same source`;
   });
 
-  // 4. Local Image Assets Integrity
+  // 4. Local Image Assets Integrity (Hero + Gallery)
   recordTest("Local Screenshot Assets Existence", "Assets & Media", () => {
     const published = getPublishedProjects();
+    let totalImages = 0;
     for (const p of published) {
       assert(
         p.heroImage.src.startsWith("/images/projects/"),
         `Project ${p.slug} must use local /images/projects/ path, got ${p.heroImage.src}`
       );
+      assert(
+        p.heroImage.alt.trim().length > 0,
+        `Project ${p.slug} heroImage must have non-empty alt text`
+      );
       const diskPath = path.join(process.cwd(), "public", p.heroImage.src);
       assert(fs.existsSync(diskPath), `Missing image file on disk: ${diskPath}`);
+      totalImages += 1;
+
+      if (p.gallery) {
+        for (const item of p.gallery) {
+          assert(
+            item.src.startsWith("/images/projects/"),
+            `Gallery image for ${p.slug} must use local /images/projects/ path, got ${item.src}`
+          );
+          assert(
+            item.alt.trim().length > 0,
+            `Gallery image for ${p.slug} must have non-empty alt text`
+          );
+          const galleryPath = path.join(process.cwd(), "public", item.src);
+          assert(
+            fs.existsSync(galleryPath),
+            `Missing gallery image file on disk: ${galleryPath}`
+          );
+          totalImages += 1;
+        }
+      }
     }
-    return `Verified all ${published.length} project screenshots exist on disk under public/images/projects/`;
+    return `Verified all ${totalImages} hero and gallery screenshots exist on disk under public/images/projects/`;
+  });
+
+  // 4b. Project Metadata & Order Consistency
+  recordTest("Project Metadata & Order Consistency", "Data Integrity", () => {
+    const published = getPublishedProjects();
+    const seenOrders = new Set<number>();
+    for (const p of published) {
+      assert(p.overview.trim().length > 0, `Project ${p.slug} must have a non-empty overview`);
+      assert(p.techStack.length > 0, `Project ${p.slug} must have at least one techStack group`);
+      for (const group of p.techStack) {
+        assert(group.items.length > 0, `TechStack group "${group.title}" in ${p.slug} must not be empty`);
+      }
+      if (typeof p.order === "number") {
+        assert(!seenOrders.has(p.order), `Duplicate project order ${p.order} on ${p.slug}`);
+        seenOrders.add(p.order);
+      }
+    }
+    return `Verified metadata, techStack groups, and unique ordering across ${published.length} published projects`;
   });
 
   // 5. Valid vs. Invalid Slug Resolution & Uniqueness

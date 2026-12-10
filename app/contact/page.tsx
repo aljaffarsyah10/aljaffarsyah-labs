@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MessageSquare, Clock, ShieldCheck } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { CopyEmailButton } from "@/components/contact/CopyEmailButton";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -52,12 +53,15 @@ export default function ContactPage() {
                   <p className="text-xs text-muted-foreground mt-1">
                     For direct inquiries and project briefs:
                   </p>
-                  <a
-                    href="mailto:contact@aljaffarsyah.com"
-                    className="inline-block text-sm text-indigo-600 dark:text-sky-300 mt-2 font-mono underline underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
-                  >
-                    contact@aljaffarsyah.com
-                  </a>
+                  <div className="mt-2 flex flex-wrap items-center gap-2.5">
+                    <a
+                      href="mailto:contact@aljaffarsyah.com"
+                      className="inline-block text-sm text-indigo-600 dark:text-sky-300 font-mono underline underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                    >
+                      contact@aljaffarsyah.com
+                    </a>
+                    <CopyEmailButton email="contact@aljaffarsyah.com" />
+                  </div>
                 </div>
               </div>
             </div>

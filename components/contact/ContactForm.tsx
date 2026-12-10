@@ -11,9 +11,31 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
+const quickTopics = [
+  "SaaS Architecture",
+  "Monitoring / DevOps",
+  "Desktop / Rust Tool",
+  "General Inquiry",
+];
+
+const MAX_MESSAGE_LENGTH = 3000;
+
 export function ContactForm() {
   const [isPending, setIsPending] = useState(false);
   const [result, setResult] = useState<ContactActionResult | null>(null);
+  const [message, setMessage] = useState("");
+  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+
+  const handleSelectTopic = (topic: string) => {
+    setSelectedTopic(topic);
+    const prefix = `[${topic}] `;
+    const existingPrefixMatch = message.match(/^\[[^\]]+\]\s*/);
+    if (existingPrefixMatch) {
+      setMessage(prefix + message.slice(existingPrefixMatch[0].length));
+    } else {
+      setMessage(prefix + message);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -55,6 +77,8 @@ export function ContactForm() {
       setResult(res);
       if (res.success) {
         form.reset();
+        setMessage("");
+        setSelectedTopic(null);
       }
     } catch {
       setResult({
@@ -196,15 +220,60 @@ export function ContactForm() {
         </div>
 
         <div className="space-y-2">
-          <label
-            htmlFor="message"
-            className="block font-mono text-xs uppercase tracking-wider text-foreground"
+          <span className="block font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            Quick Topic
+          </span>
+          <div
+            role="group"
+            aria-label="Quick inquiry topics"
+            className="flex flex-wrap gap-2"
           >
-            Project Details / Message <span className="text-rose-500">*</span>
-          </label>
+            {quickTopics.map((topic) => {
+              const isSelected = selectedTopic === topic;
+              return (
+                <button
+                  key={topic}
+                  type="button"
+                  disabled={isPending}
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectTopic(topic)}
+                  className={`rounded-full px-3 py-1 font-mono text-[11px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    isSelected
+                      ? "bg-indigo-600 text-white dark:bg-sky-400 dark:text-slate-950 font-semibold"
+                      : "border border-border bg-background/70 text-muted-foreground hover:text-foreground hover:border-indigo-500/40 dark:hover:border-sky-400/40"
+                  }`}
+                >
+                  {topic}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor="message"
+              className="block font-mono text-xs uppercase tracking-wider text-foreground"
+            >
+              Project Details / Message <span className="text-rose-500">*</span>
+            </label>
+            <span
+              className={`font-mono text-[11px] ${
+                message.length > 2700
+                  ? "text-amber-600 dark:text-amber-400"
+                  : "text-muted-foreground"
+              }`}
+            >
+              {message.length} / {MAX_MESSAGE_LENGTH}
+            </span>
+          </div>
           <Textarea
             id="message"
             name="message"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            maxLength={MAX_MESSAGE_LENGTH}
             placeholder="Describe your product requirements, scope, timeline, or questions..."
             rows={5}
             required
