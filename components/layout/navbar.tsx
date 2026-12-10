@@ -61,7 +61,8 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`transition-colors hover:text-white py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 rounded ${
+                aria-current={isActive ? "page" : undefined}
+                className={`transition-colors hover:text-white py-1.5 px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 rounded ${
                   isActive
                     ? "text-white font-bold border-b-2 border-white"
                     : "text-slate-300"
@@ -90,7 +91,7 @@ export function Navbar() {
               <button
                 type="button"
                 aria-label="Open menu"
-                className="inline-flex items-center justify-center rounded-xl p-2.5 text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl p-2.5 text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
               >
                 <Menu className="h-6 w-6" />
               </button>
@@ -104,7 +105,7 @@ export function Navbar() {
                   ALJAFFARSYAH<span className="text-slate-400 font-light">.LABS</span>
                 </SheetTitle>
               </SheetHeader>
-              <div className="flex flex-col gap-6 text-sm uppercase tracking-[0.24em]">
+              <nav aria-label="Mobile Navigation" className="flex flex-col gap-3 text-sm font-medium uppercase tracking-wider">
                 {navItems.map((item) => {
                   const isActive =
                     item.href === "/"
@@ -114,25 +115,26 @@ export function Navbar() {
                     <Link
                       key={item.href}
                       href={item.href}
+                      aria-current={isActive ? "page" : undefined}
                       onClick={() => setIsOpen(false)}
-                      className={`py-2 transition-colors hover:text-white ${
-                        isActive ? "text-white font-bold" : "text-slate-400"
+                      className={`flex min-h-[44px] items-center rounded-lg px-2 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 ${
+                        isActive ? "text-white font-bold bg-white/5" : "text-slate-300"
                       }`}
                     >
                       {item.label}
                     </Link>
                   );
                 })}
-                <div className="pt-4 border-t border-white/10">
+                <div className="pt-4 mt-2 border-t border-white/10">
                   <Link
                     href="/contact"
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex w-full items-center justify-center rounded-full bg-slate-100 px-6 py-3 text-xs font-semibold uppercase tracking-[0.24em] text-black transition hover:bg-white"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
                   >
                     Let&apos;s Talk
                   </Link>
                 </div>
-              </div>
+              </nav>
             </SheetContent>
           </Sheet>
         </div>

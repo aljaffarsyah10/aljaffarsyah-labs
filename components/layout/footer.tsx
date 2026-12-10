@@ -8,42 +8,45 @@ export function Footer() {
           <div className="space-y-2">
             <Link
               href="/"
-              className="text-xl font-bold tracking-tight text-white hover:opacity-90 transition-opacity"
+              className="inline-block rounded text-xl font-bold tracking-tight text-white hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
             >
               ALJAFFARSYAH<span className="text-slate-400 font-light">.LABS</span>
             </Link>
-            <p className="text-xs text-slate-500 max-w-sm">
-              Engineering-led portfolio and showcase of high-performance SaaS
-              products.
+            <p className="text-xs text-slate-400 max-w-sm">
+              Engineering-led portfolio and showcase of full-stack SaaS,
+              monitoring systems, desktop utilities, and automation tools.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs uppercase tracking-[0.24em]">
+          <nav
+            aria-label="Footer Navigation"
+            className="flex flex-wrap items-center gap-6 text-xs font-medium uppercase tracking-wider"
+          >
             <Link
               href="/"
-              className="transition hover:text-white"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-1 rounded transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
             >
               Home
             </Link>
             <Link
               href="/projects"
-              className="transition hover:text-white"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-1 rounded transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
             >
               Projects
             </Link>
             <Link
               href="/about"
-              className="transition hover:text-white"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-1 rounded transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
             >
               About
             </Link>
             <Link
               href="/contact"
-              className="transition hover:text-white"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-1 rounded transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
             >
               Contact
             </Link>
-          </div>
+          </nav>
         </div>
 
         <div className="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">

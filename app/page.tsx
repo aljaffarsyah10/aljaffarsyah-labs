@@ -11,16 +11,18 @@ export const metadata: Metadata = {
 };
 
 const skills = [
-  "RUST",
   "NEXT.JS 16",
   "REACT 19",
   "TYPESCRIPT",
-  "NODE.JS",
-  "REDIS",
+  "RUST",
+  "TAURI",
   "POSTGRESQL",
+  "PRISMA",
+  "REDIS",
+  "BULLMQ",
+  "DOCKER",
+  "PLAYWRIGHT",
   "TAILWIND CSS",
-  "SIMD & PARALLEL",
-  "SYSTEM ARCHITECTURE",
 ];
 
 export default function HomePage() {
@@ -49,9 +51,10 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="max-w-2xl text-base sm:text-xl leading-relaxed text-slate-300 font-normal">
-              Aljaffarsyah Labs engineers ultra-fast web products, low-latency
-              Rust runtimes, and scalable digital architectures. Built with
-              relentless attention to performance, security, and developer clarity.
+              Aljaffarsyah Labs builds full-stack SaaS platforms, API and uptime
+              monitoring systems, local-first Rust &amp; Tauri desktop utilities,
+              and civic data automation tools — engineered with strict type
+              safety and clean architecture.
             </p>
           </div>
 
@@ -74,31 +77,35 @@ export default function HomePage() {
           {/* Quick Pillars */}
           <div className="pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs text-slate-300">
             <div className="flex items-center gap-2">
-              <Zap className="h-4 w-4 text-amber-400" />
-              <span>Sub-second Latency</span>
+              <Zap className="h-4 w-4 text-amber-400 shrink-0" />
+              <span>Full-Stack &amp; Desktop</span>
             </div>
             <div className="flex items-center gap-2">
-              <Terminal className="h-4 w-4 text-sky-400" />
-              <span>Rust & Next.js 16</span>
+              <Terminal className="h-4 w-4 text-sky-400 shrink-0" />
+              <span>Next.js 16 &amp; Rust</span>
             </div>
             <div className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-emerald-400" />
-              <span>Type-Safe Security</span>
+              <Shield className="h-4 w-4 text-emerald-400 shrink-0" />
+              <span>Type-Safe &amp; Validated</span>
             </div>
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-purple-400" />
-              <span>Production Proven</span>
+              <Sparkles className="h-4 w-4 text-purple-400 shrink-0" />
+              <span>{allProjectsCount} Shipped Projects</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* Skills Marquee */}
-      <section className="overflow-hidden border-y border-white/10 py-10 bg-black/60 backdrop-blur-md">
+      <section
+        aria-label="Core technology stack"
+        className="overflow-hidden border-y border-white/10 py-10 bg-black/60 backdrop-blur-md"
+      >
         <div className="marquee-track space-x-14 px-6 text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-400 sm:px-8">
           {skills.concat(skills).map((skill, index) => (
             <span
               key={`${skill}-${index}`}
+              aria-hidden={index >= skills.length ? "true" : undefined}
               className="opacity-60 transition-opacity hover:opacity-100 whitespace-nowrap flex items-center gap-3"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-slate-500" />
@@ -122,7 +129,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-slate-200 transition-all hover:bg-white hover:text-black"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-slate-200 transition-all hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
             >
               View All Archive ({allProjectsCount})
               <ArrowRight className="h-3.5 w-3.5" />
@@ -153,29 +160,34 @@ export default function HomePage() {
               Engineered for predictable scale, speed, and maintainability.
             </h2>
             <p className="text-base leading-relaxed text-slate-300">
-              Aljaffarsyah Labs combines scalable backend architectures (Rust,
-              Node.js, Redis, PostgreSQL) with responsive, highly accessible
-              frontends. Every system is built with strict type safety, zero
-              unnecessary bloat, and predictable latency.
+              Aljaffarsyah Labs combines full-stack TypeScript architectures
+              (Next.js 16, PostgreSQL, Prisma, Redis, BullMQ) with native Rust
+              &amp; Tauri desktop engines and automated browser pipelines. Every
+              system is built with strict type safety, clear validation, and
+              maintainable structure.
             </p>
             <div className="space-y-3 pt-2 text-sm text-slate-200">
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Next.js 16 App Router & React 19 Server Components</span>
+                <span>Next.js 16 App Router, React 19 &amp; TypeScript</span>
               </div>
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Rust native microservices & parallel processing engines</span>
+                <span>Rust &amp; Tauri local-first desktop utilities</span>
               </div>
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Zero-trust security practices & server-verified data pipelines</span>
+                <span>PostgreSQL, Prisma, Redis &amp; BullMQ job queues</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>Docker containers &amp; Playwright automation pipelines</span>
               </div>
             </div>
             <div className="pt-4">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:text-slate-300"
+                className="inline-flex items-center gap-2 rounded text-xs font-semibold uppercase tracking-wider text-white transition hover:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
               >
                 Learn More About The Lab
                 <ArrowRight className="h-4 w-4" />
@@ -189,13 +201,14 @@ export default function HomePage() {
                 Core Specializations
               </span>
               <h3 className="text-2xl font-bold text-white">
-                Full-Stack Systems & SaaS
+                Full-Stack Systems &amp; SaaS
               </h3>
             </div>
             <p className="text-sm leading-relaxed text-slate-300">
-              From building high-throughput transcoding runtimes like OmniConvert
-              to modern link attribution engines like Linkly, our work prioritizes
-              measurable performance metrics over cosmetic complexity.
+              From offline-first desktop utilities like File Converter
+              (Konverter-exe-rust) to full-stack platforms like Lynkly and
+              observability systems like APIWatch v2.0, our work spans SaaS,
+              monitoring, web utilities, and civic data automation.
             </p>
             <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10 text-xs text-slate-300">
               <div>
@@ -203,16 +216,16 @@ export default function HomePage() {
                 Next.js 16, React 19, TypeScript
               </div>
               <div>
-                <span className="block font-semibold text-white">Systems Core</span>
-                Rust, Tokio Concurrency, SIMD
+                <span className="block font-semibold text-white">Desktop &amp; Systems</span>
+                Rust, Tauri, Zustand
               </div>
               <div>
-                <span className="block font-semibold text-white">Data & Caching</span>
-                PostgreSQL, Redis, Edge Storage
+                <span className="block font-semibold text-white">Data &amp; Queues</span>
+                PostgreSQL, Prisma, Redis, BullMQ
               </div>
               <div>
-                <span className="block font-semibold text-white">Deployment</span>
-                Vercel, Docker, AWS ECS
+                <span className="block font-semibold text-white">Infra &amp; Automation</span>
+                Docker, Playwright, Caddy
               </div>
             </div>
           </div>
@@ -237,7 +250,7 @@ export default function HomePage() {
           <div className="pt-2">
             <Link
               href="/contact"
-              className="inline-flex rounded-full bg-white px-10 py-4 text-xs font-semibold uppercase tracking-wider text-black transition-all hover:bg-slate-200 hover:shadow-xl hover:shadow-white/10 active:scale-[0.98]"
+              className="inline-flex rounded-full bg-white px-10 py-4 text-xs font-semibold uppercase tracking-wider text-black transition-all hover:bg-slate-200 hover:shadow-xl hover:shadow-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
             >
               Get in Touch
             </Link>
