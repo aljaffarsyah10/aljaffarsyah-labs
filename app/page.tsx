@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  openGraph: {
+    title: "Aljaffarsyah Labs | Software & SaaS Portfolio",
+    description:
+      "Engineering-led portfolio and showcase of 16 shipped SaaS platforms, monitoring systems, Rust/Tauri desktop utilities, and modern web applications.",
+    url: "/",
+    type: "website",
+  },
 };
 
 const skills = [

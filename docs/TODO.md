@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (24/24 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (25/25 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -176,6 +176,12 @@
 - [x] **Shortcut `V` Toggle `Grid | Carousel` & Skeleton View Switcher di `/projects`**
   - File terkait: `components/project/ProjectsCatalogClient.tsx`, `app/projects/loading.tsx`
   - Tambahkan pintasan keyboard `v` (saat fokus tidak di elemen form) untuk beralih antara mode `Grid` dan `Carousel` di `/projects` (plus `print:hidden` pada bar filter), serta tambahkan placeholder switcher di `app/projects/loading.tsx` agar transisi tanpa layout shift.
+- [x] **Dokumentasi Shortcut `V` di `KeyboardShortcutsModal`**
+  - File terkait: `components/shared/KeyboardShortcutsModal.tsx`
+  - Tambahkan entri pintasan `V` (*Toggle Grid / Carousel view on Projects catalog*) ke `KeyboardShortcutsModal` agar seluruh pintasan aktif terdokumentasi lengkap.
+- [x] **Prefetch Proyek Sebelum/Sesudah (`router.prefetch`) pada `ProjectKeyboardNav`**
+  - File terkait: `components/project/ProjectKeyboardNav.tsx`
+  - Lakukan `router.prefetch` untuk `previousSlug` dan `nextSlug` di `ProjectKeyboardNav` agar perpindahan antar studi kasus dengan tombol `[` / `]` terasa instan.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -280,3 +286,6 @@
 - [x] **Verifikasi Kelengkapan `llms.txt`, `projects.json` & Pintasan di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memastikan `/llms.txt` dan `/projects.json` memuat seluruh 16 proyek beserta URL yang valid, dan `KeyboardShortcutsModal` mendokumentasikan pintasan aktif.
+- [x] **Verifikasi Metadata SEO Seluruh Rute Utama (`/`, `/projects`, `/about`, `/contact`) di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` yang memvalidasi `metadata` pada `app/page.tsx`, `app/projects/page.tsx`, `app/about/page.tsx`, dan `app/contact/page.tsx` (memastikan `title`, `description`, `alternates.canonical`, dan `openGraph` terisi lengkap).

@@ -15,6 +15,15 @@ export function ProjectKeyboardNav({
   const router = useRouter();
 
   useEffect(() => {
+    if (previousSlug) {
+      router.prefetch(`/projects/${previousSlug}`);
+    }
+    if (nextSlug) {
+      router.prefetch(`/projects/${nextSlug}`);
+    }
+  }, [previousSlug, nextSlug, router]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;

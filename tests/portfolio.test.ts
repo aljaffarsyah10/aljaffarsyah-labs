@@ -31,6 +31,10 @@ import NotFoundPage from "../app/not-found";
 import { ProjectCarousel } from "../components/project/ProjectCarousel";
 import { trapDialogFocus } from "../lib/focus-trap";
 import { cn } from "../lib/utils";
+import { metadata as homeMetadata } from "../app/page";
+import { metadata as projectsMetadata } from "../app/projects/page";
+import { metadata as aboutMetadata } from "../app/about/page";
+import { metadata as contactMetadata } from "../app/contact/page";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -618,6 +622,29 @@ export async function runEndToEndVerification() {
     }
 
     return `Verified llms.txt & projects.json completeness (${published.length} projects) and KeyboardShortcutsModal entries`;
+  });
+
+  // 11. Primary Route SEO Metadata Verification
+  await recordTest("Primary Route SEO Metadata", "SEO & Metadata", () => {
+    const routes = [
+      { route: "/", meta: homeMetadata, expectedCanonical: "/" },
+      { route: "/projects", meta: projectsMetadata, expectedCanonical: "/projects" },
+      { route: "/about", meta: aboutMetadata, expectedCanonical: "/about" },
+      { route: "/contact", meta: contactMetadata, expectedCanonical: "/contact" },
+    ];
+    for (const { route, meta, expectedCanonical } of routes) {
+      assert(Boolean(meta.title), `Route ${route} metadata must define title`);
+      assert(
+        typeof meta.description === "string" && meta.description.length > 20,
+        `Route ${route} metadata must define description`
+      );
+      assert(
+        meta.alternates?.canonical === expectedCanonical,
+        `Route ${route} canonical must be ${expectedCanonical}, got ${String(meta.alternates?.canonical)}`
+      );
+      assert(Boolean(meta.openGraph?.title), `Route ${route} metadata must define openGraph.title`);
+    }
+    return `Verified title, description, canonical, and openGraph metadata across ${routes.length} primary routes`;
   });
 
   // Print Summary Table
