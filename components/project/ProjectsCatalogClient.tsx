@@ -75,6 +75,7 @@ export function ProjectsCatalogClient({
   const featuredOnly = searchParams.get("featured") === "true";
   const viewParam = searchParams.get("view");
   const viewMode: ViewMode = viewParam === "carousel" ? "carousel" : "grid";
+  const slideParam = searchParams.get("slide") || undefined;
 
   const selectedCategory: "All" | PublicProjectCategory = categories.includes(
     categoryParam as "All" | PublicProjectCategory
@@ -91,9 +92,18 @@ export function ProjectsCatalogClient({
       params.set("view", "carousel");
     } else {
       params.delete("view");
+      params.delete("slide");
     }
     const queryString = params.toString();
     router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
+  };
+
+  const handleSlideChange = (slug: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("slide", slug);
+    router.replace(`${pathname}?${params.toString()}`, {
       scroll: false,
     });
   };
@@ -473,7 +483,11 @@ export function ProjectsCatalogClient({
       <div role="region" aria-label="Project results">
         {filteredProjects.length > 0 ? (
           viewMode === "carousel" ? (
-            <ProjectCarousel projects={filteredProjects} />
+            <ProjectCarousel
+              projects={filteredProjects}
+              initialSlideSlug={slideParam}
+              onSlideChange={handleSlideChange}
+            />
           ) : (
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {filteredProjects.map((project) => (

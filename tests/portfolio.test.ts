@@ -28,6 +28,7 @@ import {
 import ErrorBoundary from "../app/error";
 import GlobalErrorBoundary from "../app/global-error";
 import NotFoundPage from "../app/not-found";
+import { ProjectCarousel } from "../components/project/ProjectCarousel";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -363,6 +364,31 @@ export async function runEndToEndVerification() {
     assert(typeof GlobalErrorBoundary === "function", "app/global-error.tsx must export a default component");
     assert(typeof NotFoundPage === "function", "app/not-found.tsx must export a default component");
     return "Verified app/error.tsx, app/global-error.tsx, and app/not-found.tsx default component exports";
+  });
+
+  // 5a-quater. Canonical URL & Carousel Integration
+  await recordTest("Canonical URL & Carousel Integration", "Routing & UI Integration", async () => {
+    const mapUrls = new Set(sitemap().map((m) => m.url));
+    const jsonRes = await getProjectsJson().json() as {
+      projects: Array<{ slug: string; url: string }>;
+    };
+    const rssBody = await getFeedXml().text();
+
+    for (const proj of jsonRes.projects) {
+      assert(mapUrls.has(proj.url), `Sitemap missing canonical URL ${proj.url}`);
+      assert(rssBody.includes(proj.url), `RSS feed missing canonical URL ${proj.url}`);
+    }
+
+    assert(typeof ProjectCarousel === "function", "ProjectCarousel must be exported");
+    const catalogSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ProjectsCatalogClient.tsx"),
+      "utf-8"
+    );
+    assert(
+      catalogSrc.includes("ProjectCarousel") && catalogSrc.includes("carousel"),
+      "ProjectsCatalogClient must integrate ProjectCarousel and carousel view mode"
+    );
+    return `Verified canonical URL parity across sitemap/JSON/RSS (${jsonRes.projects.length} projects) and Carousel integration`;
   });
 
   // 5b. PublicProjectCategory Coverage & Validity

@@ -8,6 +8,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  ImageOff,
   Pause,
   Play,
   Star,
@@ -17,13 +18,27 @@ import { TechBadge } from "@/components/project/TechBadge";
 
 interface ProjectCarouselProps {
   projects: Project[];
+  initialSlideSlug?: string;
+  onSlideChange?: (slug: string) => void;
 }
 
-export function ProjectCarousel({ projects }: ProjectCarouselProps) {
-  const [rawIndex, setRawIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+export function ProjectCarousel({
+  projects,
+  initialSlideSlug,
+  onSlideChange,
+}: ProjectCarouselProps) {
+  const [rawIndex, setRawIndex] = useState(() => {
+    if (!initialSlideSlug) return 0;
+    const idx = projects.findIndex((p) => p.slug === initialSlideSlug);
+    return idx >= 0 ? idx : 0;
+  });
+  const [isPlaying, setIsPlaying] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
+  const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
   const touchStartX = useRef<number | null>(null);
 
   const total = projects.length;
@@ -31,7 +46,12 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
   const goTo = (index: number) => {
     if (total === 0) return;
-    setRawIndex((index + total) % total);
+    const nextIdx = (index + total) % total;
+    setRawIndex(nextIdx);
+    const targetProject = projects[nextIdx];
+    if (targetProject) {
+      onSlideChange?.(targetProject.slug);
+    }
   };
 
   const goPrev = () => goTo(activeIndex - 1);
@@ -192,18 +212,30 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
             href={`/projects/${activeProject.slug}`}
             className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-slate-900/95 dark:bg-zinc-950 shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {activeProject.heroImage?.src ? (
+            {activeProject.heroImage?.src &&
+            !failedSrcs[activeProject.heroImage.src] ? (
               <Image
                 src={activeProject.heroImage.src}
                 alt={activeProject.heroImage.alt}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 700px"
+                onError={() =>
+                  setFailedSrcs((prev) => ({
+                    ...prev,
+                    [activeProject.heroImage.src]: true,
+                  }))
+                }
                 className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center font-mono text-xs uppercase text-slate-400">
-                No Preview
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 font-mono text-xs uppercase text-slate-400">
+                <ImageOff className="h-7 w-7" />
+                <span>
+                  {activeProject.heroImage?.src
+                    ? "Preview unavailable"
+                    : "No Preview"}
+                </span>
               </div>
             )}
 

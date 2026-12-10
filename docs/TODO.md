@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (21/21 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (22/22 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -158,6 +158,12 @@
 - [x] **Interactive Tech Tags pada `ProjectCarousel` & Entri Carousel di `CommandPalette`**
   - File terkait: `components/project/ProjectCarousel.tsx`, `components/shared/CommandPalette.tsx`
   - Jadikan `TechBadge` pada slide `ProjectCarousel` dapat diklik menuju `/projects?q=<tag>` dan tambahkan opsi cepat `"Projects (Carousel View)"` (`/projects?view=carousel`) di `CommandPalette`.
+- [x] **Graceful Image Error Fallback & Reduced-Motion Initial State pada `ProjectCarousel`**
+  - File terkait: `components/project/ProjectCarousel.tsx`
+  - Tambahkan handler `onError` (`failedSrc` per slide) pada `<Image>` di `ProjectCarousel` agar menampilkan fallback rapi bila gambar gagal dimuat, serta sinkronkan state awal `isPlaying` dengan `prefers-reduced-motion: reduce` sehingga tombol kontrol konsisten menampilkan `"Paused"`.
+- [x] **Deep-Link Slide Awal (`?slide=<slug>`) pada `ProjectCarousel` & `ProjectsCatalogClient`**
+  - File terkait: `components/project/ProjectCarousel.tsx`, `components/project/ProjectsCatalogClient.tsx`
+  - Dukung parameter URL `?slide=<slug>` untuk langsung membuka slide proyek tertentu saat mengakses `/projects?view=carousel&slide=...` dan perbarui query `slide` secara ringan saat pengguna berpindah slide secara manual.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -253,3 +259,6 @@
 - [x] **Root Error Boundary (`app/global-error.tsx`) & Verifikasi Error/404 Exports di `tests/portfolio.test.ts`**
   - File terkait: `app/global-error.tsx`, `tests/portfolio.test.ts`
   - Tambahkan `app/global-error.tsx` (dengan `<html>`/`<body>`, tombol `Try Again`, dan tautan ke `/`) sebagai fallback tingkat root layout di Next.js App Router, serta verifikasi eksistensi dan ekspor `app/error.tsx`, `app/global-error.tsx`, dan `app/not-found.tsx` di `tests/portfolio.test.ts`.
+- [x] **Verifikasi Canonical URL & Carousel Integration di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memvalidasi konsistensi URL kanonis antara `sitemap.ts`, `feed.xml`, dan `projects.json`, serta memastikan `ProjectCarousel` dan mode `?view=carousel` terintegrasi di `ProjectsCatalogClient`.
