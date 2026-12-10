@@ -10,6 +10,27 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#050816",
     theme_color: "#4f46e5",
+    categories: ["developer tools", "productivity", "portfolio"],
+    shortcuts: [
+      {
+        name: "All Projects",
+        short_name: "Projects",
+        url: "/projects",
+        description: "Browse all 16 shipped software projects",
+      },
+      {
+        name: "About the Lab",
+        short_name: "About",
+        url: "/about",
+        description: "Engineering philosophy and core technologies",
+      },
+      {
+        name: "Contact",
+        short_name: "Contact",
+        url: "/contact",
+        description: "Send a project inquiry",
+      },
+    ],
     icons: [
       {
         src: "/icon",

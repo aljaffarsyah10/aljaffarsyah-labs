@@ -134,7 +134,7 @@ export default function HomePage() {
       </section>
 
       {/* Selected Featured Projects */}
-      <section className="px-6 py-24 sm:px-8" id="projects">
+      <section className="scroll-mt-20 px-6 py-24 sm:px-8" id="projects">
         <div className="mx-auto max-w-[1200px] space-y-12">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="space-y-3">
@@ -179,7 +179,7 @@ export default function HomePage() {
       </section>
 
       {/* Engineering Philosophy Section */}
-      <section className="bg-muted/30 dark:bg-slate-900/30 border-y border-border px-6 py-24 sm:px-8" id="about">
+      <section className="scroll-mt-20 bg-muted/30 dark:bg-slate-900/30 border-y border-border px-6 py-24 sm:px-8" id="about">
         <div className="mx-auto max-w-[1200px] grid gap-12 lg:grid-cols-2 items-center">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
@@ -257,7 +257,7 @@ export default function HomePage() {
       </section>
 
       {/* Contact CTA Section */}
-      <section className="px-6 py-24 sm:px-8" id="contact">
+      <section className="scroll-mt-20 px-6 py-24 sm:px-8" id="contact">
         <div className="glass-card mx-auto max-w-[1000px] rounded-[2.5rem] border border-indigo-500/20 dark:border-sky-400/20 p-12 sm:p-16 text-center space-y-8">
           <div className="space-y-4">
             <span className="text-xs font-medium uppercase tracking-wider text-indigo-600 dark:text-sky-300">

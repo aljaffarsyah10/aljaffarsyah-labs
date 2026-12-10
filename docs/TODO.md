@@ -10,8 +10,8 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (14/14 skenario lulus) |
-| Production Build | `npm run build` | **PASS** (47/47 static/SSG routes) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (15/15 skenario lulus) |
+| Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
 
@@ -98,6 +98,9 @@
 - [x] **Keyboard Shortcut `[` / `]` Navigasi Previous / Next Project pada Detail Studi Kasus**
   - File terkait: `components/project/ProjectKeyboardNav.tsx`, `app/projects/[slug]/page.tsx`
   - Tambahkan komponen client ringan untuk navigasi antar proyek menggunakan tombol `[` (Previous) dan `]` (Next) saat tidak ada dialog modal yang terbuka maupun elemen form yang sedang fokus, lengkap dengan petunjuk `<kbd>` halus pada kartu navigasi bawah.
+- [x] **Fixed-Navbar Anchor Offset (`scroll-mt-20`) pada Section `#projects`, `#about`, `#contact`**
+  - File terkait: `app/page.tsx`
+  - Tambahkan `scroll-mt-20` pada section `#projects`, `#about`, dan `#contact` di halaman utama agar saat navigasi menggunakan hash URL (`/#projects`, `/#about`, `/#contact`), judul section tidak tertutup oleh navbar fixed setinggi 80px.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -112,6 +115,9 @@
 - [x] **Page-Specific `openGraph`/`twitter` Metadata (`/projects`, `/about`, `/contact`) & `llms.txt` Index**
   - File terkait: `app/projects/page.tsx`, `app/about/page.tsx`, `app/contact/page.tsx`, `app/llms.txt/route.ts`
   - Lengkapi metadata `openGraph` dan `twitter` spesifik per halaman pada `/projects`, `/about`, dan `/contact` (agar tidak fallback ke judul/URL root saat dibagikan), serta sediakan endpoint statis `/llms.txt` berisi ringkasan terstruktur ke-16 proyek.
+- [x] **PWA `shortcuts` & `categories` pada Web Manifest (`app/manifest.ts`)**
+  - File terkait: `app/manifest.ts`
+  - Tambahkan `shortcuts` (Projects, About, Contact) dan `categories` pada `app/manifest.ts` untuk meningkatkan dukungan PWA installable.
 
 ### 3. Kebersihan Repository (Cleanup File Sisa)
 - [x] **Hapus File Stub 0-Byte Sisa Scaffold Awal**
@@ -166,3 +172,6 @@
 - [x] **Static `/feed.xml` (RSS 2.0 Feed) & Validasi di Test Suite**
   - File terkait: `app/feed.xml/route.ts`, `components/layout/footer.tsx`, `tests/portfolio.test.ts`
   - Sediakan endpoint statis RSS 2.0 `/feed.xml` untuk ke-16 proyek (dengan XML escaping yang aman), tambahkan tautan `/feed.xml` yang halus di footer, dan tambahkan pengujian di `tests/portfolio.test.ts`.
+- [x] **Header `Cache-Control: no-store` pada `/api/health` & Pengujian Health/Manifest di Test Suite**
+  - File terkait: `app/api/health/route.ts`, `tests/portfolio.test.ts`
+  - Tambahkan header `Cache-Control: no-store` pada response `app/api/health/route.ts` agar status health check tidak pernah di-cache oleh CDN/proxy, dan tambahkan pengujian untuk `GET` `/api/health` serta `manifest()` di `tests/portfolio.test.ts`.

@@ -13,6 +13,8 @@ import robots from "../app/robots";
 import { GET as getLlmsTxt } from "../app/llms.txt/route";
 import { GET as getProjectsJson } from "../app/projects.json/route";
 import { GET as getFeedXml } from "../app/feed.xml/route";
+import { GET as getHealth } from "../app/api/health/route";
+import manifest from "../app/manifest";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -150,6 +152,32 @@ export async function runEndToEndVerification() {
       );
     }
     return `Static /feed.xml returns 200 application/rss+xml with all ${slugs.length} project items`;
+  });
+
+  // 2e. Web Manifest & PWA Shortcuts Verification
+  await recordTest("Web Manifest & PWA Shortcuts", "SEO & PWA", () => {
+    const m = manifest();
+    assert(Boolean(m.name && m.short_name), "Manifest must define name and short_name");
+    assert(m.start_url === "/", "Manifest start_url must be /");
+    assert((m.icons?.length || 0) >= 2, "Manifest must include at least 2 icons");
+    assert((m.shortcuts?.length || 0) >= 3, "Manifest must include at least 3 PWA shortcuts");
+    assert((m.categories?.length || 0) >= 1, "Manifest must include categories");
+    return `Manifest verified with ${m.icons?.length} icons and ${m.shortcuts?.length} PWA shortcuts`;
+  });
+
+  // 2f. Health Endpoint & No-Store Cache Header Verification
+  await recordTest("Health Endpoint & No-Store Cache Header", "Reliability & Ops", async () => {
+    const response = await getHealth();
+    assert(response.status === 200, `Expected 200 from /api/health, got ${response.status}`);
+    const cacheControl = response.headers.get("Cache-Control") || "";
+    assert(
+      cacheControl.includes("no-store"),
+      `Expected Cache-Control to include no-store, got "${cacheControl}"`
+    );
+    const data = (await response.json()) as { status: string; projects: number };
+    assert(data.status === "ok", `Expected health status "ok", got "${data.status}"`);
+    assert(data.projects === 16, `Expected 16 projects in health payload, got ${data.projects}`);
+    return `/api/health returns 200 ok with Cache-Control: ${cacheControl}`;
   });
 
   // 3. Single Source of Truth (16 Published + Featured)
