@@ -19,6 +19,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/about",
   },
+  openGraph: {
+    title: "About | Aljaffarsyah Labs",
+    description:
+      "Engineering philosophy, shipped product domains, and core technologies behind Aljaffarsyah Labs.",
+    url: "/about",
+    type: "profile",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About | Aljaffarsyah Labs",
+    description:
+      "Engineering philosophy, shipped product domains, and core technologies behind Aljaffarsyah Labs.",
+  },
 };
 
 const principles = [

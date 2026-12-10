@@ -65,6 +65,12 @@
 - [x] **One-Click Copy Email, Character Counter & Quick Inquiry Topics pada `/contact`**
   - File terkait: `components/contact/ContactForm.tsx`, `components/contact/CopyEmailButton.tsx`, `app/contact/page.tsx`
   - Tambahkan tombol copy email satu klik (`navigator.clipboard`) dengan feedback visual pada kartu Direct Email, serta tampilkan penghitung karakter (`0 / 3000`) dan pill topik cepat (`SaaS Architecture`, `Monitoring / DevOps`, `Desktop / Rust Tool`, `General Inquiry`) di `ContactForm`.
+- [x] **Interactive Skills Marquee & Category Quick-Browse pada Halaman Utama (`app/page.tsx`)**
+  - File terkait: `app/page.tsx`
+  - Jadikan item pada Skills Marquee dapat diklik menuju `/projects?q=<skill>` dan tambahkan bar tautan cepat 5 kategori proyek beserta jumlah masing-masing di bawah header *Featured Case Studies* menuju `/projects?category=...`.
+- [x] **Contextual Project Inquiry Deep-Link (`/contact?project=...`)**
+  - File terkait: `app/projects/[slug]/page.tsx`, `app/contact/page.tsx`, `components/contact/ContactForm.tsx`
+  - Kirim parameter `?project=<title>` dari tombol CTA `"Contact Developer"` di halaman detail proyek menuju `/contact`, lalu tampilkan banner konteks proyek dan pre-fill pembuka pesan di `ContactForm` (dibungkus `Suspense` agar tetap static/SSG friendly).
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -76,6 +82,9 @@
 - [x] **Semantic Breadcrumb Navigation & `BreadcrumbList` / `CollectionPage` / `ProfilePage` JSON-LD**
   - File terkait: `app/projects/[slug]/page.tsx`, `app/projects/page.tsx`, `app/about/page.tsx`
   - Tambahkan navigasi breadcrumb semantik (`Home / Projects / [Category] / [Title]` dengan link kategori ke `/projects?category=...`) beserta JSON-LD `BreadcrumbList` pada `/projects/[slug]`, serta JSON-LD `CollectionPage` pada `/projects` dan `ProfilePage` pada `/about`.
+- [x] **Page-Specific `openGraph`/`twitter` Metadata (`/projects`, `/about`, `/contact`) & `llms.txt` Index**
+  - File terkait: `app/projects/page.tsx`, `app/about/page.tsx`, `app/contact/page.tsx`, `app/llms.txt/route.ts`
+  - Lengkapi metadata `openGraph` dan `twitter` spesifik per halaman pada `/projects`, `/about`, dan `/contact` (agar tidak fallback ke judul/URL root saat dibagikan), serta sediakan endpoint statis `/llms.txt` berisi ringkasan terstruktur ke-16 proyek.
 
 ### 3. Kebersihan Repository (Cleanup File Sisa)
 - [x] **Hapus File Stub 0-Byte Sisa Scaffold Awal**

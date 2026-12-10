@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Terminal, Zap, Shield, Sparkles } from "lucide-react";
 import { getFeaturedProjects, getPublishedProjects } from "@/lib/projects";
+import type { PublicProjectCategory } from "@/types/project";
 import { ProjectCard } from "@/components/project/ProjectCard";
 
 export const metadata: Metadata = {
@@ -28,9 +29,22 @@ const skills = [
   "TAILWIND CSS",
 ];
 
+const categories: PublicProjectCategory[] = [
+  "SaaS & Productivity",
+  "Monitoring & DevOps",
+  "Web Utility",
+  "Desktop & Utility",
+  "GovTech & Data",
+];
+
 export default function HomePage() {
   const featuredProjects = getFeaturedProjects();
-  const allProjectsCount = getPublishedProjects().length;
+  const publishedProjects = getPublishedProjects();
+  const allProjectsCount = publishedProjects.length;
+  const categoryCounts = categories.map((category) => ({
+    category,
+    count: publishedProjects.filter((p) => p.category === category).length,
+  }));
 
   return (
     <div className="relative overflow-hidden pt-20">
@@ -101,13 +115,14 @@ export default function HomePage() {
       <section className="overflow-hidden border-y border-border py-10 bg-muted/40 dark:bg-slate-950/60 backdrop-blur-md">
         <div className="marquee-track space-x-14 px-6 text-xl sm:text-2xl font-bold uppercase tracking-wider text-muted-foreground sm:px-8">
           {skills.map((skill, index) => (
-            <span
+            <Link
               key={`${skill}-${index}`}
-              className="opacity-70 transition-opacity hover:opacity-100 whitespace-nowrap flex items-center gap-3"
+              href={`/projects?q=${encodeURIComponent(skill)}`}
+              className="opacity-70 transition-all hover:opacity-100 hover:text-foreground whitespace-nowrap flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500" />
               {skill}
-            </span>
+            </Link>
           ))}
           {skills.map((skill, index) => (
             <span
@@ -142,6 +157,22 @@ export default function HomePage() {
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
+
+          <nav
+            aria-label="Browse projects by category"
+            className="flex flex-wrap items-center gap-2.5"
+          >
+            {categoryCounts.map(({ category, count }) => (
+              <Link
+                key={category}
+                href={`/projects?category=${encodeURIComponent(category)}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-3.5 py-1.5 font-mono text-xs text-muted-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span>{category}</span>
+                <span className="text-indigo-600 dark:text-sky-300">({count})</span>
+              </Link>
+            ))}
+          </nav>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((project) => (

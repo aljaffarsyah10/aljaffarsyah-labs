@@ -11,6 +11,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/projects",
   },
+  openGraph: {
+    title: "Projects | Aljaffarsyah Labs",
+    description:
+      "Curated project archive of 16 software engineering, monitoring, desktop utility, and SaaS products by Aljaffarsyah Labs.",
+    url: "/projects",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects | Aljaffarsyah Labs",
+    description:
+      "Curated project archive of 16 software engineering, monitoring, desktop utility, and SaaS products by Aljaffarsyah Labs.",
+  },
 };
 
 export default function ProjectsPage() {

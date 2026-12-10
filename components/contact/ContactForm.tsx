@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, AlertCircle, Loader2, Send } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { CheckCircle2, AlertCircle, Loader2, Send, Sparkles } from "lucide-react";
 import {
   submitContactInquiry,
   type ContactActionResult,
@@ -21,9 +22,15 @@ const quickTopics = [
 const MAX_MESSAGE_LENGTH = 3000;
 
 export function ContactForm() {
+  const searchParams = useSearchParams();
+  const projectParam = searchParams.get("project")?.trim() || "";
   const [isPending, setIsPending] = useState(false);
   const [result, setResult] = useState<ContactActionResult | null>(null);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(() =>
+    projectParam
+      ? `Hi, I'm interested in discussing a project similar to ${projectParam}.\n\n`
+      : ""
+  );
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
 
   const handleSelectTopic = (topic: string) => {
@@ -133,6 +140,15 @@ export function ContactForm() {
           Share your project scope or questions below.
         </p>
       </div>
+
+      {projectParam && (
+        <div className="flex items-center gap-2.5 rounded-2xl border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-4 py-3 text-xs text-indigo-700 dark:text-sky-200">
+          <Sparkles className="h-4 w-4 shrink-0" />
+          <span>
+            Inquiring about: <strong className="font-semibold">{projectParam}</strong>
+          </span>
+        </div>
+      )}
 
       {result?.error && (
         <div

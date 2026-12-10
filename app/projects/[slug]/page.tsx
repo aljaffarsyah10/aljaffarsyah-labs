@@ -449,7 +449,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </h2>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/contact"
+              href={`/contact?project=${encodeURIComponent(project.title)}`}
               className="gradient-cta inline-flex rounded-full px-8 py-3.5 text-xs font-semibold uppercase tracking-wider shadow-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Contact Developer

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Mail, MessageSquare, Clock, ShieldCheck } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -9,6 +10,19 @@ export const metadata: Metadata = {
     "Get in touch with Aljaffarsyah Labs for project inquiries, software architecture, and collaboration.",
   alternates: {
     canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact | Aljaffarsyah Labs",
+    description:
+      "Get in touch with Aljaffarsyah Labs for project inquiries, software architecture, and collaboration.",
+    url: "/contact",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact | Aljaffarsyah Labs",
+    description:
+      "Get in touch with Aljaffarsyah Labs for project inquiries, software architecture, and collaboration.",
   },
 };
 
@@ -37,7 +51,13 @@ export default function ContactPage() {
         {/* Content Layout: Form & Info */}
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <ContactForm />
+            <Suspense
+              fallback={
+                <div className="glass-card rounded-3xl border border-border p-8 sm:p-10 h-[520px] animate-pulse" />
+              }
+            >
+              <ContactForm />
+            </Suspense>
           </div>
 
           <div className="space-y-6">
