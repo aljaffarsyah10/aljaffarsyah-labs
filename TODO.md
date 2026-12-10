@@ -11,7 +11,7 @@
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
 | Automated Suite | `npx tsx tests/phase9.test.ts` | **PASS** (9/9 skenario lulus) |
-| Production Build | `npm run build` | **PASS** (26/26 static/SSG routes) |
+| Production Build | `npm run build` | **PASS** (28/28 static/SSG routes) |
 
 ---
 
@@ -91,3 +91,18 @@
   - Pertimbangkan switcher bahasa Inggris / Indonesia di masa depan mengingat adanya proyek lokal Indonesia (`PovertyWatch`, `BPS Sitaro Content Sync`, `BookEase`).
 - [ ] **Aktifkan Analytics Ramah Privasi Pasca-Launch**
   - Pertimbangkan Vercel Web Analytics (zero-cookie, ringan) untuk memantau proyek mana yang paling sering dilihat pengunjung setelah website live.
+- [ ] **Tambahkan HTTP Security Headers di `next.config.ts`**
+  - File terkait: `next.config.ts`
+  - Tambahkan header keamanan standar (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`).
+- [ ] **Tambahkan Related Projects (Proyek Sejenis) di Detail Proyek**
+  - File terkait: `app/projects/[slug]/page.tsx`
+  - Tampilkan 2–3 proyek lain dari kategori yang sama di bawah studi kasus selain navigasi Previous / Next.
+- [ ] **Akses Command Palette di Mobile & Tablet**
+  - File terkait: `components/shared/CommandPalette.tsx`, `components/layout/navbar.tsx`
+  - Saat ini tombol `Ctrl+K` hanya tampil di layar `lg:` (`hidden lg:inline-flex`). Tambahkan ikon search ringkas di navbar mobile/tablet atau di dalam mobile drawer agar Quick Jump bisa dipakai di semua perangkat.
+- [ ] **Tambahkan Dynamic Per-Project OpenGraph Image (`app/projects/[slug]/opengraph-image.tsx`)**
+  - Generate kartu OG 1200×630 konsisten per proyek (nomor, kategori, judul, tagline, dan branding Aljaffarsyah Labs) agar preview link lebih seragam saat dibagikan.
+- [ ] **Tambahkan Tombol Floating Back-to-Top (`ScrollToTop`)**
+  - Membantu navigasi cepat ke atas pada daftar 16 proyek di `/projects` dan studi kasus panjang di mobile.
+- [ ] **Tambahkan Endpoint Health Check (`app/api/health/route.ts`) & Catatan Privasi (`/contact`)**
+  - Endpoint `GET /api/health` ringan untuk pemantauan uptime (cocok dipantau dengan UptimeWatch / APIWatch), serta ringkasan kebijakan privasi singkat di halaman `/contact` mengenai penanganan pesan inquiry.
