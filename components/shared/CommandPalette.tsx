@@ -121,11 +121,14 @@ export function CommandPalette({
       }));
   }, [projects, query]);
 
-  const totalItems =
+  const trimmedQuery = query.trim();
+  const hasSearchAction = trimmedQuery.length > 0;
+  const searchActionIndex =
     1 +
     filteredPages.length +
     filteredCategories.length +
     filteredProjects.length;
+  const totalItems = searchActionIndex + (hasSearchAction ? 1 : 0);
   const safeActiveIndex =
     totalItems > 0 ? Math.min(activeIndex, totalItems - 1) : 0;
 
@@ -155,6 +158,10 @@ export function CommandPalette({
     const projectIndex = categoryIndex - filteredCategories.length;
     if (projectIndex >= 0 && projectIndex < filteredProjects.length) {
       navigateTo(`/projects/${filteredProjects[projectIndex].slug}`);
+      return;
+    }
+    if (hasSearchAction && index === searchActionIndex) {
+      navigateTo(`/projects?q=${encodeURIComponent(trimmedQuery)}`);
     }
   };
 
@@ -473,9 +480,42 @@ export function CommandPalette({
               {filteredPages.length === 0 &&
                 filteredCategories.length === 0 &&
                 filteredProjects.length === 0 && (
-                <p className="py-8 text-center text-sm text-muted-foreground">
+                <p className="py-6 text-center text-sm text-muted-foreground">
                   No matching pages or projects for &quot;{query}&quot;.
                 </p>
+              )}
+
+              {hasSearchAction && (
+                <div className="pt-2 border-t border-border/70">
+                  <button
+                    id={`command-palette-option-${searchActionIndex}`}
+                    role="option"
+                    aria-selected={safeActiveIndex === searchActionIndex}
+                    ref={(el) => {
+                      itemRefs.current[searchActionIndex] = el;
+                    }}
+                    type="button"
+                    onMouseEnter={() => setActiveIndex(searchActionIndex)}
+                    onClick={() =>
+                      navigateTo(
+                        `/projects?q=${encodeURIComponent(trimmedQuery)}`
+                      )
+                    }
+                    className={`flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-left text-sm text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      safeActiveIndex === searchActionIndex
+                        ? "bg-muted ring-1 ring-indigo-500/40 dark:ring-sky-400/40"
+                        : ""
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2.5 truncate pr-2">
+                      <Search className="h-4 w-4 shrink-0 text-indigo-600 dark:text-sky-300" />
+                      <span className="truncate">
+                        Search &quot;{trimmedQuery}&quot; in Projects
+                      </span>
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                  </button>
+                </div>
               )}
             </div>
           </div>

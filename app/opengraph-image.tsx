@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 
+export const alt = "Aljaffarsyah Labs | Software & SaaS Portfolio";
+
 export const size = {
   width: 1200,
   height: 630,

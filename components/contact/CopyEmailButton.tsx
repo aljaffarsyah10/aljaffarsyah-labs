@@ -40,6 +40,9 @@ export function CopyEmailButton({
           <span>Copy Email</span>
         </>
       )}
+      <span className="sr-only" aria-live="polite">
+        {copied ? `Email address ${email} copied to clipboard` : ""}
+      </span>
     </button>
   );
 }

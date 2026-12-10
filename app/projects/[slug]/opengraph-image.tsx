@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 import { getAllPublishedProjectSlugs, getProjectBySlug } from "@/lib/projects";
 
+export const alt = "Aljaffarsyah Labs Project Case Study";
+
 export const size = {
   width: 1200,
   height: 630,

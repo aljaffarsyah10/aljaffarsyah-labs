@@ -57,6 +57,9 @@ export function ShareProjectButton({ title }: ShareProjectButtonProps) {
           <span>Share / Copy Link</span>
         </>
       )}
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Project link copied to clipboard" : ""}
+      </span>
     </button>
   );
 }

@@ -191,6 +191,12 @@
 - [x] **Explicit `motion-reduce:animate-none` pada `ProjectCarousel`/`ScreenshotLightbox` & Test Kategori `CommandPalette`**
   - File terkait: `components/project/ProjectCarousel.tsx`, `components/project/ScreenshotLightbox.tsx`, `tests/portfolio.test.ts`
   - Tambahkan kelas `motion-reduce:animate-none` pada transisi slide `ProjectCarousel` dan modal `ScreenshotLightbox`, serta tambahkan verifikasi grup kategori `CommandPalette` di `tests/portfolio.test.ts`.
+- [x] **Aksi `"Search '<query>' in Projects"` di `CommandPalette`**
+  - File terkait: `components/shared/CommandPalette.tsx`
+  - Saat pengguna mengetik query di `CommandPalette`, tampilkan aksi cepat di bagian bawah untuk langsung membuka `/projects?q=<query>` dengan dukungan navigasi panah dan `Enter`.
+- [x] **Screen-Reader `aria-live="polite"` Feedback pada Tombol Copy**
+  - File terkait: `components/project/CopyStackButton.tsx`, `components/contact/CopyEmailButton.tsx`, `components/project/ShareProjectButton.tsx`
+  - Tambahkan `<span className="sr-only" aria-live="polite">` pada tombol-tombol salin ke clipboard agar pembaca layar mengumumkan konfirmasi saat penyalinan berhasil.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -214,6 +220,9 @@
 - [x] **Image Sitemap (`images[]`) pada `app/sitemap.ts` & Verifikasi di `tests/portfolio.test.ts`**
   - File terkait: `app/sitemap.ts`, `tests/portfolio.test.ts`
   - Sertakan array `images` (`heroImage` dan `gallery`) pada setiap entri proyek di `app/sitemap.ts` untuk membantu pengindeksan gambar oleh mesin pencari, dan verifikasi di `tests/portfolio.test.ts`.
+- [x] **Export `alt` (`og:image:alt` & `twitter:image:alt`) pada OpenGraph Image Routes**
+  - File terkait: `app/opengraph-image.tsx`, `app/projects/[slug]/opengraph-image.tsx`
+  - Ekspor `alt` pada `app/opengraph-image.tsx` dan `app/projects/[slug]/opengraph-image.tsx` agar Next.js menyertakan metadata `og:image:alt` dan `twitter:image:alt` secara otomatis.
 
 ### 3. Kebersihan Repository (Cleanup File Sisa)
 - [x] **Hapus File Stub 0-Byte Sisa Scaffold Awal**

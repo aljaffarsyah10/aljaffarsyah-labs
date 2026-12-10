@@ -38,6 +38,9 @@ export function CopyStackButton({ stackText }: CopyStackButtonProps) {
           <span>Copy Stack</span>
         </>
       )}
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Technology stack copied to clipboard" : ""}
+      </span>
     </button>
   );
 }
