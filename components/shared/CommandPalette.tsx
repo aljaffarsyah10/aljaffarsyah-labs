@@ -72,11 +72,23 @@ export function CommandPalette({
     );
   }, [projects, query]);
 
+  const dynamicPageItems = useMemo(
+    () =>
+      pageItems.map((item) =>
+        item.href === "/projects"
+          ? { ...item, label: `All Projects (${projects.length})` }
+          : item
+      ),
+    [projects.length]
+  );
+
   const filteredPages = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return pageItems;
-    return pageItems.filter((item) => item.label.toLowerCase().includes(q));
-  }, [query]);
+    if (!q) return dynamicPageItems;
+    return dynamicPageItems.filter((item) =>
+      item.label.toLowerCase().includes(q)
+    );
+  }, [dynamicPageItems, query]);
 
   const totalItems = 1 + filteredPages.length + filteredProjects.length;
   const safeActiveIndex =

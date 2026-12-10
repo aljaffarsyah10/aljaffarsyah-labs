@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, X, Sparkles, ArrowUpDown } from "lucide-react";
 import type { Project, PublicProjectCategory } from "@/types/project";
@@ -38,6 +38,27 @@ export function ProjectsCatalogClient({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      e.preventDefault();
+      searchInputRef.current?.focus();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const searchQuery = searchParams.get("q") || "";
   const categoryParam = searchParams.get("category");
@@ -154,14 +175,25 @@ export function ProjectsCatalogClient({
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
             <Input
+              ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => updateFilters(e.target.value, selectedCategory)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  if (searchQuery) {
+                    e.preventDefault();
+                    updateFilters("", selectedCategory);
+                  } else {
+                    searchInputRef.current?.blur();
+                  }
+                }
+              }}
               placeholder="Search by project name, stack (Rust, Next.js, Redis), or keyword..."
               aria-label="Search projects"
               className="pl-11 pr-10 bg-background/80 border-border text-foreground placeholder:text-muted-foreground/75 rounded-2xl h-12 focus-visible:ring-ring text-sm"
             />
-            {searchQuery && (
+            {searchQuery ? (
               <button
                 type="button"
                 onClick={() => updateFilters("", selectedCategory)}
@@ -170,6 +202,13 @@ export function ProjectsCatalogClient({
               >
                 <X className="h-4 w-4" />
               </button>
+            ) : (
+              <kbd
+                aria-hidden="true"
+                className="hidden sm:inline-flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 rounded border border-border bg-muted/70 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground pointer-events-none"
+              >
+                /
+              </kbd>
             )}
           </div>
 

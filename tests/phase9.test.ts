@@ -11,6 +11,7 @@ import { checkRateLimit, resetRateLimitStore } from "../lib/rate-limit";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
 import { GET as getLlmsTxt } from "../app/llms.txt/route";
+import { GET as getProjectsJson } from "../app/projects.json/route";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -98,6 +99,34 @@ export async function runEndToEndVerification() {
       );
     }
     return `Static /llms.txt returns 200 text/plain with all ${slugs.length} project routes`;
+  });
+
+  // 2c. projects.json Static Feed Verification
+  await recordTest("projects.json Static Feed Completeness", "SEO & AI Discovery", async () => {
+    const response = getProjectsJson();
+    assert(response.status === 200, `Expected 200 from /projects.json, got ${response.status}`);
+    const contentType = response.headers.get("Content-Type") || "";
+    assert(
+      contentType.includes("application/json"),
+      `Expected application/json Content-Type, got ${contentType}`
+    );
+    const data = (await response.json()) as {
+      count: number;
+      projects: Array<{
+        slug: string;
+        title: string;
+        category: string;
+        tags: string[];
+        techStack: unknown[];
+      }>;
+    };
+    assert(data.count === 16, `Expected count 16 in /projects.json, got ${data.count}`);
+    assert(data.projects.length === 16, `Expected 16 projects, got ${data.projects.length}`);
+    for (const p of data.projects) {
+      assert(Boolean(p.slug && p.title && p.category), "Each project entry must include slug, title, category");
+      assert(Array.isArray(p.tags) && Array.isArray(p.techStack), "Each project entry must include tags and techStack");
+    }
+    return `Static /projects.json returns 200 application/json with all ${data.count} projects`;
   });
 
   // 3. Single Source of Truth (16 Published + Featured)

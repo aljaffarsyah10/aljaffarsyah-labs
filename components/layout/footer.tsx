@@ -53,6 +53,12 @@ export function Footer() {
         <div className="mt-8 pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>© 2026 Aljaffarsyah Labs. All rights reserved.</p>
           <div className="flex items-center gap-4">
+            <a
+              href="/llms.txt"
+              className="font-mono text-[11px] text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+            >
+              llms.txt
+            </a>
             <span className="inline-flex items-center gap-2 text-foreground/80">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               Available for select projects

@@ -277,9 +277,14 @@ export default function AboutPage() {
                 </h3>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   {group.items.map((tech) => (
-                    <li key={tech} className="flex items-center gap-2.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 shrink-0" />
-                      <span>{tech}</span>
+                    <li key={tech}>
+                      <Link
+                        href={`/projects?q=${encodeURIComponent(tech)}`}
+                        className="inline-flex items-center gap-2.5 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 shrink-0" />
+                        <span>{tech}</span>
+                      </Link>
                     </li>
                   ))}
                 </ul>
