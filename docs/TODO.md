@@ -101,6 +101,12 @@
 - [x] **Fixed-Navbar Anchor Offset (`scroll-mt-20`) pada Section `#projects`, `#about`, `#contact`**
   - File terkait: `app/page.tsx`
   - Tambahkan `scroll-mt-20` pada section `#projects`, `#about`, dan `#contact` di halaman utama agar saat navigasi menggunakan hash URL (`/#projects`, `/#about`, `/#contact`), judul section tidak tertutup oleh navbar fixed setinggi 80px.
+- [x] **Touch Swipe Gestures & `Home`/`End` Navigation pada `ScreenshotLightbox`**
+  - File terkait: `components/project/ScreenshotLightbox.tsx`
+  - Tambahkan dukungan gestur geser horizontal (`onTouchStart` / `onTouchEnd`) untuk berpindah antar screenshot pada perangkat mobile/tablet serta tombol keyboard `Home` / `End` untuk melompat ke screenshot pertama/terakhir.
+- [x] **Zero-Result Recovery Chips di `/projects` & Category Quick-Links pada Halaman `404`**
+  - File terkait: `components/project/ProjectsCatalogClient.tsx`, `app/not-found.tsx`
+  - Saat pencarian di `/projects` menghasilkan 0 proyek, tampilkan chip saran stack populer untuk pemulihan satu klik selain tombol Clear Filters; serta tambahkan tautan cepat kategori pada `app/not-found.tsx`.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -118,6 +124,9 @@
 - [x] **PWA `shortcuts` & `categories` pada Web Manifest (`app/manifest.ts`)**
   - File terkait: `app/manifest.ts`
   - Tambahkan `shortcuts` (Projects, About, Contact) dan `categories` pada `app/manifest.ts` untuk meningkatkan dukungan PWA installable.
+- [x] **RSS Auto-Discovery `alternates.types` (`app/layout.tsx`) & `ItemList` JSON-LD di `/projects`**
+  - File terkait: `app/layout.tsx`, `app/projects/page.tsx`
+  - Deklarasikan `alternates: { types: { "application/rss+xml": "/feed.xml" } }` di `app/layout.tsx` untuk auto-discovery RSS oleh browser/reader, dan lengkapi `CollectionPage` JSON-LD di `/projects` dengan `mainEntity` bertipe `ItemList`.
 
 ### 3. Kebersihan Repository (Cleanup File Sisa)
 - [x] **Hapus File Stub 0-Byte Sisa Scaffold Awal**

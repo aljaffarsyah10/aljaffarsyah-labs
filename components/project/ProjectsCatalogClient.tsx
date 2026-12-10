@@ -379,6 +379,21 @@ export function ProjectsCatalogClient({
               or reset the category filter.
             </p>
           </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 max-w-md mx-auto">
+            <span className="w-full font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-1">
+              Try Popular Stacks:
+            </span>
+            {quickTechTags.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => updateFilters(tag, "All", sortBy, false)}
+                className="rounded-full border border-indigo-500/20 dark:border-sky-400/20 bg-indigo-500/5 dark:bg-sky-400/10 px-3 py-1 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
           <Button
             onClick={handleResetFilters}
             className="gradient-cta rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-wider focus-visible:ring-2 focus-visible:ring-ring"

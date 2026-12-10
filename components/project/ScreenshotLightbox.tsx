@@ -30,6 +30,7 @@ export function ScreenshotLightbox({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+  const touchStartXRef = useRef<number | null>(null);
 
   const slides = useMemo<LightboxImage[]>(
     () => (images && images.length > 0 ? images : [{ src, alt, caption }]),
@@ -57,6 +58,12 @@ export function ScreenshotLightbox({
         } else if (hasMultiple && e.key === "ArrowRight") {
           e.preventDefault();
           setActiveIndex((prev) => (prev + 1) % slides.length);
+        } else if (hasMultiple && e.key === "Home") {
+          e.preventDefault();
+          setActiveIndex(0);
+        } else if (hasMultiple && e.key === "End") {
+          e.preventDefault();
+          setActiveIndex(slides.length - 1);
         }
       };
       window.addEventListener("keydown", handleKeyDown);
@@ -148,7 +155,26 @@ export function ScreenshotLightbox({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="relative h-[75vh] w-full overflow-hidden rounded-2xl bg-black/60">
+            <div
+              onTouchStart={(e) => {
+                touchStartXRef.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (!hasMultiple || touchStartXRef.current === null) return;
+                const endX =
+                  e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+                const delta = endX - touchStartXRef.current;
+                touchStartXRef.current = null;
+                if (Math.abs(delta) > 40) {
+                  if (delta > 0) {
+                    handlePrev();
+                  } else {
+                    handleNext();
+                  }
+                }
+              }}
+              className="relative h-[75vh] w-full overflow-hidden rounded-2xl bg-black/60"
+            >
               <Image
                 src={currentSlide.src}
                 alt={currentSlide.alt}

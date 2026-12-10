@@ -1,5 +1,14 @@
 import Link from "next/link";
 import { ArrowLeft, Compass } from "lucide-react";
+import type { PublicProjectCategory } from "@/types/project";
+
+const quickCategories: PublicProjectCategory[] = [
+  "SaaS & Productivity",
+  "Monitoring & DevOps",
+  "Web Utility",
+  "Desktop & Utility",
+  "GovTech & Data",
+];
 
 export default function NotFound() {
   return (
@@ -36,6 +45,23 @@ export default function NotFound() {
             <ArrowLeft className="h-4 w-4" />
             Back to Home
           </Link>
+        </div>
+
+        <div className="pt-6 border-t border-border/70 space-y-3">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            Browse by Category
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {quickCategories.map((category) => (
+              <Link
+                key={category}
+                href={`/projects?category=${encodeURIComponent(category)}`}
+                className="rounded-full border border-border bg-background/60 px-3 py-1 font-mono text-[11px] text-muted-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {category}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </div>

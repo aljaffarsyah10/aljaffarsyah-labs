@@ -41,6 +41,11 @@ export const metadata: Metadata = {
     "Portfolio",
   ],
   authors: [{ name: "Aljaffarsyah" }],
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
