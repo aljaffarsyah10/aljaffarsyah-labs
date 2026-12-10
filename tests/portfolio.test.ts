@@ -35,6 +35,8 @@ import { metadata as homeMetadata } from "../app/page";
 import { metadata as projectsMetadata } from "../app/projects/page";
 import { metadata as aboutMetadata } from "../app/about/page";
 import { metadata as contactMetadata } from "../app/contact/page";
+import { alt as rootOgAlt } from "../app/opengraph-image";
+import { alt as projectOgAlt } from "../app/projects/[slug]/opengraph-image";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -681,6 +683,34 @@ export async function runEndToEndVerification() {
       "ScreenshotLightbox must include motion-reduce:animate-none"
     );
     return "Verified CommandPalette 5-category quick-jump and motion-reduce:animate-none guards";
+  });
+
+  // 13. Viewport, OG Alt & Case Study Content
+  await recordTest("Viewport, OG Alt & Case Study Content", "SEO & Content Integrity", () => {
+    const layoutSrc = fs.readFileSync(
+      path.join(process.cwd(), "app", "layout.tsx"),
+      "utf-8"
+    );
+    assert(
+      layoutSrc.includes("export const viewport: Viewport") &&
+        layoutSrc.includes("#f8fafc") &&
+        layoutSrc.includes("#050816"),
+      "app/layout.tsx must export viewport with light (#f8fafc) and dark (#050816) themeColor"
+    );
+    assert(typeof rootOgAlt === "string" && rootOgAlt.length > 0, "Root OG image must export alt");
+    assert(typeof projectOgAlt === "string" && projectOgAlt.length > 0, "Project OG image must export alt");
+
+    const published = getPublishedProjects();
+    for (const p of published) {
+      assert(Boolean(p.tagline && p.tagline.trim().length > 0), `Project ${p.slug} must have tagline`);
+      assert(Boolean(p.overview && p.overview.trim().length > 0), `Project ${p.slug} must have overview`);
+      assert(
+        Array.isArray(p.highlights) && p.highlights.length >= 1,
+        `Project ${p.slug} must have at least 1 highlight`
+      );
+    }
+
+    return `Verified adaptive viewport themeColor, OG alt exports, and case study content across ${published.length} projects`;
   });
 
   // Print Summary Table

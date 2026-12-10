@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Search,
@@ -9,6 +9,8 @@ import {
   ArrowUpDown,
   LayoutGrid,
   GalleryHorizontalEnd,
+  Check,
+  Link2,
 } from "lucide-react";
 import type { Project, PublicProjectCategory } from "@/types/project";
 import { Input } from "@/components/ui/input";
@@ -48,6 +50,17 @@ export function ProjectsCatalogClient({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const [copiedFilterUrl, setCopiedFilterUrl] = useState(false);
+
+  const handleCopyFilterLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedFilterUrl(true);
+      window.setTimeout(() => setCopiedFilterUrl(false), 2000);
+    } catch {
+      setCopiedFilterUrl(false);
+    }
+  };
 
   const searchQuery = searchParams.get("q") || "";
   const categoryParam = searchParams.get("category");
@@ -462,38 +475,66 @@ export function ProjectsCatalogClient({
           )}
         </div>
 
-        {/* View Mode Switcher: Grid | Carousel */}
-        <div
-          role="group"
-          aria-label="Choose project layout view"
-          className="print:hidden inline-flex items-center rounded-full border border-border bg-card/80 p-1 shadow-sm backdrop-blur-md"
-        >
-          <button
-            type="button"
-            aria-pressed={viewMode === "grid"}
-            onClick={() => updateViewMode("grid")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              viewMode === "grid"
-                ? "gradient-cta font-semibold shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+        {/* Copy Filter Link & View Mode Switcher: Grid | Carousel */}
+        <div className="print:hidden flex flex-wrap items-center gap-2">
+          {(hasActiveFilters || viewMode === "carousel") && (
+            <button
+              type="button"
+              onClick={handleCopyFilterLink}
+              aria-label="Copy filtered catalog link"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card/80 px-3.5 font-mono text-xs text-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {copiedFilterUrl ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-500" />
+                  <span>Link Copied</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-3.5 w-3.5" />
+                  <span>Copy Filter Link</span>
+                </>
+              )}
+              <span className="sr-only" aria-live="polite">
+                {copiedFilterUrl
+                  ? "Filtered catalog link copied to clipboard"
+                  : ""}
+              </span>
+            </button>
+          )}
+
+          <div
+            role="group"
+            aria-label="Choose project layout view"
+            className="inline-flex items-center rounded-full border border-border bg-card/80 p-1 shadow-sm backdrop-blur-md"
           >
-            <LayoutGrid className="h-3.5 w-3.5" />
-            <span>Grid</span>
-          </button>
-          <button
-            type="button"
-            aria-pressed={viewMode === "carousel"}
-            onClick={() => updateViewMode("carousel")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              viewMode === "carousel"
-                ? "gradient-cta font-semibold shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <GalleryHorizontalEnd className="h-3.5 w-3.5" />
-            <span>Carousel</span>
-          </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === "grid"}
+              onClick={() => updateViewMode("grid")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                viewMode === "grid"
+                  ? "gradient-cta font-semibold shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span>Grid</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === "carousel"}
+              onClick={() => updateViewMode("carousel")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                viewMode === "carousel"
+                  ? "gradient-cta font-semibold shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <GalleryHorizontalEnd className="h-3.5 w-3.5" />
+              <span>Carousel</span>
+            </button>
+          </div>
         </div>
       </div>
 

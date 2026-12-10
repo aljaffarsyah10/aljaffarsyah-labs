@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (26/26 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (27/27 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -197,6 +197,9 @@
 - [x] **Screen-Reader `aria-live="polite"` Feedback pada Tombol Copy**
   - File terkait: `components/project/CopyStackButton.tsx`, `components/contact/CopyEmailButton.tsx`, `components/project/ShareProjectButton.tsx`
   - Tambahkan `<span className="sr-only" aria-live="polite">` pada tombol-tombol salin ke clipboard agar pembaca layar mengumumkan konfirmasi saat penyalinan berhasil.
+- [x] **Tombol `Copy Filter Link` pada Katalog `/projects`**
+  - File terkait: `components/project/ProjectsCatalogClient.tsx`
+  - Tambahkan tombol ringkas `Copy Filter Link` (muncul saat ada filter aktif atau mode `Carousel`) dengan feedback visual + `aria-live="polite"` agar pengguna dapat menyalin dan membagikan URL hasil filter `/projects?...` dalam satu klik.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -223,6 +226,9 @@
 - [x] **Export `alt` (`og:image:alt` & `twitter:image:alt`) pada OpenGraph Image Routes**
   - File terkait: `app/opengraph-image.tsx`, `app/projects/[slug]/opengraph-image.tsx`
   - Ekspor `alt` pada `app/opengraph-image.tsx` dan `app/projects/[slug]/opengraph-image.tsx` agar Next.js menyertakan metadata `og:image:alt` dan `twitter:image:alt` secara otomatis.
+- [x] **Export `viewport` dengan `themeColor` Light & Dark di `app/layout.tsx`**
+  - File terkait: `app/layout.tsx`
+  - Ekspor `viewport: Viewport` di `app/layout.tsx` dengan `themeColor` adaptif untuk `(prefers-color-scheme: light)` (`#f8fafc`) dan `(prefers-color-scheme: dark)` (`#050816`) agar bilah alamat browser mobile selaras dengan tema.
 
 ### 3. Kebersihan Repository (Cleanup File Sisa)
 - [x] **Hapus File Stub 0-Byte Sisa Scaffold Awal**
@@ -307,3 +313,6 @@
 - [x] **Verifikasi Metadata SEO Seluruh Rute Utama (`/`, `/projects`, `/about`, `/contact`) di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` yang memvalidasi `metadata` pada `app/page.tsx`, `app/projects/page.tsx`, `app/about/page.tsx`, dan `app/contact/page.tsx` (memastikan `title`, `description`, `alternates.canonical`, dan `openGraph` terisi lengkap).
+- [x] **Verifikasi `viewport`, `og:image:alt` & Konten Studi Kasus di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi ekspor `viewport` di `app/layout.tsx`, ekspor `alt` pada OpenGraph image routes, serta kelengkapan `tagline`, `overview`, dan `highlights` pada ke-16 proyek.
