@@ -271,6 +271,11 @@
   animation: scroll 40s linear infinite;
 }
 
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
 @keyframes scroll {
   0% {
     transform: translateX(0);

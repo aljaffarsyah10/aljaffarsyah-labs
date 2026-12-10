@@ -11,6 +11,7 @@ import { TechBadge } from "@/components/project/TechBadge";
 import { ScreenshotLightbox } from "@/components/project/ScreenshotLightbox";
 import { ShareProjectButton } from "@/components/project/ShareProjectButton";
 import { PrintProjectButton } from "@/components/project/PrintProjectButton";
+import { ProjectKeyboardNav } from "@/components/project/ProjectKeyboardNav";
 import { ProjectCard } from "@/components/project/ProjectCard";
 
 type PageProps = {
@@ -135,6 +136,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <div className="relative min-h-screen pt-28 pb-24 overflow-hidden">
+      <ProjectKeyboardNav
+        previousSlug={previousProject?.slug}
+        nextSlug={nextProject?.slug}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -408,6 +413,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground group-hover:text-foreground">
                   <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
                   Previous Project
+                  <kbd className="hidden sm:inline-block rounded border border-border bg-muted/70 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                    [
+                  </kbd>
                 </span>
                 <span className="mt-2 text-lg font-bold text-foreground group-hover:text-indigo-600 dark:group-hover:text-sky-300">
                   {previousProject.numberLabel
@@ -425,6 +433,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 className="group glass-card flex flex-col items-end justify-between rounded-3xl border border-border p-6 text-right transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground group-hover:text-foreground">
+                  <kbd className="hidden sm:inline-block rounded border border-border bg-muted/70 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                    ]
+                  </kbd>
                   Next Project
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>

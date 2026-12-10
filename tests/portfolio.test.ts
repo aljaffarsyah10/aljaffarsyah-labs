@@ -12,6 +12,7 @@ import sitemap from "../app/sitemap";
 import robots from "../app/robots";
 import { GET as getLlmsTxt } from "../app/llms.txt/route";
 import { GET as getProjectsJson } from "../app/projects.json/route";
+import { GET as getFeedXml } from "../app/feed.xml/route";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -127,6 +128,28 @@ export async function runEndToEndVerification() {
       assert(Array.isArray(p.tags) && Array.isArray(p.techStack), "Each project entry must include tags and techStack");
     }
     return `Static /projects.json returns 200 application/json with all ${data.count} projects`;
+  });
+
+  // 2d. feed.xml RSS 2.0 Feed Verification
+  await recordTest("feed.xml RSS 2.0 Feed Completeness", "SEO & AI Discovery", async () => {
+    const response = getFeedXml();
+    assert(response.status === 200, `Expected 200 from /feed.xml, got ${response.status}`);
+    const contentType = response.headers.get("Content-Type") || "";
+    assert(
+      contentType.includes("application/rss+xml"),
+      `Expected application/rss+xml Content-Type, got ${contentType}`
+    );
+    const body = await response.text();
+    assert(body.includes('<rss version="2.0"'), "feed.xml must be valid RSS 2.0");
+    assert(body.includes("<channel>"), "feed.xml must include channel element");
+    const slugs = getAllPublishedProjectSlugs();
+    for (const slug of slugs) {
+      assert(
+        body.includes(`/projects/${slug}`),
+        `feed.xml must include project route /projects/${slug}`
+      );
+    }
+    return `Static /feed.xml returns 200 application/rss+xml with all ${slugs.length} project items`;
   });
 
   // 3. Single Source of Truth (16 Published + Featured)

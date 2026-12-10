@@ -59,6 +59,12 @@ export function Footer() {
             >
               llms.txt
             </a>
+            <a
+              href="/feed.xml"
+              className="font-mono text-[11px] text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+            >
+              feed.xml
+            </a>
             <span className="inline-flex items-center gap-2 text-foreground/80">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               Available for select projects

@@ -92,6 +92,12 @@
 - [x] **Tombol `Print / Save PDF` di Detail Proyek & Filter `Featured Only` di Katalog**
   - File terkait: `components/project/PrintProjectButton.tsx`, `app/projects/[slug]/page.tsx`, `components/project/ProjectsCatalogClient.tsx`
   - Tambahkan tombol `Print / Save PDF` (`window.print()`, tersembunyi saat print via `print:hidden`) di action bar `/projects/[slug]` untuk memanfaatkan `@media print`, serta tambahkan toggle pill `Featured Only` (tersinkron dengan URL query `?featured=true`) di katalog `/projects`.
+- [x] **Badge `Featured` pada `ProjectCard` & Pause-on-Hover/Focus Skills Marquee**
+  - File terkait: `components/project/ProjectCard.tsx`, `app/globals.css`
+  - Tampilkan indikator visual `Featured` pada `ProjectCard` untuk proyek unggulan agar mudah dikenali di katalog `/projects`, dan hentikan sementara animasi `.marquee-track` saat `:hover` atau `:focus-within` agar tautan skill lebih mudah diklik.
+- [x] **Keyboard Shortcut `[` / `]` Navigasi Previous / Next Project pada Detail Studi Kasus**
+  - File terkait: `components/project/ProjectKeyboardNav.tsx`, `app/projects/[slug]/page.tsx`
+  - Tambahkan komponen client ringan untuk navigasi antar proyek menggunakan tombol `[` (Previous) dan `]` (Next) saat tidak ada dialog modal yang terbuka maupun elemen form yang sedang fokus, lengkap dengan petunjuk `<kbd>` halus pada kartu navigasi bawah.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -157,3 +163,6 @@
 - [x] **Static `/projects.json` Portfolio Feed & Tautan `/llms.txt` di Footer**
   - File terkait: `app/projects.json/route.ts`, `components/layout/footer.tsx`, `tests/phase9.test.ts`
   - Sediakan endpoint statis `/projects.json` berisi indeks publik ke-16 proyek (slug, title, category, tagline, tags, techStack), tambahkan tautan ringan ke `/llms.txt` di footer, dan validasi `/projects.json` di `tests/phase9.test.ts`.
+- [x] **Static `/feed.xml` (RSS 2.0 Feed) & Validasi di Test Suite**
+  - File terkait: `app/feed.xml/route.ts`, `components/layout/footer.tsx`, `tests/portfolio.test.ts`
+  - Sediakan endpoint statis RSS 2.0 `/feed.xml` untuk ke-16 proyek (dengan XML escaping yang aman), tambahkan tautan `/feed.xml` yang halus di footer, dan tambahkan pengujian di `tests/portfolio.test.ts`.
