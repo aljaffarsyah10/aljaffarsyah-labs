@@ -313,6 +313,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             caption={project.heroImage.caption}
             images={allScreenshots}
             initialIndex={0}
+            priority
           />
         )}
 

@@ -17,6 +17,7 @@ interface ScreenshotLightboxProps {
   caption?: string;
   images?: LightboxImage[];
   initialIndex?: number;
+  priority?: boolean;
 }
 
 export function ScreenshotLightbox({
@@ -25,6 +26,7 @@ export function ScreenshotLightbox({
   caption,
   images,
   initialIndex = 0,
+  priority = false,
 }: ScreenshotLightboxProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(initialIndex);
@@ -109,7 +111,7 @@ export function ScreenshotLightbox({
               src={src}
               alt={alt}
               fill
-              priority
+              priority={priority}
               sizes="(max-width: 1200px) 100vw, 1200px"
               className="object-contain transition-transform duration-300 group-hover:scale-[1.01]"
             />

@@ -210,6 +210,15 @@ export function CommandPalette({
               <Search className="h-4 w-4 text-muted-foreground shrink-0" />
               <input
                 type="text"
+                role="combobox"
+                aria-expanded={open}
+                aria-controls="command-palette-listbox"
+                aria-autocomplete="list"
+                aria-activedescendant={
+                  totalItems > 0
+                    ? `command-palette-option-${safeActiveIndex}`
+                    : undefined
+                }
                 autoFocus
                 value={query}
                 onChange={(e) => {
@@ -229,13 +238,21 @@ export function CommandPalette({
               </button>
             </div>
 
-            <div className="max-h-[60vh] overflow-y-auto p-3 space-y-4">
+            <div
+              id="command-palette-listbox"
+              role="listbox"
+              aria-label="Command palette results"
+              className="max-h-[60vh] overflow-y-auto p-3 space-y-4"
+            >
               {/* Theme Action */}
               <div>
                 <p className="px-3 pb-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                   Appearance
                 </p>
                 <button
+                  id="command-palette-option-0"
+                  role="option"
+                  aria-selected={safeActiveIndex === 0}
                   ref={(el) => {
                     itemRefs.current[0] = el;
                   }}
@@ -278,6 +295,9 @@ export function CommandPalette({
                       const isActive = safeActiveIndex === itemIndex;
                       return (
                         <button
+                          id={`command-palette-option-${itemIndex}`}
+                          role="option"
+                          aria-selected={isActive}
                           key={item.href}
                           ref={(el) => {
                             itemRefs.current[itemIndex] = el;
@@ -321,6 +341,9 @@ export function CommandPalette({
                         : undefined;
                       return (
                         <button
+                          id={`command-palette-option-${itemIndex}`}
+                          role="option"
+                          aria-selected={isActive}
                           key={project.slug}
                           ref={(el) => {
                             itemRefs.current[itemIndex] = el;

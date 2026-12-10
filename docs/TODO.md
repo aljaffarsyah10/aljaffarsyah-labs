@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (19/19 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (20/20 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -140,6 +140,12 @@
 - [x] **Indikator Jumlah Screenshot (`+N views`) pada `ProjectCard`**
   - File terkait: `components/project/ProjectCard.tsx`
   - Tampilkan badge ringkas jumlah tampilan/screenshot pada `ProjectCard` untuk proyek yang memiliki multi-screenshot `gallery` agar studi kasus dengan galeri visual lebih menonjol di katalog.
+- [x] **Optimasi LCP Galeri dengan Prop `priority` Opsional pada `ScreenshotLightbox`**
+  - File terkait: `components/project/ScreenshotLightbox.tsx`, `app/projects/[slug]/page.tsx`
+  - Jadikan `priority` opsional pada `ScreenshotLightbox` (aktif hanya untuk hero screenshot utama, nonaktif untuk thumbnail galeri di bawah lipatan) agar browser tidak melakukan preload berlebih.
+- [x] **ARIA Combobox/Listbox Semantics (`aria-activedescendant`, `role="listbox"`) pada `CommandPalette`**
+  - File terkait: `components/shared/CommandPalette.tsx`
+  - Lengkapi `CommandPalette` dengan `role="combobox"`, `aria-activedescendant`, `role="listbox"`, dan `role="option"` + `aria-selected` agar screen reader mengumumkan item yang sedang disorot saat navigasi `ArrowUp`/`ArrowDown`.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -229,3 +235,6 @@
 - [x] **Pengujian `generateStaticParams()` & `generateMetadata()` Detail Proyek di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi `generateStaticParams()` menghasilkan 16 slug dan `generateMetadata()` mengembalikan canonical URL, judul OG, serta fallback `"Project Not Found"` untuk slug tidak valid.
+- [x] **Pengujian Server Action `submitContactInquiry` & Batas 3000 Karakter di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji untuk memverifikasi penolakan honeypot, error validasi field, serta batas maksimal `3000` karakter pada `contactSchema` dan `submitContactInquiry` tanpa memerlukan `RESEND_API_KEY`.

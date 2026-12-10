@@ -7,6 +7,7 @@ import {
   getAllPublishedProjectSlugs,
 } from "../lib/projects";
 import { contactSchema } from "../lib/validations/contact";
+import { submitContactInquiry } from "../app/actions/contact";
 import {
   checkRateLimit,
   getRateLimitStoreSize,
@@ -401,6 +402,45 @@ export async function runEndToEndVerification() {
     assert(!shortMsg.success, "Message < 10 characters must fail schema validation");
 
     return "Valid inputs pass; malformed email and short message (<10 chars) are blocked";
+  });
+
+  // 6b. Contact Server Action & 3000-Char Boundary
+  await recordTest("Contact Server Action & 3000-Char Boundary", "Contact Flow & Security", async () => {
+    const exact3000 = contactSchema.safeParse({
+      name: "Alex Smith",
+      email: "alex@example.com",
+      message: "a".repeat(3000),
+    });
+    assert(exact3000.success, "Exactly 3000 characters must pass contactSchema");
+
+    const over3000 = contactSchema.safeParse({
+      name: "Alex Smith",
+      email: "alex@example.com",
+      message: "a".repeat(3001),
+    });
+    assert(!over3000.success, "3001 characters must fail contactSchema");
+
+    const honeypotForm = new FormData();
+    honeypotForm.set("name", "Bot");
+    honeypotForm.set("email", "bot@spam.test");
+    honeypotForm.set("message", "Automated spam payload message");
+    honeypotForm.set("website_url", "https://spam.example");
+    const honeypotRes = await submitContactInquiry(honeypotForm);
+    assert(!honeypotRes.success, "Honeypot submission must be rejected");
+    assert(
+      Boolean(honeypotRes.error?.toLowerCase().includes("spam")),
+      "Honeypot rejection must report spam error"
+    );
+
+    const invalidForm = new FormData();
+    invalidForm.set("name", "A");
+    invalidForm.set("email", "not-an-email");
+    invalidForm.set("message", "short");
+    const invalidRes = await submitContactInquiry(invalidForm);
+    assert(!invalidRes.success, "Invalid FormData must fail server action validation");
+    assert(Boolean(invalidRes.fieldErrors?.email?.length), "Invalid email must populate fieldErrors.email");
+
+    return "Verified 3000-char boundary, honeypot short-circuit, and server action fieldErrors";
   });
 
   // 7. Honeypot Anti-Spam
