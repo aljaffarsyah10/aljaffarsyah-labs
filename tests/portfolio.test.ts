@@ -593,6 +593,33 @@ export async function runEndToEndVerification() {
     return "Verified cn() Tailwind merge and trapDialogFocus Tab/Shift+Tab wrapping";
   });
 
+  // 10. Discovery Feeds & Shortcuts Documentation
+  await recordTest("Discovery Feeds & Shortcuts Documentation", "SEO & Accessibility", async () => {
+    const published = getPublishedProjects();
+    const llmsBody = await getLlmsTxt().text();
+    const projectsJson = (await getProjectsJson().json()) as {
+      count: number;
+      projects: Array<{ title: string; category: string; url: string }>;
+    };
+
+    assert(projectsJson.count === published.length, "projects.json count must match published projects");
+    for (const p of published) {
+      assert(llmsBody.includes(p.title), `llms.txt missing project title ${p.title}`);
+      const jsonItem = projectsJson.projects.find((item) => item.title === p.title);
+      assert(Boolean(jsonItem && jsonItem.url.startsWith("https://")), `projects.json missing valid URL for ${p.title}`);
+    }
+
+    const shortcutsSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "shared", "KeyboardShortcutsModal.tsx"),
+      "utf-8"
+    );
+    for (const keyToken of ["Ctrl", "/", "V", "P", "Space", "[", "]", "Home", "End", "?", "Esc"]) {
+      assert(shortcutsSrc.includes(`"${keyToken}"`), `KeyboardShortcutsModal must document "${keyToken}" shortcut`);
+    }
+
+    return `Verified llms.txt & projects.json completeness (${published.length} projects) and KeyboardShortcutsModal entries`;
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (23/23 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (24/24 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -170,6 +170,12 @@
 - [x] **Graceful Image Error Fallback pada `ProjectCard`**
   - File terkait: `components/project/ProjectCard.tsx`, `components/project/ProjectCardImage.tsx`
   - Pisahkan komponen client ringan `ProjectCardImage` dengan handler `onError` agar kartu proyek di halaman utama dan katalog `/projects` menampilkan fallback rapi bila thumbnail gagal dimuat.
+- [x] **Dokumentasi Pintasan Carousel (`P`/`Space`) di `KeyboardShortcutsModal`**
+  - File terkait: `components/shared/KeyboardShortcutsModal.tsx`
+  - Perbarui daftar pintasan di `KeyboardShortcutsModal` untuk menyertakan `P` / `Space` (toggle Play/Pause Carousel) serta memperjelas bahwa `←`/`→` dan `Home`/`End` berlaku di Lightbox maupun Carousel.
+- [x] **Shortcut `V` Toggle `Grid | Carousel` & Skeleton View Switcher di `/projects`**
+  - File terkait: `components/project/ProjectsCatalogClient.tsx`, `app/projects/loading.tsx`
+  - Tambahkan pintasan keyboard `v` (saat fokus tidak di elemen form) untuk beralih antara mode `Grid` dan `Carousel` di `/projects` (plus `print:hidden` pada bar filter), serta tambahkan placeholder switcher di `app/projects/loading.tsx` agar transisi tanpa layout shift.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -271,3 +277,6 @@
 - [x] **Unit Tests untuk `trapDialogFocus` (`lib/focus-trap.ts`) & `cn` (`lib/utils.ts`) di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan pengujian perilaku `trapDialogFocus` (wrap `Tab` / `Shift+Tab`, mengabaikan tombol non-Tab, aman terhadap container `null`) dan utilitas `cn` di `tests/portfolio.test.ts`.
+- [x] **Verifikasi Kelengkapan `llms.txt`, `projects.json` & Pintasan di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memastikan `/llms.txt` dan `/projects.json` memuat seluruh 16 proyek beserta URL yang valid, dan `KeyboardShortcutsModal` mendokumentasikan pintasan aktif.

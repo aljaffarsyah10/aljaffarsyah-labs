@@ -49,9 +49,19 @@ export function ProjectsCatalogClient({
   const searchParams = useSearchParams();
   const searchInputRef = useRef<HTMLInputElement>(null);
 
+  const searchQuery = searchParams.get("q") || "";
+  const categoryParam = searchParams.get("category");
+  const sortParam = searchParams.get("sort");
+  const featuredOnly = searchParams.get("featured") === "true";
+  const viewParam = searchParams.get("view");
+  const viewMode: ViewMode = viewParam === "carousel" ? "carousel" : "grid";
+  const slideParam = searchParams.get("slide") || undefined;
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -62,20 +72,28 @@ export function ProjectsCatalogClient({
       ) {
         return;
       }
-      e.preventDefault();
-      searchInputRef.current?.focus();
+
+      if (e.key === "/") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      } else if (e.key.toLowerCase() === "v") {
+        e.preventDefault();
+        const params = new URLSearchParams(searchParams.toString());
+        if (viewMode === "carousel") {
+          params.delete("view");
+          params.delete("slide");
+        } else {
+          params.set("view", "carousel");
+        }
+        const queryString = params.toString();
+        router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+          scroll: false,
+        });
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  const searchQuery = searchParams.get("q") || "";
-  const categoryParam = searchParams.get("category");
-  const sortParam = searchParams.get("sort");
-  const featuredOnly = searchParams.get("featured") === "true";
-  const viewParam = searchParams.get("view");
-  const viewMode: ViewMode = viewParam === "carousel" ? "carousel" : "grid";
-  const slideParam = searchParams.get("slide") || undefined;
+  }, [viewMode, searchParams, pathname, router]);
 
   const selectedCategory: "All" | PublicProjectCategory = categories.includes(
     categoryParam as "All" | PublicProjectCategory
@@ -214,7 +232,7 @@ export function ProjectsCatalogClient({
   return (
     <div className="space-y-12">
       {/* Filter, Search & Sort Bar */}
-      <div className="glass-card rounded-3xl border border-border p-6 space-y-5">
+      <div className="print:hidden glass-card rounded-3xl border border-border p-6 space-y-5">
         <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
           {/* Search Input */}
           <div className="relative flex-1">
@@ -448,7 +466,7 @@ export function ProjectsCatalogClient({
         <div
           role="group"
           aria-label="Choose project layout view"
-          className="inline-flex items-center rounded-full border border-border bg-card/80 p-1 shadow-sm backdrop-blur-md"
+          className="print:hidden inline-flex items-center rounded-full border border-border bg-card/80 p-1 shadow-sm backdrop-blur-md"
         >
           <button
             type="button"

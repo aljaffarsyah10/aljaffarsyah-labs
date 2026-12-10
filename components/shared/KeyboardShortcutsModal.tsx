@@ -7,10 +7,12 @@ import { trapDialogFocus } from "@/lib/focus-trap";
 const shortcuts = [
   { keys: ["Ctrl", "K"], description: "Open Quick Command Palette" },
   { keys: ["/"], description: "Focus search input on Projects catalog" },
+  { keys: ["V"], description: "Toggle Grid / Carousel view on Projects catalog" },
+  { keys: ["P", "Space"], description: "Play / pause Project Carousel auto-advance" },
   { keys: ["["], description: "Go to Previous project (case study)" },
   { keys: ["]"], description: "Go to Next project (case study)" },
-  { keys: ["←", "→"], description: "Navigate screenshots in Lightbox" },
-  { keys: ["Home", "End"], description: "First / last screenshot in Lightbox" },
+  { keys: ["←", "→"], description: "Navigate slides in Carousel or Lightbox" },
+  { keys: ["Home", "End"], description: "First / last slide in Carousel or Lightbox" },
   { keys: ["?"], description: "Toggle this keyboard shortcuts modal" },
   { keys: ["Esc"], description: "Close modal or clear catalog search" },
 ];
