@@ -267,6 +267,7 @@ export function ProjectsCatalogClient({
               }}
               placeholder="Search by project name, stack (Rust, Next.js, Redis), or keyword..."
               aria-label="Search projects"
+              aria-keyshortcuts="/"
               className="pl-11 pr-10 bg-background/80 border-border text-foreground placeholder:text-muted-foreground/75 rounded-2xl h-12 focus-visible:ring-ring text-sm"
             />
             {searchQuery ? (
@@ -511,6 +512,7 @@ export function ProjectsCatalogClient({
             <button
               type="button"
               aria-pressed={viewMode === "grid"}
+              aria-keyshortcuts="v"
               onClick={() => updateViewMode("grid")}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 viewMode === "grid"
@@ -524,6 +526,7 @@ export function ProjectsCatalogClient({
             <button
               type="button"
               aria-pressed={viewMode === "carousel"}
+              aria-keyshortcuts="v"
               onClick={() => updateViewMode("carousel")}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 viewMode === "carousel"

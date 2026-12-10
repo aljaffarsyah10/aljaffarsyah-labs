@@ -713,6 +713,31 @@ export async function runEndToEndVerification() {
     return `Verified adaptive viewport themeColor, OG alt exports, and case study content across ${published.length} projects`;
   });
 
+  // 14. Form autoComplete, Catalog Keyshortcuts & Palette Search
+  await recordTest("Form autoComplete, Catalog Keyshortcuts & Palette Search", "Accessibility & UX", () => {
+    const contactSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "contact", "ContactForm.tsx"),
+      "utf-8"
+    );
+    assert(contactSrc.includes('autoComplete="name"'), 'ContactForm must set autoComplete="name"');
+    assert(contactSrc.includes('autoComplete="email"'), 'ContactForm must set autoComplete="email"');
+
+    const catalogSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ProjectsCatalogClient.tsx"),
+      "utf-8"
+    );
+    assert(catalogSrc.includes('aria-keyshortcuts="/"'), 'ProjectsCatalogClient must set aria-keyshortcuts="/"');
+    assert(catalogSrc.includes('aria-keyshortcuts="v"'), 'ProjectsCatalogClient must set aria-keyshortcuts="v"');
+
+    const paletteSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "shared", "CommandPalette.tsx"),
+      "utf-8"
+    );
+    assert(paletteSrc.includes("/projects?q="), "CommandPalette must include /projects?q= search action");
+
+    return "Verified ContactForm autoComplete, catalog aria-keyshortcuts, and CommandPalette search action";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

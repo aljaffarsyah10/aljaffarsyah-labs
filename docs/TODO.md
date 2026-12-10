@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (27/27 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (28/28 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -200,6 +200,12 @@
 - [x] **Tombol `Copy Filter Link` pada Katalog `/projects`**
   - File terkait: `components/project/ProjectsCatalogClient.tsx`
   - Tambahkan tombol ringkas `Copy Filter Link` (muncul saat ada filter aktif atau mode `Carousel`) dengan feedback visual + `aria-live="polite"` agar pengguna dapat menyalin dan membagikan URL hasil filter `/projects?...` dalam satu klik.
+- [x] **`autoComplete="name"` & `autoComplete="email"` (WCAG 1.3.5) pada `ContactForm`**
+  - File terkait: `components/contact/ContactForm.tsx`
+  - Tambahkan `autoComplete="name"` pada input nama dan `autoComplete="email"` pada input email di `ContactForm` agar autofill browser dan standar aksesibilitas identitas input terpenuhi.
+- [x] **Sinkronkan `<Suspense>` Fallback `/projects` & Tambah `aria-keyshortcuts` pada Katalog**
+  - File terkait: `app/projects/page.tsx`, `components/project/ProjectsCatalogClient.tsx`
+  - Selaraskan `<Suspense fallback>` di `app/projects/page.tsx` dengan skeleton bar filter + view switcher agar bebas layout shift saat hidrasi, serta tambahkan `aria-keyshortcuts="/"` pada input search dan `aria-keyshortcuts="v"` pada view switcher.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -316,3 +322,6 @@
 - [x] **Verifikasi `viewport`, `og:image:alt` & Konten Studi Kasus di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi ekspor `viewport` di `app/layout.tsx`, ekspor `alt` pada OpenGraph image routes, serta kelengkapan `tagline`, `overview`, dan `highlights` pada ke-16 proyek.
+- [x] **Verifikasi `autoComplete`, `aria-keyshortcuts` & Aksi Search `CommandPalette` di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memastikan `ContactForm` menyertakan `autoComplete="name"` & `autoComplete="email"`, `ProjectsCatalogClient` menyertakan `aria-keyshortcuts`, dan `CommandPalette` menyertakan aksi pencarian ke `/projects?q=`.

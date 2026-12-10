@@ -297,6 +297,7 @@ export function ContactForm() {
           <Input
             id="name"
             name="name"
+            autoComplete="name"
             value={draft.name}
             onChange={(e) => updateDraftField("name", e.target.value)}
             placeholder="e.g. Alex Smith"
@@ -324,6 +325,7 @@ export function ContactForm() {
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             value={draft.email}
             onChange={(e) => updateDraftField("email", e.target.value)}
             placeholder="alex@company.com"

@@ -80,13 +80,20 @@ export default function ProjectsPage() {
       <section className="mx-auto max-w-[1200px] px-6 pb-20 sm:px-8">
         <Suspense
           fallback={
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, idx) => (
-                <div
-                  key={idx}
-                  className="h-[380px] rounded-3xl border border-border bg-muted/40 animate-pulse"
-                />
-              ))}
+            <div className="space-y-12">
+              <div className="h-36 w-full rounded-3xl border border-border bg-muted/40 animate-pulse" />
+              <div className="flex items-center justify-between px-2">
+                <div className="h-4 w-44 rounded bg-muted/70 animate-pulse" />
+                <div className="h-9 w-44 rounded-full border border-border bg-muted/40 animate-pulse" />
+              </div>
+              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="h-[380px] rounded-3xl border border-border bg-muted/40 animate-pulse"
+                  />
+                ))}
+              </div>
             </div>
           }
         >
