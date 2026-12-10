@@ -13,6 +13,7 @@ import { ShareProjectButton } from "@/components/project/ShareProjectButton";
 import { PrintProjectButton } from "@/components/project/PrintProjectButton";
 import { ProjectKeyboardNav } from "@/components/project/ProjectKeyboardNav";
 import { ReadingProgressBar } from "@/components/project/ReadingProgressBar";
+import { CopyStackButton } from "@/components/project/CopyStackButton";
 import { ProjectCard } from "@/components/project/ProjectCard";
 
 type PageProps = {
@@ -347,9 +348,16 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         {/* Tech Stack Breakdown */}
         {project.techStack && project.techStack.length > 0 && (
           <section className="space-y-6">
-            <h2 className="text-2xl font-bold text-foreground">
-              Technologies &amp; Infrastructure
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="text-2xl font-bold text-foreground">
+                Technologies &amp; Infrastructure
+              </h2>
+              <CopyStackButton
+                stackText={project.techStack
+                  .map((group) => `${group.title}: ${group.items.join(", ")}`)
+                  .join("\n")}
+              />
+            </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {project.techStack.map((group) => (
                 <div

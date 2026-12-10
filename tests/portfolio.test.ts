@@ -15,6 +15,7 @@ import { GET as getProjectsJson } from "../app/projects.json/route";
 import { GET as getFeedXml } from "../app/feed.xml/route";
 import { GET as getHealth } from "../app/api/health/route";
 import manifest from "../app/manifest";
+import nextConfig from "../next.config";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -178,6 +179,40 @@ export async function runEndToEndVerification() {
     assert(data.status === "ok", `Expected health status "ok", got "${data.status}"`);
     assert(data.projects === 16, `Expected 16 projects in health payload, got ${data.projects}`);
     return `/api/health returns 200 ok with Cache-Control: ${cacheControl}`;
+  });
+
+  // 2g. Security Headers & Image Formats Verification
+  await recordTest("Next.js Security Headers & Image Formats", "Security & Performance", async () => {
+    const formats = nextConfig.images?.formats || [];
+    assert(formats.includes("image/avif"), "nextConfig.images.formats must include image/avif");
+    assert(formats.includes("image/webp"), "nextConfig.images.formats must include image/webp");
+    const headerRules = (await nextConfig.headers?.()) || [];
+    assert(headerRules.length > 0, "nextConfig.headers() must return header rules");
+    const keys = new Set(headerRules.flatMap((rule) => rule.headers.map((h) => h.key)));
+    assert(keys.has("Content-Security-Policy"), "Content-Security-Policy header must be configured");
+    assert(keys.has("Strict-Transport-Security"), "Strict-Transport-Security header must be configured");
+    assert(keys.has("X-Frame-Options"), "X-Frame-Options header must be configured");
+    return `Verified ${formats.join(", ")} and ${keys.size} security headers in next.config.ts`;
+  });
+
+  // 2h. Project External URL Invariants
+  await recordTest("Project External URL Invariants", "Data Integrity & Security", () => {
+    const published = getPublishedProjects();
+    for (const p of published) {
+      if (p.demoUrl) {
+        assert(
+          p.demoUrl === "#" || p.demoUrl.startsWith("https://"),
+          `Project ${p.slug} demoUrl must be "#" or https://, got ${p.demoUrl}`
+        );
+      }
+      if (p.githubUrl) {
+        assert(
+          p.githubUrl === "#" || p.githubUrl.startsWith("https://"),
+          `Project ${p.slug} githubUrl must be "#" or https://, got ${p.githubUrl}`
+        );
+      }
+    }
+    return `Verified safe demoUrl/githubUrl invariants across ${published.length} published projects`;
   });
 
   // 3. Single Source of Truth (16 Published + Featured)

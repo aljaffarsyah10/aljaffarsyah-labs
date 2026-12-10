@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (15/15 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (17/17 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -116,6 +116,12 @@
 - [x] **Draft Persistence (`sessionStorage`) pada `ContactForm` & Tautan `/projects.json` di Footer**
   - File terkait: `components/contact/ContactForm.tsx`, `components/layout/footer.tsx`
   - Simpan draf input `name`, `email`, dan `message` di `sessionStorage` pada `ContactForm` (dibersihkan otomatis setelah submit sukses) agar tidak hilang saat berpindah halaman, serta tambahkan tautan `/projects.json` di footer melengkapi `/llms.txt` dan `/feed.xml`.
+- [x] **Reduced-Motion & Print Guard pada `ScrollToTop`**
+  - File terkait: `components/shared/ScrollToTop.tsx`
+  - Hormati `window.matchMedia("(prefers-reduced-motion: reduce)")` saat memanggil `window.scrollTo` (gunakan `behavior: "auto"` jika reduce-motion aktif) dan tambahkan `print:hidden` agar tombol floating tidak muncul saat mencetak halaman.
+- [x] **Tombol `Copy Stack` pada Seksi Technologies di Detail Proyek**
+  - File terkait: `components/project/CopyStackButton.tsx`, `app/projects/[slug]/page.tsx`
+  - Tambahkan tombol ringkas `Copy Stack` pada header seksi *Technologies & Infrastructure* di `/projects/[slug]` untuk menyalin daftar lengkap stack proyek ke clipboard dengan feedback visual.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -193,3 +199,6 @@
 - [x] **Header `Cache-Control: no-store` pada `/api/health` & Pengujian Health/Manifest di Test Suite**
   - File terkait: `app/api/health/route.ts`, `tests/portfolio.test.ts`
   - Tambahkan header `Cache-Control: no-store` pada response `app/api/health/route.ts` agar status health check tidak pernah di-cache oleh CDN/proxy, dan tambahkan pengujian untuk `GET` `/api/health` serta `manifest()` di `tests/portfolio.test.ts`.
+- [x] **Verifikasi Security Headers, `images.formats` & URL Invariants di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memastikan `next.config.ts` menyertakan header keamanan (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`) dan format `image/avif` + `image/webp`, serta memvalidasi seluruh `demoUrl`/`githubUrl` bernilai `#` atau `https://`.
