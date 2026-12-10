@@ -73,6 +73,7 @@ export default function RootLayout({
     title: p.title,
     category: p.category,
     numberLabel: p.numberLabel,
+    tags: p.tags,
   }));
 
   const structuredData = {

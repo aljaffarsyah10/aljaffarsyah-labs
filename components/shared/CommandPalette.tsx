@@ -20,6 +20,7 @@ export type CommandPaletteProject = {
   title: string;
   category: string;
   numberLabel?: string;
+  tags?: string[];
 };
 
 interface CommandPaletteProps {
@@ -68,7 +69,8 @@ export function CommandPalette({
       (p) =>
         p.title.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
-        (p.numberLabel || "").toLowerCase().includes(q)
+        (p.numberLabel || "").toLowerCase().includes(q) ||
+        (p.tags || []).some((tag) => tag.toLowerCase().includes(q))
     );
   }, [projects, query]);
 
@@ -304,6 +306,12 @@ export function CommandPalette({
                     {filteredProjects.map((project, idx) => {
                       const itemIndex = 1 + filteredPages.length + idx;
                       const isActive = safeActiveIndex === itemIndex;
+                      const q = query.trim().toLowerCase();
+                      const matchedTag = q
+                        ? (project.tags || []).find((tag) =>
+                            tag.toLowerCase().includes(q)
+                          )
+                        : undefined;
                       return (
                         <button
                           key={project.slug}
@@ -327,8 +335,15 @@ export function CommandPalette({
                             {project.title}
                           </span>
                         </span>
-                        <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                          {project.category}
+                        <span className="flex shrink-0 items-center gap-2">
+                          {matchedTag && (
+                            <span className="rounded-full bg-indigo-500/10 dark:bg-sky-400/10 px-2 py-0.5 font-mono text-[10px] text-indigo-700 dark:text-sky-200">
+                              {matchedTag}
+                            </span>
+                          )}
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                            {project.category}
+                          </span>
                         </span>
                       </button>
                       );

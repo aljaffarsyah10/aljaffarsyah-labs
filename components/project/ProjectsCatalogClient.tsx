@@ -63,6 +63,7 @@ export function ProjectsCatalogClient({
   const searchQuery = searchParams.get("q") || "";
   const categoryParam = searchParams.get("category");
   const sortParam = searchParams.get("sort");
+  const featuredOnly = searchParams.get("featured") === "true";
 
   const selectedCategory: "All" | PublicProjectCategory = categories.includes(
     categoryParam as "All" | PublicProjectCategory
@@ -76,7 +77,8 @@ export function ProjectsCatalogClient({
   const updateFilters = (
     nextQuery: string,
     nextCategory: "All" | PublicProjectCategory,
-    nextSort: SortOption = sortBy
+    nextSort: SortOption = sortBy,
+    nextFeaturedOnly: boolean = featuredOnly
   ) => {
     const params = new URLSearchParams(searchParams.toString());
     if (nextQuery.trim()) {
@@ -95,6 +97,12 @@ export function ProjectsCatalogClient({
       params.set("sort", nextSort);
     } else {
       params.delete("sort");
+    }
+
+    if (nextFeaturedOnly) {
+      params.set("featured", "true");
+    } else {
+      params.delete("featured");
     }
 
     const queryString = params.toString();
@@ -117,9 +125,10 @@ export function ProjectsCatalogClient({
     const filtered = initialProjects.filter((project) => {
       const matchesCategory =
         selectedCategory === "All" || project.category === selectedCategory;
+      const matchesFeatured = !featuredOnly || project.featured;
 
       const query = searchQuery.trim().toLowerCase();
-      if (!query) return matchesCategory;
+      if (!query) return matchesCategory && matchesFeatured;
 
       const matchesTitle = project.title.toLowerCase().includes(query);
       const matchesTagline = (project.tagline || "").toLowerCase().includes(query);
@@ -134,6 +143,7 @@ export function ProjectsCatalogClient({
 
       return (
         matchesCategory &&
+        matchesFeatured &&
         (matchesTitle ||
           matchesTagline ||
           matchesDesc ||
@@ -155,15 +165,16 @@ export function ProjectsCatalogClient({
       sorted.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
     }
     return sorted;
-  }, [initialProjects, searchQuery, selectedCategory, sortBy]);
+  }, [initialProjects, searchQuery, selectedCategory, sortBy, featuredOnly]);
 
   const hasActiveFilters =
     searchQuery.trim() !== "" ||
     selectedCategory !== "All" ||
-    sortBy !== "order";
+    sortBy !== "order" ||
+    featuredOnly;
 
   const handleResetFilters = () => {
-    updateFilters("", "All", "order");
+    updateFilters("", "All", "order", false);
   };
 
   return (
@@ -310,6 +321,22 @@ export function ProjectsCatalogClient({
               </button>
             );
           })}
+
+          <button
+            type="button"
+            aria-pressed={featuredOnly}
+            onClick={() =>
+              updateFilters(searchQuery, selectedCategory, sortBy, !featuredOnly)
+            }
+            className={`sm:ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              featuredOnly
+                ? "bg-amber-500 text-slate-950 font-semibold shadow-sm"
+                : "border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:border-amber-500/50"
+            }`}
+          >
+            <Sparkles className="h-3 w-3" />
+            Featured Only
+          </button>
         </div>
       </div>
 

@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npx tsx tests/phase9.test.ts` | **PASS** (12/12 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (14/14 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (47/47 static/SSG routes) |
 
 ---
@@ -83,6 +83,15 @@
 - [x] **Keyboard Shortcut `/` Fokus Search & `Escape` Clear pada Katalog (`/projects`)**
   - File terkait: `components/project/ProjectsCatalogClient.tsx`
   - Tambahkan shortcut `/` (saat fokus tidak berada di elemen form) untuk langsung memfokuskan input pencarian di `/projects`, `Escape` untuk mengosongkan query saat input fokus, serta indikator halus `<kbd>/</kbd>` di desktop.
+- [x] **Loading Skeleton untuk Halaman `/about` & `/contact`**
+  - File terkait: `app/about/loading.tsx`, `app/contact/loading.tsx`
+  - Tambahkan skeleton loading state yang sesuai dengan tata letak halaman `/about` dan `/contact` agar seluruh 4 rute utama memiliki transisi loading yang konsisten.
+- [x] **Pencarian Tech Stack & Tags di `CommandPalette` (`Ctrl+K`)**
+  - File terkait: `app/layout.tsx`, `components/shared/CommandPalette.tsx`
+  - Sertakan `tags` pada `paletteProjects` di `app/layout.tsx` agar pencarian `Cmd+K` / `Ctrl+K` juga mencocokkan stack teknologi (mis. `Rust`, `Tauri`, `BullMQ`, `Prisma`) dan menampilkan tag yang cocok.
+- [x] **Tombol `Print / Save PDF` di Detail Proyek & Filter `Featured Only` di Katalog**
+  - File terkait: `components/project/PrintProjectButton.tsx`, `app/projects/[slug]/page.tsx`, `components/project/ProjectsCatalogClient.tsx`
+  - Tambahkan tombol `Print / Save PDF` (`window.print()`, tersembunyi saat print via `print:hidden`) di action bar `/projects/[slug]` untuk memanfaatkan `@media print`, serta tambahkan toggle pill `Featured Only` (tersinkron dengan URL query `?featured=true`) di katalog `/projects`.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**

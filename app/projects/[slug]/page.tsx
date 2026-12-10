@@ -10,6 +10,7 @@ import {
 import { TechBadge } from "@/components/project/TechBadge";
 import { ScreenshotLightbox } from "@/components/project/ScreenshotLightbox";
 import { ShareProjectButton } from "@/components/project/ShareProjectButton";
+import { PrintProjectButton } from "@/components/project/PrintProjectButton";
 import { ProjectCard } from "@/components/project/ProjectCard";
 
 type PageProps = {
@@ -254,6 +255,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </a>
               )}
               <ShareProjectButton title={project.title} />
+              <PrintProjectButton />
             </div>
           )}
         </section>
