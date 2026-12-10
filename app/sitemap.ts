@@ -33,12 +33,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const projectRoutes: MetadataRoute.Sitemap = getPublishedProjects().map(
-    (project) => ({
-      url: `${baseUrl}/projects/${project.slug}`,
-      lastModified: new Date(project.updatedAt || project.createdAt),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    })
+    (project) => {
+      const images = [
+        ...(project.heroImage?.src ? [`${baseUrl}${project.heroImage.src}`] : []),
+        ...(project.gallery ?? []).map((item) => `${baseUrl}${item.src}`),
+      ];
+      return {
+        url: `${baseUrl}/projects/${project.slug}`,
+        lastModified: new Date(project.updatedAt || project.createdAt),
+        changeFrequency: "monthly",
+        priority: 0.7,
+        images: images.length > 0 ? images : undefined,
+      };
+    }
   );
 
   return [...staticRoutes, ...projectRoutes];

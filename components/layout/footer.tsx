@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { KeyboardShortcutsModal } from "@/components/shared/KeyboardShortcutsModal";
 
 export function Footer() {
   return (
@@ -52,7 +53,8 @@ export function Footer() {
 
         <div className="mt-8 pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>© 2026 Aljaffarsyah Labs. All rights reserved.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <KeyboardShortcutsModal />
             <a
               href="/llms.txt"
               className="font-mono text-[11px] text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"

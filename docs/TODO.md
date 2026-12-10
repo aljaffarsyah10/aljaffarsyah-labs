@@ -122,6 +122,12 @@
 - [x] **Tombol `Copy Stack` pada Seksi Technologies di Detail Proyek**
   - File terkait: `components/project/CopyStackButton.tsx`, `app/projects/[slug]/page.tsx`
   - Tambahkan tombol ringkas `Copy Stack` pada header seksi *Technologies & Infrastructure* di `/projects/[slug]` untuk menyalin daftar lengkap stack proyek ke clipboard dengan feedback visual.
+- [x] **Modal Daftar Pintasan Keyboard (`?` Shortcut) untuk Power-User Discoverability**
+  - File terkait: `components/shared/KeyboardShortcutsModal.tsx`, `components/layout/footer.tsx`, `app/layout.tsx`
+  - Tambahkan modal ringkas yang terbuka dengan tombol `?` (saat tidak fokus di input/form) atau tautan halus di footer untuk menampilkan seluruh pintasan keyboard (`Ctrl+K`, `/`, `[` / `]`, `ArrowLeft`/`ArrowRight`, `Home`/`End`, `Esc`).
+- [x] **Section Quick-Jump Pills & `scroll-mt-24` pada Detail Studi Kasus (`/projects/[slug]`)**
+  - File terkait: `app/projects/[slug]/page.tsx`
+  - Tambahkan bar tautan cepat (`Problem & Solution`, `Key Features`, `Tech Stack`, `Related`) dengan `print:hidden` di bawah header proyek serta `scroll-mt-24` pada masing-masing section agar lompatan anchor tidak tertutup navbar fixed.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -142,6 +148,9 @@
 - [x] **RSS Auto-Discovery `alternates.types` (`app/layout.tsx`) & `ItemList` JSON-LD di `/projects`**
   - File terkait: `app/layout.tsx`, `app/projects/page.tsx`
   - Deklarasikan `alternates: { types: { "application/rss+xml": "/feed.xml" } }` di `app/layout.tsx` untuk auto-discovery RSS oleh browser/reader, dan lengkapi `CollectionPage` JSON-LD di `/projects` dengan `mainEntity` bertipe `ItemList`.
+- [x] **Image Sitemap (`images[]`) pada `app/sitemap.ts` & Verifikasi di `tests/portfolio.test.ts`**
+  - File terkait: `app/sitemap.ts`, `tests/portfolio.test.ts`
+  - Sertakan array `images` (`heroImage` dan `gallery`) pada setiap entri proyek di `app/sitemap.ts` untuk membantu pengindeksan gambar oleh mesin pencari, dan verifikasi di `tests/portfolio.test.ts`.
 
 ### 3. Kebersihan Repository (Cleanup File Sisa)
 - [x] **Hapus File Stub 0-Byte Sisa Scaffold Awal**

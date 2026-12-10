@@ -62,10 +62,22 @@ export async function runEndToEndVerification() {
     assert(urls.includes("https://aljaffarsyah.com/contact"), "Contact URL must exist");
     const slugs = getAllPublishedProjectSlugs();
     for (const slug of slugs) {
+      const projectUrl = `https://aljaffarsyah.com/projects/${slug}`;
       assert(
-        urls.includes(`https://aljaffarsyah.com/projects/${slug}`),
+        urls.includes(projectUrl),
         `Sitemap must include project route /projects/${slug}`
       );
+      const entry = map.find((m) => m.url === projectUrl);
+      assert(
+        Array.isArray(entry?.images) && entry.images.length >= 1,
+        `Sitemap entry for /projects/${slug} must include at least 1 image`
+      );
+      for (const imgUrl of entry?.images || []) {
+        assert(
+          imgUrl.startsWith("https://aljaffarsyah.com/images/projects/"),
+          `Sitemap image URL must start with https://aljaffarsyah.com/images/projects/, got ${imgUrl}`
+        );
+      }
     }
     return `Verified ${map.length} canonical URLs generated (4 static + ${published.length} project routes)`;
   });

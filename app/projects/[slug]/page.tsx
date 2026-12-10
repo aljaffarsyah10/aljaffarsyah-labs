@@ -266,6 +266,43 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <PrintProjectButton />
             </div>
           )}
+
+          {/* Section Quick-Jump Pills */}
+          <nav
+            aria-label="Case study sections"
+            className="print:hidden flex flex-wrap items-center gap-2 pt-2"
+          >
+            <a
+              href="#problem-solution"
+              className="rounded-full border border-border bg-card/70 px-3.5 py-1 font-mono text-[11px] text-muted-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Problem &amp; Solution
+            </a>
+            {project.highlights && project.highlights.length > 0 && (
+              <a
+                href="#key-features"
+                className="rounded-full border border-border bg-card/70 px-3.5 py-1 font-mono text-[11px] text-muted-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Key Features
+              </a>
+            )}
+            {project.techStack && project.techStack.length > 0 && (
+              <a
+                href="#tech-stack"
+                className="rounded-full border border-border bg-card/70 px-3.5 py-1 font-mono text-[11px] text-muted-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Tech Stack
+              </a>
+            )}
+            {relatedProjects.length > 0 && (
+              <a
+                href="#related-projects"
+                className="rounded-full border border-border bg-card/70 px-3.5 py-1 font-mono text-[11px] text-muted-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Related
+              </a>
+            )}
+          </nav>
         </section>
 
         {/* Screenshot Showcase with Click-to-Zoom Lightbox */}
@@ -301,7 +338,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         )}
 
         {/* Problem & Solution Cards */}
-        <section className="grid gap-8 md:grid-cols-2">
+        <section
+          id="problem-solution"
+          className="scroll-mt-24 grid gap-8 md:grid-cols-2"
+        >
           <div className="glass-card rounded-3xl border border-border p-8 sm:p-10 space-y-4">
             <span className="text-xs uppercase tracking-[0.2em] text-rose-600 dark:text-rose-400 font-mono font-semibold">
               The Challenge
@@ -325,7 +365,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* Key Features / Highlights */}
         {project.highlights && project.highlights.length > 0 && (
-          <section className="glass-card rounded-3xl border border-border p-8 sm:p-10 space-y-6">
+          <section
+            id="key-features"
+            className="scroll-mt-24 glass-card rounded-3xl border border-border p-8 sm:p-10 space-y-6"
+          >
             <h2 className="text-2xl font-bold text-foreground">
               Key Features &amp; Engineering Highlights
             </h2>
@@ -347,7 +390,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* Tech Stack Breakdown */}
         {project.techStack && project.techStack.length > 0 && (
-          <section className="space-y-6">
+          <section id="tech-stack" className="scroll-mt-24 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h2 className="text-2xl font-bold text-foreground">
                 Technologies &amp; Infrastructure
@@ -384,7 +427,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* Related Projects in Same Category */}
         {relatedProjects.length > 0 && (
-          <section className="space-y-6 pt-4 border-t border-border">
+          <section
+            id="related-projects"
+            className="scroll-mt-24 space-y-6 pt-4 border-t border-border"
+          >
             <div className="flex items-center justify-between gap-4">
               <div className="space-y-1">
                 <span className="font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-sky-300">
