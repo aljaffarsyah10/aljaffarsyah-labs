@@ -1,227 +1,136 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  Activity,
   ArrowRight,
-  Code2,
+  Building2,
   Cpu,
-  Database,
   Globe,
   Layers,
-  Monitor,
-  Server,
   ShieldCheck,
-  Terminal,
+  Wrench,
 } from "lucide-react";
 import { getPublishedProjects } from "@/lib/projects";
-import type { PublicProjectCategory } from "@/types/project";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Engineering philosophy, shipped system domains, and core technology stack behind Aljaffarsyah Labs.",
+    "Engineering philosophy, shipped product domains, and core technologies behind Aljaffarsyah Labs.",
 };
 
 const principles = [
   {
-    icon: Code2,
+    icon: Layers,
     title: "End-to-End Product Engineering",
     description:
-      "Bridging resilient backend architecture with responsive, accessible interfaces—shipping complete systems from schema to UI without unnecessary bloat.",
-  },
-  {
-    icon: Cpu,
-    title: "Performance & Local-First Execution",
-    description:
-      "Leveraging Next.js App Router static generation, Redis/BullMQ background queues, and native Rust runtimes via Tauri 2 for fast, predictable execution.",
+      "Designing complete systems from relational data models and background job queues to responsive, keyboard-accessible interfaces.",
   },
   {
     icon: ShieldCheck,
-    title: "Strict Type Safety & Validation",
+    title: "Security & Type Safety",
     description:
-      "End-to-end TypeScript contracts paired with Zod schema validation, parameterized ORM queries, and server-enforced rate limiting.",
+      "Applying end-to-end TypeScript strictness, Zod validation, multi-tenant isolation, and SSRF protection across networked services.",
   },
   {
-    icon: Layers,
-    title: "Maintainable, Modular Systems",
+    icon: Cpu,
+    title: "Local-First & Stateless Options",
     description:
-      "Clear separation between UI, API/queue workers, and data layers so products remain straightforward to debug, deploy, and extend.",
+      "Choosing the right runtime for each problem—from zero-DB stateless utilities to offline-first Tauri and Rust desktop tools.",
+  },
+  {
+    icon: Activity,
+    title: "Observability & Reliability",
+    description:
+      "Building resilient monitoring workers, scheduled pipelines, and clear error states so systems behave predictably in production.",
   },
 ];
 
-const domainMeta: Record<
-  PublicProjectCategory,
+const domainMeta = [
   {
-    icon: typeof Layers;
-    summary: string;
-  }
-> = {
-  "SaaS & Productivity": {
+    category: "SaaS & Productivity" as const,
     icon: Layers,
     summary:
-      "Multi-tenant web apps, shortlink analytics, personal finance trackers, AI content workflows, and booking platforms.",
+      "Multi-tenant web platforms covering link management, personal finance, habit tracking, AI content planning, booking workflows, and RSS intelligence.",
   },
-  "Monitoring & DevOps": {
-    icon: Server,
+  {
+    category: "Monitoring & DevOps" as const,
+    icon: Activity,
     summary:
-      "API & uptime observability, queue-backed webhook/order ingestion, and real-time telemetry dashboards.",
+      "Self-hosted uptime, SSL certificate, and API health monitoring engines powered by BullMQ worker queues, Redis, and incident alerting.",
   },
-  "Web Utility": {
+  {
+    category: "Web Utility" as const,
     icon: Globe,
     summary:
-      "Stateless, zero-database browser tools for transcript extraction, network speed benchmarking, and repository analytics.",
+      "Fast, privacy-respecting stateless tools for YouTube transcript extraction, network speed benchmarking, and instant GitHub repository analytics.",
   },
-  "Desktop & Utility": {
-    icon: Monitor,
+  {
+    category: "Desktop & Utility" as const,
+    icon: Wrench,
     summary:
-      "Local-first, 100% offline desktop software built with Tauri 2 and Rust for private document processing.",
+      "Cross-platform offline-first desktop utilities built with Tauri and Rust for local, non-destructive document and image conversion.",
   },
-  "GovTech & Data": {
-    icon: Database,
+  {
+    category: "GovTech & Data" as const,
+    icon: Building2,
     summary:
-      "Automated public-sector data aggregation, media synchronization pipelines, and regional monitoring tools.",
+      "Automated regional socio-economic news aggregation and two-stage government content synchronization pipelines.",
   },
-};
+];
 
 const techStackGroups = [
   {
     category: "Frontend & UI",
-    items: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "shadcn/ui",
-      "Recharts",
-    ],
+    items: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Recharts"],
   },
   {
-    category: "Backend & Queues",
-    items: [
-      "Node.js",
-      "Hono",
-      "Server Actions",
-      "Redis",
-      "BullMQ",
-      "Zod",
-    ],
+    category: "Backend & Runtime",
+    items: ["Node.js", "Hono", "Server Actions", "Redis", "BullMQ", "Zod"],
   },
   {
     category: "Data & Desktop",
-    items: [
-      "PostgreSQL",
-      "Prisma",
-      "Supabase",
-      "Tauri 2",
-      "Rust",
-    ],
+    items: ["PostgreSQL", "Prisma", "Supabase", "SQLite", "Tauri", "Rust"],
   },
   {
     category: "Automation & Infra",
-    items: [
-      "Docker",
-      "Playwright",
-      "Sharp",
-      "Caddy",
-      "Vercel",
-    ],
+    items: ["Docker", "Playwright", "Sharp", "node-cron", "Caddy 2", "Vercel"],
   },
 ];
 
 export default function AboutPage() {
   const publishedProjects = getPublishedProjects();
-  const totalProjects = publishedProjects.length;
-
-  const domainEntries = (
-    Object.keys(domainMeta) as PublicProjectCategory[]
-  ).map((category) => {
-    const matching = publishedProjects.filter((p) => p.category === category);
-    return {
-      category,
-      count: matching.length,
-      examples: matching.slice(0, 3).map((p) => p.title),
-      ...domainMeta[category],
-    };
-  });
 
   return (
     <div className="relative min-h-screen pt-28 pb-20 overflow-hidden">
       <div className="fixed inset-0 grid-bg pointer-events-none -z-10" />
       <div className="fixed top-0 left-[20%] h-[500px] w-[500px] blur-[120px] glow-accent pointer-events-none -z-10" />
+      <div className="fixed bottom-0 right-[15%] h-[400px] w-[400px] blur-[120px] glow-secondary pointer-events-none -z-10" />
 
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 space-y-20">
         {/* Header / Intro */}
         <section className="space-y-6 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-slate-200">
-            <Terminal className="h-3.5 w-3.5 text-slate-300" />
-            <span>About the Lab</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-indigo-700 dark:text-sky-200">
+            About the Lab
           </div>
-          <h1 className="text-4xl font-black tracking-tight text-white sm:text-6xl leading-[1.08]">
-            Engineering digital products with precision.
+          <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-6xl leading-[1.08]">
+            Engineering <span className="gradient-text">practical software</span> across web, desktop, and data.
           </h1>
-          <p className="text-base sm:text-lg leading-8 text-slate-300">
+          <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
             Aljaffarsyah Labs is an independent software engineering showcase
-            featuring {totalProjects} shipped projects across SaaS platforms,
-            API &amp; uptime monitoring, local-first Tauri 2 &amp; Rust desktop
-            utilities, stateless web tools, and GovTech data automation.
+            bringing together {publishedProjects.length} shipped projects spanning
+            SaaS platforms, API and uptime monitoring, stateless web utilities,
+            offline Rust/Tauri desktop tools, and GovTech data automation.
           </p>
         </section>
 
-        {/* Shipped Domains */}
+        {/* Engineering Principles */}
         <section className="space-y-8">
           <div className="space-y-2">
-            <span className="font-mono text-xs uppercase tracking-wider text-slate-300">
-              Shipped Scope ({totalProjects} Projects)
+            <span className="font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-sky-300">
+              Engineering Philosophy
             </span>
-            <h2 className="text-3xl font-semibold tracking-tight text-white">
-              System Domains
-            </h2>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {domainEntries.map((domain) => {
-              const Icon = domain.icon;
-              return (
-                <div
-                  key={domain.category}
-                  className="glass-card rounded-2xl border border-white/10 p-6 flex flex-col justify-between gap-5 hover:border-white/20 transition-colors"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="inline-flex p-2.5 rounded-xl bg-white/5 text-white border border-white/10">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <span className="font-mono text-xs text-slate-300 rounded-full border border-white/10 bg-white/5 px-3 py-1">
-                        {domain.count}{" "}
-                        {domain.count === 1 ? "project" : "projects"}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-semibold text-white">
-                      {domain.category}
-                    </h3>
-                    <p className="text-sm leading-6 text-slate-300">
-                      {domain.summary}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-white/10">
-                    <p className="font-mono text-[11px] text-slate-400 truncate">
-                      {domain.examples.join(" · ")}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Philosophy & Approach */}
-        <section className="space-y-8">
-          <div className="space-y-2">
-            <span className="font-mono text-xs uppercase tracking-wider text-slate-300">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground">
               How Systems Are Built
-            </span>
-            <h2 className="text-3xl font-semibold tracking-tight text-white">
-              Engineering Principles
             </h2>
           </div>
 
@@ -231,17 +140,74 @@ export default function AboutPage() {
               return (
                 <div
                   key={item.title}
-                  className="glass-card rounded-2xl border border-white/10 p-8 space-y-4 hover:border-white/20 transition-colors"
+                  className="glass-card rounded-3xl border border-border p-8 space-y-4 transition-colors hover:border-indigo-500/35 dark:hover:border-sky-400/35"
                 >
-                  <div className="inline-flex p-3 rounded-xl bg-white/5 text-white border border-white/10">
+                  <div className="inline-flex p-3 rounded-2xl bg-indigo-500/10 dark:bg-sky-400/10 text-indigo-600 dark:text-sky-300 border border-indigo-500/20 dark:border-sky-400/20">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <h3 className="text-xl font-semibold text-white">
+                  <h3 className="text-xl font-bold text-foreground">
                     {item.title}
                   </h3>
-                  <p className="text-sm leading-6 text-slate-300">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Product Domains Covered */}
+        <section className="space-y-8">
+          <div className="space-y-2">
+            <span className="font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-sky-300">
+              Portfolio Scope
+            </span>
+            <h2 className="text-3xl font-bold tracking-tight text-foreground">
+              Domains Across {publishedProjects.length} Projects
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {domainMeta.map((domain) => {
+              const Icon = domain.icon;
+              const categoryProjects = publishedProjects.filter(
+                (p) => p.category === domain.category
+              );
+              return (
+                <div
+                  key={domain.category}
+                  className="glass-card rounded-3xl border border-border p-6 flex flex-col justify-between space-y-5 transition-colors hover:border-indigo-500/35 dark:hover:border-sky-400/35"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="inline-flex p-2.5 rounded-xl bg-indigo-500/10 dark:bg-sky-400/10 text-indigo-600 dark:text-sky-300 border border-indigo-500/20 dark:border-sky-400/20">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {categoryProjects.length}{" "}
+                        {categoryProjects.length === 1 ? "project" : "projects"}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-foreground">
+                      {domain.category}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {domain.summary}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-border/70 flex flex-wrap gap-1.5">
+                    {categoryProjects.slice(0, 3).map((proj) => (
+                      <Link
+                        key={proj.slug}
+                        href={`/projects/${proj.slug}`}
+                        className="rounded-full bg-indigo-500/5 dark:bg-sky-400/10 border border-indigo-500/15 dark:border-sky-400/20 px-2.5 py-1 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {proj.title}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               );
             })}
@@ -251,10 +217,10 @@ export default function AboutPage() {
         {/* Technical Competencies */}
         <section className="space-y-8">
           <div className="space-y-2">
-            <span className="font-mono text-xs uppercase tracking-wider text-slate-300">
+            <span className="font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-sky-300">
               Stack &amp; Capabilities
             </span>
-            <h2 className="text-3xl font-semibold tracking-tight text-white">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground">
               Core Technologies
             </h2>
           </div>
@@ -263,15 +229,15 @@ export default function AboutPage() {
             {techStackGroups.map((group) => (
               <div
                 key={group.category}
-                className="glass-card rounded-2xl border border-white/10 p-6 space-y-4"
+                className="glass-card rounded-3xl border border-border p-6 space-y-4"
               >
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-200 border-b border-white/10 pb-3">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground border-b border-border pb-3">
                   {group.category}
                 </h3>
-                <ul className="space-y-2.5 text-sm text-slate-300 font-mono">
+                <ul className="space-y-2 text-sm text-muted-foreground">
                   {group.items.map((tech) => (
                     <li key={tech} className="flex items-center gap-2.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-slate-400 shrink-0" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 shrink-0" />
                       <span>{tech}</span>
                     </li>
                   ))}
@@ -282,25 +248,25 @@ export default function AboutPage() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="glass-card rounded-[2rem] border border-white/10 p-10 sm:p-14 text-center space-y-6">
-          <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">
+        <section className="glass-card rounded-[2rem] border border-indigo-500/20 dark:border-sky-400/20 p-10 sm:p-14 text-center space-y-6">
+          <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Interested in collaborating?
           </h2>
-          <p className="mx-auto max-w-xl text-base text-slate-300">
-            Explore all {totalProjects} shipped case studies or reach out to
-            discuss your software requirements and system architecture.
+          <p className="mx-auto max-w-xl text-base leading-relaxed text-muted-foreground">
+            Explore all {publishedProjects.length} shipped projects or reach out
+            to discuss your software requirements and system architecture.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               href="/projects"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-100 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-black transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="gradient-cta inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-xs font-semibold uppercase tracking-wider shadow-lg shadow-indigo-500/25 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Explore Projects ({totalProjects})
+              Explore Projects ({publishedProjects.length})
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-100 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="inline-flex items-center justify-center rounded-full border border-border bg-card/80 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Contact Me
             </Link>

@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, X, Sparkles } from "lucide-react";
-import type { Project, ProjectCategory } from "@/types/project";
+import type { Project, PublicProjectCategory } from "@/types/project";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/project/ProjectCard";
 
-const categories: ("All" | ProjectCategory)[] = [
+const categories: ("All" | PublicProjectCategory)[] = [
   "All",
   "SaaS & Productivity",
   "Monitoring & DevOps",
@@ -23,25 +24,48 @@ interface ProjectsCatalogClientProps {
 export function ProjectsCatalogClient({
   initialProjects,
 }: ProjectsCatalogClientProps) {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<
-    "All" | ProjectCategory
-  >("All");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<"All" | ProjectCategory, number> = {
-      All: initialProjects.length,
-      "SaaS & Productivity": 0,
-      "Monitoring & DevOps": 0,
-      "Web Utility": 0,
-      "Desktop & Utility": 0,
-      "GovTech & Data": 0,
-    };
+  const searchQuery = searchParams.get("q") || "";
+  const categoryParam = searchParams.get("category");
+  const selectedCategory: "All" | PublicProjectCategory = categories.includes(
+    categoryParam as "All" | PublicProjectCategory
+  )
+    ? (categoryParam as "All" | PublicProjectCategory)
+    : "All";
 
-    for (const project of initialProjects) {
-      counts[project.category] += 1;
+  const updateFilters = (
+    nextQuery: string,
+    nextCategory: "All" | PublicProjectCategory
+  ) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (nextQuery.trim()) {
+      params.set("q", nextQuery);
+    } else {
+      params.delete("q");
     }
 
+    if (nextCategory !== "All") {
+      params.set("category", nextCategory);
+    } else {
+      params.delete("category");
+    }
+
+    const queryString = params.toString();
+    router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
+  };
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: initialProjects.length };
+    for (const cat of categories) {
+      if (cat !== "All") {
+        counts[cat] = initialProjects.filter((p) => p.category === cat).length;
+      }
+    }
     return counts;
   }, [initialProjects]);
 
@@ -54,12 +78,9 @@ export function ProjectsCatalogClient({
       if (!query) return matchesCategory;
 
       const matchesTitle = project.title.toLowerCase().includes(query);
-      const matchesTagline =
-        project.tagline?.toLowerCase().includes(query) ?? false;
+      const matchesTagline = (project.tagline || "").toLowerCase().includes(query);
       const matchesDesc = project.description.toLowerCase().includes(query);
-      const matchesCategoryText = project.category
-        .toLowerCase()
-        .includes(query);
+      const matchesCategoryText = project.category.toLowerCase().includes(query);
       const matchesTags = project.tags.some((tag) =>
         tag.toLowerCase().includes(query)
       );
@@ -78,45 +99,42 @@ export function ProjectsCatalogClient({
   const hasActiveFilters = searchQuery.trim() !== "" || selectedCategory !== "All";
 
   const handleResetFilters = () => {
-    setSearchQuery("");
-    setSelectedCategory("All");
+    updateFilters("", "All");
   };
 
   return (
     <div className="space-y-12">
       {/* Filter and Search Bar */}
-      <div className="glass-card rounded-3xl border border-white/10 p-6 shadow-2xl space-y-6">
+      <div className="glass-card rounded-3xl border border-border p-6 space-y-6">
         <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
           {/* Search Input */}
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
             <Input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => updateFilters(e.target.value, selectedCategory)}
               placeholder="Search by project name, stack (Rust, Next.js, Redis), or keyword..."
               aria-label="Search projects"
-              className="pl-11 pr-10 bg-black/60 border-white/15 text-white placeholder:text-slate-400 rounded-2xl h-12 focus-visible:ring-slate-300 text-sm"
+              className="pl-11 pr-10 bg-background/80 border-border text-foreground placeholder:text-muted-foreground/75 rounded-2xl h-12 focus-visible:ring-ring text-sm"
             />
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
+                onClick={() => updateFilters("", selectedCategory)}
                 aria-label="Clear search"
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white rounded-full hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="h-4 w-4" />
               </button>
             )}
           </div>
 
-          {/* Reset button if active */}
           {hasActiveFilters && (
             <Button
-              type="button"
               variant="outline"
               onClick={handleResetFilters}
-              className="rounded-2xl border-white/15 bg-white/5 text-xs uppercase tracking-wider text-slate-200 hover:text-white hover:bg-white/10 h-12 px-5 focus-visible:ring-2 focus-visible:ring-slate-300"
+              className="rounded-2xl border-border bg-card/80 text-xs uppercase tracking-wider text-foreground hover:bg-muted h-12 px-5 focus-visible:ring-2 focus-visible:ring-ring"
             >
               Reset Filters
             </Button>
@@ -125,26 +143,26 @@ export function ProjectsCatalogClient({
 
         {/* Category Pills */}
         <div
-          className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10"
           role="group"
           aria-label="Filter projects by category"
+          className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/70"
         >
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mr-2">
             Categories:
           </span>
           {categories.map((category) => {
             const isSelected = selectedCategory === category;
-            const count = categoryCounts[category];
+            const count = categoryCounts[category] ?? 0;
             return (
               <button
                 key={category}
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-2 text-xs font-medium tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 ${
+                onClick={() => updateFilters(searchQuery, category)}
+                className={`rounded-full px-4 py-2 text-xs font-medium tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isSelected
-                    ? "bg-white text-black font-bold shadow-md shadow-white/10 scale-105"
-                    : "border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:border-white/20"
+                    ? "gradient-cta font-bold shadow-md shadow-indigo-500/20 scale-[1.03]"
+                    : "border border-border bg-card/70 text-muted-foreground hover:text-foreground hover:border-indigo-500/35 dark:hover:border-sky-400/35"
                 }`}
               >
                 {category} ({count})
@@ -155,46 +173,43 @@ export function ProjectsCatalogClient({
       </div>
 
       {/* Results Count Banner */}
-      <div className="flex items-center justify-between text-xs tracking-wide text-slate-300 px-2 font-medium">
+      <div className="flex items-center justify-between text-xs tracking-wide text-muted-foreground px-2 font-medium">
         <span>
-          Showing <strong className="text-white">{filteredProjects.length}</strong> of {initialProjects.length} projects
+          Showing <strong className="text-foreground">{filteredProjects.length}</strong> of{" "}
+          {initialProjects.length} projects
         </span>
         {hasActiveFilters && (
-          <span className="text-slate-400">Filtered view active</span>
+          <span className="text-indigo-600 dark:text-sky-300">
+            Filtered view active
+          </span>
         )}
       </div>
 
       {/* Projects Grid or Empty State */}
       {filteredProjects.length > 0 ? (
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              priority={index < 3}
-            />
+          {filteredProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       ) : (
-        /* Empty State */
-        <div className="glass-card rounded-3xl border border-dashed border-white/20 p-12 sm:p-16 text-center space-y-6">
-          <div className="mx-auto inline-flex p-4 rounded-2xl bg-white/5 text-slate-300 border border-white/10">
-            <Sparkles className="h-6 w-6 text-amber-400" />
+        <div className="glass-card rounded-3xl border border-dashed border-border p-12 sm:p-16 text-center space-y-6">
+          <div className="mx-auto inline-flex p-4 rounded-2xl bg-indigo-500/10 dark:bg-sky-400/10 text-amber-500 border border-indigo-500/20 dark:border-sky-400/20">
+            <Sparkles className="h-6 w-6" />
           </div>
           <div className="space-y-2 max-w-md mx-auto">
-            <h3 className="text-2xl font-bold text-white">
+            <h3 className="text-2xl font-bold text-foreground">
               No matching projects found
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               No projects matched your criteria for &quot;
               {searchQuery || selectedCategory}&quot;. Try adjusting your keywords
               or reset the category filter.
             </p>
           </div>
           <Button
-            type="button"
             onClick={handleResetFilters}
-            className="rounded-full bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-black hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-slate-300"
+            className="gradient-cta rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-wider focus-visible:ring-2 focus-visible:ring-ring"
           >
             Clear Filters
           </Button>

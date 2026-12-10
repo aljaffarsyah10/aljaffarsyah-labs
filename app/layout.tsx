@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { ThemeProvider } from "@/components/shared/ThemeProvider";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -17,36 +18,40 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aljaffarsyah.com"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://aljaffarsyah.com"
+  ),
   title: {
     default: "Aljaffarsyah Labs | Software & SaaS Portfolio",
     template: "%s | Aljaffarsyah Labs",
   },
   description:
-    "Engineering-led portfolio and showcase of high-performance SaaS products and software architecture.",
+    "Engineering-led portfolio and showcase of high-performance SaaS products, Rust desktop utilities, monitoring platforms, and modern web architectures.",
   keywords: [
     "SaaS",
     "Software Engineering",
     "Next.js",
     "React",
     "TypeScript",
+    "Rust",
+    "Tauri",
     "Portfolio",
   ],
   authors: [{ name: "Aljaffarsyah" }],
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://aljaffarsyah.com",
+    url: "/",
     siteName: "Aljaffarsyah Labs",
     title: "Aljaffarsyah Labs | Software & SaaS Portfolio",
     description:
-      "Engineering-led portfolio and showcase of high-performance SaaS products and software architecture.",
+      "Engineering-led portfolio and showcase of high-performance SaaS products, Rust desktop utilities, monitoring platforms, and modern web architectures.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Aljaffarsyah Labs | Software & SaaS Portfolio",
     description:
-      "Engineering-led portfolio and showcase of high-performance SaaS products and software architecture.",
+      "Engineering-led portfolio and showcase of high-performance SaaS products, Rust desktop utilities, monitoring platforms, and modern web architectures.",
   },
   robots: {
     index: true,
@@ -62,20 +67,28 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased dark font-sans`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased font-sans`}
     >
-      <body className="min-h-full flex flex-col bg-black text-slate-100 selection:bg-slate-200 selection:text-slate-950">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-black focus:shadow-lg"
+      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-indigo-500/20 selection:text-indigo-900 dark:selection:bg-sky-400/25 dark:selection:text-white transition-colors duration-300">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange={false}
         >
-          Skip to main content
-        </a>
-        <Navbar />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
+          <Navbar />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

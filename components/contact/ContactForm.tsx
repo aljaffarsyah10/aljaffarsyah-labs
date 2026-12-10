@@ -22,18 +22,17 @@ export function ContactForm() {
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    const rawData = {
+    const clientPayload = {
       name: formData.get("name")?.toString() || "",
       email: formData.get("email")?.toString() || "",
       message: formData.get("message")?.toString() || "",
       website_url: formData.get("website_url")?.toString() || "",
     };
 
-    // Client-side Zod validation before server action
-    const clientValidation = contactSchema.safeParse(rawData);
-    if (!clientValidation.success) {
+    const clientCheck = contactSchema.safeParse(clientPayload);
+    if (!clientCheck.success) {
       const fieldErrors: Record<string, string[]> = {};
-      for (const issue of clientValidation.error.issues) {
+      for (const issue of clientCheck.error.issues) {
         const field = issue.path[0]?.toString() || "form";
         if (!fieldErrors[field]) {
           fieldErrors[field] = [];
@@ -43,8 +42,7 @@ export function ContactForm() {
 
       setResult({
         success: false,
-        error:
-          "Data yang dimasukkan tidak valid. Mohon periksa kembali formulir.",
+        error: "Please review the highlighted fields before submitting.",
         fieldErrors,
       });
       return;
@@ -61,7 +59,7 @@ export function ContactForm() {
     } catch {
       setResult({
         success: false,
-        error: "Terjadi kesalahan yang tidak terduga. Silakan coba kembali.",
+        error: "An unexpected error occurred. Please try again.",
       });
     } finally {
       setIsPending(false);
@@ -73,22 +71,24 @@ export function ContactForm() {
       <div
         role="status"
         aria-live="polite"
-        className="glass-card rounded-3xl border border-emerald-500/30 bg-emerald-500/5 p-8 sm:p-12 text-center space-y-6"
+        className="glass-card rounded-3xl border border-emerald-500/35 bg-emerald-500/10 p-8 sm:p-12 text-center space-y-6"
       >
-        <div className="mx-auto inline-flex p-4 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+        <div className="mx-auto inline-flex p-4 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
           <CheckCircle2 className="h-8 w-8" />
         </div>
         <div className="space-y-2 max-w-md mx-auto">
-          <h2 className="text-2xl font-bold text-white">Inquiry Terkirim</h2>
-          <p className="text-sm leading-6 text-slate-200">{result.message}</p>
+          <h2 className="text-2xl font-bold text-foreground">Inquiry Sent</h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {result.message}
+          </p>
         </div>
         <div className="pt-2">
           <Button
             type="button"
             onClick={() => setResult(null)}
-            className="rounded-full bg-slate-100 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-black hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="gradient-cta rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-wider shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Kirim Pesan Lain
+            Send Another Message
           </Button>
         </div>
       </div>
@@ -100,31 +100,31 @@ export function ContactForm() {
   const messageError = result?.fieldErrors?.message?.[0];
 
   return (
-    <div className="glass-card rounded-3xl border border-white/10 p-8 sm:p-10 space-y-6">
-      <div className="border-b border-white/10 pb-4">
-        <h2 className="text-xl font-semibold text-white">Project Inquiry</h2>
-        <p className="text-sm text-slate-300 mt-1">
-          Kirimkan gambaran proyek atau pertanyaan Anda di bawah ini.
+    <div className="glass-card rounded-3xl border border-border p-8 sm:p-10 space-y-6">
+      <div className="border-b border-border pb-4">
+        <h2 className="text-xl font-semibold text-foreground">
+          Project Inquiry
+        </h2>
+        <p className="text-xs text-muted-foreground mt-1">
+          Share your project scope or questions below.
         </p>
       </div>
 
       {result?.error && (
         <div
           role="alert"
-          aria-live="polite"
-          className="flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-rose-200 text-xs sm:text-sm leading-5"
+          aria-live="assertive"
+          className="flex items-start gap-3 rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-rose-700 dark:text-rose-200 text-xs leading-relaxed"
         >
-          <AlertCircle className="h-5 w-5 shrink-0 text-rose-400 mt-0.5" />
+          <AlertCircle className="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
           <div className="space-y-1.5">
-            <span className="font-semibold text-rose-100 block">
-              Gagal Mengirim Inquiry:
-            </span>
+            <span className="font-semibold block">Unable to Send Inquiry:</span>
             <p>{result.error}</p>
-            <p className="text-xs text-rose-200/90">
-              Email alternatif:{" "}
+            <p className="text-rose-600 dark:text-rose-300">
+              Direct email fallback:{" "}
               <a
                 href="mailto:contact@aljaffarsyah.com"
-                className="font-mono underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 rounded-sm"
+                className="font-mono underline underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
               >
                 contact@aljaffarsyah.com
               </a>
@@ -149,9 +149,9 @@ export function ContactForm() {
         <div className="space-y-2">
           <label
             htmlFor="name"
-            className="block font-mono text-xs uppercase tracking-wider text-slate-200"
+            className="block font-mono text-xs uppercase tracking-wider text-foreground"
           >
-            Nama Lengkap <span className="text-rose-400">*</span>
+            Full Name <span className="text-rose-500">*</span>
           </label>
           <Input
             id="name"
@@ -161,10 +161,10 @@ export function ContactForm() {
             disabled={isPending}
             aria-invalid={Boolean(nameError)}
             aria-describedby={nameError ? "name-error" : undefined}
-            className="h-10 bg-black/50 border-white/15 text-slate-100 placeholder:text-slate-400 focus-visible:border-slate-300 focus-visible:ring-2 focus-visible:ring-slate-300/60"
+            className="h-10 bg-background/80 border-border text-foreground placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50"
           />
           {nameError && (
-            <p id="name-error" role="alert" className="text-xs text-rose-400">
+            <p id="name-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400">
               {nameError}
             </p>
           )}
@@ -173,9 +173,9 @@ export function ContactForm() {
         <div className="space-y-2">
           <label
             htmlFor="email"
-            className="block font-mono text-xs uppercase tracking-wider text-slate-200"
+            className="block font-mono text-xs uppercase tracking-wider text-foreground"
           >
-            Alamat Email <span className="text-rose-400">*</span>
+            Email Address <span className="text-rose-500">*</span>
           </label>
           <Input
             id="email"
@@ -186,10 +186,10 @@ export function ContactForm() {
             disabled={isPending}
             aria-invalid={Boolean(emailError)}
             aria-describedby={emailError ? "email-error" : undefined}
-            className="h-10 bg-black/50 border-white/15 text-slate-100 placeholder:text-slate-400 focus-visible:border-slate-300 focus-visible:ring-2 focus-visible:ring-slate-300/60"
+            className="h-10 bg-background/80 border-border text-foreground placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50"
           />
           {emailError && (
-            <p id="email-error" role="alert" className="text-xs text-rose-400">
+            <p id="email-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400">
               {emailError}
             </p>
           )}
@@ -198,26 +198,26 @@ export function ContactForm() {
         <div className="space-y-2">
           <label
             htmlFor="message"
-            className="block font-mono text-xs uppercase tracking-wider text-slate-200"
+            className="block font-mono text-xs uppercase tracking-wider text-foreground"
           >
-            Detail Proyek / Pesan <span className="text-rose-400">*</span>
+            Project Details / Message <span className="text-rose-500">*</span>
           </label>
           <Textarea
             id="message"
             name="message"
-            placeholder="Jelaskan kebutuhan produk, ruang lingkup, estimasi timeline, atau pertanyaan Anda..."
+            placeholder="Describe your product requirements, scope, timeline, or questions..."
             rows={5}
             required
             disabled={isPending}
             aria-invalid={Boolean(messageError)}
             aria-describedby={messageError ? "message-error" : undefined}
-            className="bg-black/50 border-white/15 text-slate-100 placeholder:text-slate-400 focus-visible:border-slate-300 focus-visible:ring-2 focus-visible:ring-slate-300/60 resize-none"
+            className="bg-background/80 border-border text-foreground placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 resize-none"
           />
           {messageError && (
             <p
               id="message-error"
               role="alert"
-              className="text-xs text-rose-400"
+              className="text-xs text-rose-600 dark:text-rose-400"
             >
               {messageError}
             </p>
@@ -228,25 +228,24 @@ export function ContactForm() {
           <Button
             type="submit"
             disabled={isPending}
-            className="w-full h-11 rounded-full bg-slate-100 py-3 text-xs font-semibold uppercase tracking-wider text-black hover:bg-white active:scale-[0.99] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="gradient-cta w-full rounded-full py-3 h-11 text-xs font-semibold uppercase tracking-wider shadow-md shadow-indigo-500/20 active:scale-[0.99] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {isPending ? (
               <span className="inline-flex items-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Mengirimkan Pesan...
+                Sending Inquiry...
               </span>
             ) : (
               <span className="inline-flex items-center gap-2">
                 <Send className="h-4 w-4" />
-                Kirim Inquiry
+                Send Inquiry
               </span>
             )}
           </Button>
         </div>
 
-        <p className="text-xs text-center text-slate-400">
-          Form dilindungi oleh honeypot anti-spam, validasi Zod, dan rate
-          limiting server.
+        <p className="text-[11px] text-center text-muted-foreground">
+          Protected by anti-spam honeypot and server-side validation.
         </p>
       </form>
     </div>

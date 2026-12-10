@@ -36,40 +36,29 @@
 
 ## P1 — Peningkatan UX, Konsistensi & Kebersihan Kodebase
 
-### 1. Konsistensi Bahasa & Pengalaman Pengguna (UX)
-- [ ] **Seragamkan Bahasa Form Kontak ke Bahasa Inggris**
+### 1. Konsistensi Bahasa, Tema & Pengalaman Pengguna (UX)
+- [x] **Dukungan Dual Theme (Light & Dark) dengan Palet Multi-Warna + Gradasi**
+  - File terkait: `app/globals.css`, `app/layout.tsx`, `components/shared/ThemeProvider.tsx`, `components/shared/ThemeToggle.tsx`
+- [x] **Seragamkan Bahasa Form Kontak ke Bahasa Inggris**
   - File terkait: `components/contact/ContactForm.tsx`, `app/actions/contact.ts`, `lib/validations/contact.ts`
-  - Seluruh halaman publik (`/`, `/projects`, `/about`, `/projects/[slug]`) berbahasa Inggris, sedangkan label, placeholder, dan pesan error form kontak masih berbahasa Indonesia (`"Nama Lengkap"`, `"Kirim Inquiry"`, `"Nama minimal harus 2 karakter."`). Seragamkan ke Bahasa Inggris agar konsisten.
-- [ ] **Tambahkan Screenshot Lightbox (Klik untuk Zoom) pada Detail Proyek**
-  - File terkait: `app/projects/[slug]/page.tsx`
-  - Screenshot dashboard yang padat informasi (seperti `15-APIWatch2.png`, `8-PovertyWatch.png`, `14-OrderInbox.png`) akan jauh lebih mudah dibaca jika pengunjung bisa mengklik gambar untuk memperbesarnya dalam modal lightbox.
-- [ ] **Sinkronkan Filter Katalog dengan URL Query Params**
-  - File terkait: `components/project/ProjectsCatalogClient.tsx`
-  - Simpan state filter & pencarian ke URL (`?category=...&q=...`) agar pengunjung bisa membagikan link kategori tertentu dan state filter tidak hilang saat menekan tombol Back dari `/projects/[slug]`.
-- [ ] **Tambahkan Loading Skeleton & Error Boundary**
+- [x] **Tambahkan Screenshot Lightbox (Klik untuk Zoom) pada Detail Proyek**
+  - File terkait: `components/project/ScreenshotLightbox.tsx`, `app/projects/[slug]/page.tsx`
+- [x] **Sinkronkan Filter Katalog dengan URL Query Params**
+  - File terkait: `components/project/ProjectsCatalogClient.tsx`, `app/projects/page.tsx`
+- [x] **Tambahkan Loading Skeleton & Error Boundary**
   - File terkait: `app/projects/loading.tsx`, `app/error.tsx`
-  - Menjaga transisi antar halaman tetap mulus tanpa kedipan layout (*CLS*).
 
 ### 2. Branding & SEO Visual
 - [ ] **Ganti Favicon Default dengan Ikon Brand Aljaffarsyah Labs**
   - File terkait: `app/favicon.ico` (atau `app/icon.tsx`)
-- [ ] **Tambahkan OpenGraph Image untuk Halaman Utama & Katalog**
-  - File terkait: `app/opengraph-image.tsx` (atau gambar statis di `public/og-image.png`)
-  - Saat ini baru `/projects/[slug]` yang memiliki gambar OG; halaman `/`, `/projects`, `/about`, dan `/contact` belum memiliki preview gambar saat dibagikan di media sosial.
+- [x] **Tambahkan OpenGraph Image untuk Halaman Utama & Katalog**
+  - File terkait: `app/opengraph-image.tsx`
 
 ### 3. Kebersihan Repository (Cleanup File Sisa)
-- [ ] **Hapus File Stub 0-Byte Sisa Scaffold Awal**
-  - `components/sections/home/AboutPreviewSection.tsx` (0 byte)
-  - `components/sections/home/ContactCTASection.tsx` (0 byte)
-  - `components/sections/home/FeaturedProjectsSection.tsx` (0 byte)
-  - `components/sections/home/HeroSection.tsx` (0 byte)
-  - `components/sections/home/SkillsMarquee.tsx` (0 byte)
-  - `components/shared/SectionTitle.tsx` (0 byte)
-  - `components/shared/ThemeToggle.tsx` (0 byte)
-  - `constants/site.ts` (0 byte)
-  - Folder kosong `data/`
-- [ ] **Hapus SVG Starter Default Next.js di `public/`**
-  - `public/file.svg`, `public/globe.svg`, `public/next.svg`, `public/vercel.svg`, `public/window.svg`
+- [x] **Hapus File Stub 0-Byte Sisa Scaffold Awal**
+  - Dihapus: `components/sections/home/*`, `components/shared/SectionTitle.tsx`, `constants/site.ts`, dan folder kosong `data/`.
+- [x] **Hapus SVG Starter Default Next.js di `public/`**
+  - Dihapus: `public/file.svg`, `public/globe.svg`, `public/next.svg`, `public/vercel.svg`, `public/window.svg`.
 - [ ] **Rapikan Dokumen Perencanaan Lama**
   - Arsipkan atau hapus `PRD.md`, `PLAYBOOK.md`, dan `contoh PRD_AND_PLAYBOOK.md` jika sudah sepenuhnya digantikan oleh `PRD_AND_PLAYBOOK.md`.
 

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -9,6 +8,7 @@ import {
   getPublishedProjects,
 } from "@/lib/projects";
 import { TechBadge } from "@/components/project/TechBadge";
+import { ScreenshotLightbox } from "@/components/project/ScreenshotLightbox";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -31,31 +31,27 @@ export async function generateMetadata({
     };
   }
 
-  const title = project.title;
-  const description = project.description || project.overview;
-  const ogImages = project.heroImage?.src
-    ? [
-        {
-          url: project.heroImage.src,
-          alt: project.heroImage.alt,
-        },
-      ]
-    : undefined;
-
   return {
-    title,
-    description,
+    title: project.title,
+    description: project.description,
     openGraph: {
+      title: `${project.title} | Aljaffarsyah Labs`,
+      description: project.description,
       type: "article",
-      title: `${title} | Aljaffarsyah Labs`,
-      description,
       url: `/projects/${project.slug}`,
-      images: ogImages,
+      images: project.heroImage?.src
+        ? [
+            {
+              url: project.heroImage.src,
+              alt: project.heroImage.alt,
+            },
+          ]
+        : undefined,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | Aljaffarsyah Labs`,
-      description,
+      title: `${project.title} | Aljaffarsyah Labs`,
+      description: project.description,
       images: project.heroImage?.src ? [project.heroImage.src] : undefined,
     },
   };
@@ -73,59 +69,59 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const currentIndex = publishedProjects.findIndex(
     (item) => item.slug === project.slug
   );
-  const prevProject =
+  const previousProject =
     currentIndex > 0 ? publishedProjects[currentIndex - 1] : null;
   const nextProject =
     currentIndex >= 0 && currentIndex < publishedProjects.length - 1
       ? publishedProjects[currentIndex + 1]
       : null;
 
-  const hasValidDemo = Boolean(project.demoUrl && project.demoUrl !== "#");
-  const hasValidGithub = Boolean(project.githubUrl && project.githubUrl !== "#");
+  const hasValidDemo = project.demoUrl && project.demoUrl !== "#";
+  const hasValidGithub = project.githubUrl && project.githubUrl !== "#";
 
   return (
     <div className="relative min-h-screen pt-28 pb-24 overflow-hidden">
       <div className="fixed inset-0 grid-bg pointer-events-none -z-10" />
       <div className="fixed top-0 left-[20%] h-[500px] w-[500px] blur-[120px] glow-accent pointer-events-none -z-10" />
+      <div className="fixed bottom-0 right-[15%] h-[400px] w-[400px] blur-[120px] glow-secondary pointer-events-none -z-10" />
 
       {/* Back button & Breadcrumb */}
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 pb-8">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 rounded-full text-xs font-mono uppercase tracking-wider text-slate-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to all projects
         </Link>
       </div>
 
-      <article className="mx-auto max-w-[1200px] px-6 sm:px-8 space-y-16">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-8 space-y-16">
         {/* Project Header */}
-        <header className="space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-slate-200">
+        <section className="space-y-6">
+          <div className="flex flex-wrap items-center gap-3">
             {project.numberLabel && (
-              <>
-                <span className="text-slate-400">#{project.numberLabel}</span>
-                <span className="text-white/25" aria-hidden="true">
-                  /
-                </span>
-              </>
+              <span className="inline-flex items-center rounded-full border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-indigo-700 dark:text-sky-200">
+                Project {project.numberLabel}
+              </span>
             )}
-            <span>{project.category}</span>
+            <span className="inline-flex items-center rounded-full border border-border bg-card/80 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              {project.category}
+            </span>
           </div>
 
           <div className="space-y-3">
-            <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl max-w-4xl">
+            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-6xl max-w-4xl leading-[1.08]">
               {project.title}
             </h1>
             {project.tagline && (
-              <p className="text-lg sm:text-xl font-medium text-slate-200 max-w-3xl">
+              <p className="text-lg sm:text-2xl font-medium gradient-text max-w-3xl">
                 {project.tagline}
               </p>
             )}
           </div>
 
-          <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-slate-300">
+          <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-muted-foreground">
             {project.overview}
           </p>
 
@@ -136,7 +132,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-black transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  className="gradient-cta inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-wider shadow-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Live Demo
                   <ArrowUpRight className="h-4 w-4" />
@@ -147,7 +143,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Source Code
                   <ArrowUpRight className="h-4 w-4" />
@@ -155,49 +151,35 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               )}
             </div>
           )}
-        </header>
+        </section>
 
-        {/* Hero / Cover Image */}
+        {/* Screenshot Showcase with Click-to-Zoom Lightbox */}
         {project.heroImage?.src && (
-          <figure className="space-y-3">
-            <div className="relative aspect-video max-h-[640px] w-full overflow-hidden rounded-3xl border border-white/10 bg-zinc-950 p-3 sm:p-5 shadow-2xl">
-              <div className="relative h-full w-full overflow-hidden rounded-2xl">
-                <Image
-                  src={project.heroImage.src}
-                  alt={project.heroImage.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 1200px) 100vw, 1200px"
-                  className="object-contain"
-                />
-              </div>
-            </div>
-            {project.heroImage.caption && (
-              <figcaption className="text-center font-mono text-xs text-slate-400">
-                {project.heroImage.caption}
-              </figcaption>
-            )}
-          </figure>
+          <ScreenshotLightbox
+            src={project.heroImage.src}
+            alt={project.heroImage.alt}
+            caption={project.heroImage.caption}
+          />
         )}
 
         {/* Problem & Solution Cards */}
         <section className="grid gap-8 md:grid-cols-2">
-          <div className="glass-card rounded-3xl border border-white/10 p-8 sm:p-10 space-y-4">
-            <span className="text-xs uppercase tracking-wider text-rose-400 font-mono">
+          <div className="glass-card rounded-3xl border border-border p-8 sm:p-10 space-y-4">
+            <span className="text-xs uppercase tracking-[0.2em] text-rose-600 dark:text-rose-400 font-mono font-semibold">
               The Challenge
             </span>
-            <h2 className="text-2xl font-bold text-white">The Problem</h2>
-            <p className="text-sm sm:text-base leading-7 text-slate-300">
+            <h2 className="text-2xl font-bold text-foreground">The Problem</h2>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               {project.problem}
             </p>
           </div>
 
-          <div className="glass-card rounded-3xl border border-white/10 p-8 sm:p-10 space-y-4">
-            <span className="text-xs uppercase tracking-wider text-emerald-400 font-mono">
+          <div className="glass-card rounded-3xl border border-border p-8 sm:p-10 space-y-4">
+            <span className="text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">
               The Approach
             </span>
-            <h2 className="text-2xl font-bold text-white">The Solution</h2>
-            <p className="text-sm sm:text-base leading-7 text-slate-300">
+            <h2 className="text-2xl font-bold text-foreground">The Solution</h2>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               {project.solution}
             </p>
           </div>
@@ -205,16 +187,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* Key Features / Highlights */}
         {project.highlights && project.highlights.length > 0 && (
-          <section className="glass-card rounded-3xl border border-white/10 p-8 sm:p-10 space-y-6">
-            <h2 className="text-2xl font-bold text-white">Key Features</h2>
+          <section className="glass-card rounded-3xl border border-border p-8 sm:p-10 space-y-6">
+            <h2 className="text-2xl font-bold text-foreground">
+              Key Features &amp; Engineering Highlights
+            </h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {project.highlights.map((highlight, index) => (
                 <li
                   key={index}
-                  className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-sm leading-6 text-slate-200"
+                  className="rounded-2xl border border-border bg-background/50 p-5 text-sm leading-relaxed text-foreground/90"
                 >
-                  <span className="font-mono text-xs text-slate-400 block mb-2">
-                    {String(index + 1).padStart(2, "0")}
+                  <span className="font-mono text-xs text-indigo-600 dark:text-sky-300 block mb-2 font-semibold">
+                    0{index + 1}
                   </span>
                   {highlight}
                 </li>
@@ -226,16 +210,16 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         {/* Tech Stack Breakdown */}
         {project.techStack && project.techStack.length > 0 && (
           <section className="space-y-6">
-            <h2 className="text-2xl font-bold text-white">
-              Technologies & Infrastructure
+            <h2 className="text-2xl font-bold text-foreground">
+              Technologies &amp; Infrastructure
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {project.techStack.map((group) => (
                 <div
                   key={group.title}
-                  className="glass-card rounded-2xl border border-white/10 p-6 space-y-3"
+                  className="glass-card rounded-2xl border border-border p-6 space-y-3"
                 >
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
                     {group.title}
                   </h3>
                   <div className="flex flex-wrap gap-2">
@@ -249,82 +233,74 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </section>
         )}
 
-        {/* Previous / Next Project Navigation */}
-        {(prevProject || nextProject) && (
+        {/* Sequential Previous / Next Project Navigation */}
+        {(previousProject || nextProject) && (
           <nav
-            aria-label="Project sequential navigation"
-            className="grid gap-4 sm:grid-cols-2 pt-4 border-t border-white/10"
+            aria-label="Project sequence navigation"
+            className="grid gap-4 sm:grid-cols-2 pt-4 border-t border-border"
           >
-            {prevProject ? (
+            {previousProject ? (
               <Link
-                href={`/projects/${prevProject.slug}`}
-                className="group glass-card flex flex-col justify-between rounded-2xl border border-white/10 p-6 transition-all hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                href={`/projects/${previousProject.slug}`}
+                className="group glass-card flex flex-col justify-between rounded-3xl border border-border p-6 transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-slate-400 group-hover:text-slate-200">
+                <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground group-hover:text-foreground">
                   <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
                   Previous Project
                 </span>
-                <div className="mt-3 space-y-1">
-                  <div className="font-mono text-xs text-slate-400">
-                    {prevProject.numberLabel ? `#${prevProject.numberLabel} · ` : ""}
-                    {prevProject.category}
-                  </div>
-                  <div className="text-lg font-bold text-white group-hover:text-slate-100">
-                    {prevProject.title}
-                  </div>
-                </div>
+                <span className="mt-2 text-lg font-bold text-foreground group-hover:text-indigo-600 dark:group-hover:text-sky-300">
+                  {previousProject.numberLabel
+                    ? `${previousProject.numberLabel} · ${previousProject.title}`
+                    : previousProject.title}
+                </span>
               </Link>
             ) : (
-              <div className="hidden sm:block" aria-hidden="true" />
+              <div aria-hidden="true" className="hidden sm:block" />
             )}
 
             {nextProject && (
               <Link
                 href={`/projects/${nextProject.slug}`}
-                className="group glass-card flex flex-col justify-between rounded-2xl border border-white/10 p-6 text-left sm:text-right transition-all hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                className="group glass-card flex flex-col items-end justify-between rounded-3xl border border-border p-6 text-right transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="inline-flex items-center sm:justify-end gap-2 font-mono text-xs uppercase tracking-wider text-slate-400 group-hover:text-slate-200">
+                <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground group-hover:text-foreground">
                   Next Project
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
-                <div className="mt-3 space-y-1">
-                  <div className="font-mono text-xs text-slate-400">
-                    {nextProject.numberLabel ? `#${nextProject.numberLabel} · ` : ""}
-                    {nextProject.category}
-                  </div>
-                  <div className="text-lg font-bold text-white group-hover:text-slate-100">
-                    {nextProject.title}
-                  </div>
-                </div>
+                <span className="mt-2 text-lg font-bold text-foreground group-hover:text-indigo-600 dark:group-hover:text-sky-300">
+                  {nextProject.numberLabel
+                    ? `${nextProject.numberLabel} · ${nextProject.title}`
+                    : nextProject.title}
+                </span>
               </Link>
             )}
           </nav>
         )}
 
         {/* Bottom CTA */}
-        <section className="glass-card rounded-[2.5rem] border border-white/10 p-10 sm:p-12 text-center shadow-2xl space-y-6">
-          <p className="font-mono text-xs uppercase tracking-wider text-slate-400">
+        <section className="glass-card rounded-[2.5rem] border border-indigo-500/20 dark:border-sky-400/20 p-12 text-center space-y-6">
+          <p className="font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-sky-300">
             Interested in building something similar?
           </p>
-          <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Let&apos;s talk about your system architecture.
           </h2>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex rounded-full bg-slate-100 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-black transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="gradient-cta inline-flex rounded-full px-8 py-3.5 text-xs font-semibold uppercase tracking-wider shadow-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Contact Developer
             </Link>
             <Link
               href="/projects"
-              className="inline-flex rounded-full border border-white/15 bg-transparent px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="inline-flex rounded-full border border-border bg-card/80 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Browse More Projects
+              Browse All Projects
             </Link>
           </div>
         </section>
-      </article>
+      </div>
     </div>
   );
 }

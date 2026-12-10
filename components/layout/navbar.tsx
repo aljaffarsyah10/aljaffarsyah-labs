@@ -11,6 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -35,8 +36,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-black/90 border-b border-white/10 shadow-lg shadow-black/40 backdrop-blur-md"
-          : "bg-black/60 border-b border-white/5 backdrop-blur-sm"
+          ? "bg-background/85 border-b border-border shadow-lg shadow-slate-950/5 dark:shadow-black/40 backdrop-blur-xl"
+          : "bg-background/60 border-b border-border/50 backdrop-blur-md"
       }`}
     >
       <nav
@@ -45,13 +46,14 @@ export function Navbar() {
       >
         <Link
           href="/"
-          className="text-xl sm:text-2xl font-black tracking-tight text-white hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 rounded"
+          className="text-xl sm:text-2xl font-black tracking-tight text-foreground hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
         >
-          ALJAFFARSYAH<span className="text-slate-400 font-light">.LABS</span>
+          ALJAFFARSYAH
+          <span className="gradient-text font-semibold">.LABS</span>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-slate-300">
+        <div className="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider">
           {navItems.map((item) => {
             const isActive =
               item.href === "/"
@@ -62,10 +64,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`transition-colors hover:text-white py-1.5 px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 rounded ${
+                className={`transition-colors hover:text-foreground py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded ${
                   isActive
-                    ? "text-white font-bold border-b-2 border-white"
-                    : "text-slate-300"
+                    ? "text-foreground font-bold border-b-2 border-indigo-600 dark:border-sky-400"
+                    : "text-muted-foreground"
                 }`}
               >
                 {item.label}
@@ -74,38 +76,41 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-4">
+        {/* Desktop Actions: Theme Toggle + CTA */}
+        <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
           <Link
             href="/contact"
-            className="rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition-all hover:bg-slate-200 hover:shadow-md hover:shadow-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
+            className="gradient-cta rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider shadow-md shadow-indigo-500/20 transition-all hover:shadow-lg hover:shadow-indigo-500/30 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Let&apos;s Talk
           </Link>
         </div>
 
-        {/* Mobile Hamburger Sheet */}
-        <div className="flex md:hidden items-center">
+        {/* Mobile Actions: Theme Toggle + Hamburger Sheet */}
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle />
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <button
                 type="button"
                 aria-label="Open menu"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl p-2.5 text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Menu className="h-6 w-6" />
               </button>
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-[280px] sm:w-[320px] bg-black border-l border-white/10 text-white p-6"
+              className="w-[280px] sm:w-[320px] bg-background border-l border-border text-foreground p-6"
             >
               <SheetHeader className="text-left mb-8">
-                <SheetTitle className="text-lg font-black tracking-tight text-white">
-                  ALJAFFARSYAH<span className="text-slate-400 font-light">.LABS</span>
+                <SheetTitle className="text-lg font-black tracking-tight text-foreground">
+                  ALJAFFARSYAH
+                  <span className="gradient-text font-semibold">.LABS</span>
                 </SheetTitle>
               </SheetHeader>
-              <nav aria-label="Mobile Navigation" className="flex flex-col gap-3 text-sm font-medium uppercase tracking-wider">
+              <div className="flex flex-col gap-4 text-sm uppercase tracking-wider">
                 {navItems.map((item) => {
                   const isActive =
                     item.href === "/"
@@ -117,24 +122,26 @@ export function Navbar() {
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
                       onClick={() => setIsOpen(false)}
-                      className={`flex min-h-[44px] items-center rounded-lg px-2 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 ${
-                        isActive ? "text-white font-bold bg-white/5" : "text-slate-300"
+                      className={`min-h-[44px] flex items-center py-2 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded ${
+                        isActive
+                          ? "text-foreground font-bold"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {item.label}
                     </Link>
                   );
                 })}
-                <div className="pt-4 mt-2 border-t border-white/10">
+                <div className="pt-4 border-t border-border">
                   <Link
                     href="/contact"
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
+                    className="gradient-cta inline-flex min-h-[44px] w-full items-center justify-center rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-wider shadow-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     Let&apos;s Talk
                   </Link>
                 </div>
-              </nav>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
@@ -142,4 +149,3 @@ export function Navbar() {
     </header>
   );
 }
-
