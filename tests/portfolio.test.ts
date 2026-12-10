@@ -647,6 +647,42 @@ export async function runEndToEndVerification() {
     return `Verified title, description, canonical, and openGraph metadata across ${routes.length} primary routes`;
   });
 
+  // 12. CommandPalette Categories & Motion-Reduce Guards
+  await recordTest("CommandPalette Categories & Motion-Reduce Guards", "Accessibility & Navigation", () => {
+    const paletteSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "shared", "CommandPalette.tsx"),
+      "utf-8"
+    );
+    assert(paletteSrc.includes("Categories"), "CommandPalette must include Categories group");
+    for (const cat of [
+      "SaaS & Productivity",
+      "Monitoring & DevOps",
+      "Web Utility",
+      "Desktop & Utility",
+      "GovTech & Data",
+    ]) {
+      assert(paletteSrc.includes(cat), `CommandPalette must include category "${cat}"`);
+    }
+
+    const carouselSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ProjectCarousel.tsx"),
+      "utf-8"
+    );
+    const lightboxSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ScreenshotLightbox.tsx"),
+      "utf-8"
+    );
+    assert(
+      carouselSrc.includes("motion-reduce:animate-none"),
+      "ProjectCarousel must include motion-reduce:animate-none"
+    );
+    assert(
+      lightboxSrc.includes("motion-reduce:animate-none"),
+      "ScreenshotLightbox must include motion-reduce:animate-none"
+    );
+    return "Verified CommandPalette 5-category quick-jump and motion-reduce:animate-none guards";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

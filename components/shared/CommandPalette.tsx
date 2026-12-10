@@ -43,6 +43,14 @@ const pageItems = [
   { label: "Contact", href: "/contact", icon: Mail },
 ];
 
+const categoryList = [
+  "SaaS & Productivity",
+  "Monitoring & DevOps",
+  "Web Utility",
+  "Desktop & Utility",
+  "GovTech & Data",
+] as const;
+
 export function CommandPalette({
   projects,
   compact = false,
@@ -102,7 +110,22 @@ export function CommandPalette({
     );
   }, [dynamicPageItems, query]);
 
-  const totalItems = 1 + filteredPages.length + filteredProjects.length;
+  const filteredCategories = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return categoryList
+      .filter((category) => !q || category.toLowerCase().includes(q))
+      .map((category) => ({
+        category,
+        count: projects.filter((p) => p.category === category).length,
+        href: `/projects?category=${encodeURIComponent(category)}`,
+      }));
+  }, [projects, query]);
+
+  const totalItems =
+    1 +
+    filteredPages.length +
+    filteredCategories.length +
+    filteredProjects.length;
   const safeActiveIndex =
     totalItems > 0 ? Math.min(activeIndex, totalItems - 1) : 0;
 
@@ -124,7 +147,12 @@ export function CommandPalette({
       navigateTo(filteredPages[pageIndex].href);
       return;
     }
-    const projectIndex = pageIndex - filteredPages.length;
+    const categoryIndex = pageIndex - filteredPages.length;
+    if (categoryIndex >= 0 && categoryIndex < filteredCategories.length) {
+      navigateTo(filteredCategories[categoryIndex].href);
+      return;
+    }
+    const projectIndex = categoryIndex - filteredCategories.length;
     if (projectIndex >= 0 && projectIndex < filteredProjects.length) {
       navigateTo(`/projects/${filteredProjects[projectIndex].slug}`);
     }
@@ -329,6 +357,49 @@ export function CommandPalette({
                 </div>
               )}
 
+              {/* Categories */}
+              {filteredCategories.length > 0 && (
+                <div>
+                  <p className="px-3 pb-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    Categories
+                  </p>
+                  <div className="space-y-1">
+                    {filteredCategories.map((item, idx) => {
+                      const itemIndex = 1 + filteredPages.length + idx;
+                      const isActive = safeActiveIndex === itemIndex;
+                      return (
+                        <button
+                          id={`command-palette-option-${itemIndex}`}
+                          role="option"
+                          aria-selected={isActive}
+                          key={item.category}
+                          ref={(el) => {
+                            itemRefs.current[itemIndex] = el;
+                          }}
+                          type="button"
+                          onMouseEnter={() => setActiveIndex(itemIndex)}
+                          onClick={() => navigateTo(item.href)}
+                          className={`flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-left text-sm text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                            isActive
+                              ? "bg-muted ring-1 ring-indigo-500/40 dark:ring-sky-400/40"
+                              : ""
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-2.5">
+                            <FolderKanban className="h-4 w-4 text-indigo-600 dark:text-sky-300" />
+                            <span>{item.category}</span>
+                          </span>
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                            {item.count}{" "}
+                            {item.count === 1 ? "project" : "projects"}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {/* Projects */}
               {filteredProjects.length > 0 && (
                 <div>
@@ -337,7 +408,11 @@ export function CommandPalette({
                   </p>
                   <div className="space-y-1">
                     {filteredProjects.map((project, idx) => {
-                      const itemIndex = 1 + filteredPages.length + idx;
+                      const itemIndex =
+                        1 +
+                        filteredPages.length +
+                        filteredCategories.length +
+                        idx;
                       const isActive = safeActiveIndex === itemIndex;
                       const q = query.trim().toLowerCase();
                       const matchedTag = q
@@ -395,7 +470,9 @@ export function CommandPalette({
                 </div>
               )}
 
-              {filteredPages.length === 0 && filteredProjects.length === 0 && (
+              {filteredPages.length === 0 &&
+                filteredCategories.length === 0 &&
+                filteredProjects.length === 0 && (
                 <p className="py-8 text-center text-sm text-muted-foreground">
                   No matching pages or projects for &quot;{query}&quot;.
                 </p>

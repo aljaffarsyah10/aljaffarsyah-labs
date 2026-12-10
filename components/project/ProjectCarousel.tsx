@@ -249,7 +249,7 @@ export function ProjectCarousel({
 
         <div
           key={activeProject.slug}
-          className="grid gap-8 lg:grid-cols-[1.25fr_1fr] items-center animate-in fade-in slide-in-from-right-4 duration-300"
+          className="grid gap-8 lg:grid-cols-[1.25fr_1fr] items-center animate-in fade-in slide-in-from-right-4 duration-300 motion-reduce:animate-none"
         >
           {/* Left: Screenshot Preview */}
           <Link

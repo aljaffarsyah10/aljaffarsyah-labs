@@ -147,7 +147,7 @@ export function ScreenshotLightbox({
           aria-modal="true"
           aria-label={currentSlide.alt}
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 sm:p-8 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 sm:p-8 backdrop-blur-md animate-in fade-in duration-200 motion-reduce:animate-none"
         >
           <div
             ref={dialogRef}

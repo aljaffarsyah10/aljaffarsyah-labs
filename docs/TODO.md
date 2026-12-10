@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (25/25 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (26/26 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -182,6 +182,15 @@
 - [x] **Prefetch Proyek Sebelum/Sesudah (`router.prefetch`) pada `ProjectKeyboardNav`**
   - File terkait: `components/project/ProjectKeyboardNav.tsx`
   - Lakukan `router.prefetch` untuk `previousSlug` dan `nextSlug` di `ProjectKeyboardNav` agar perpindahan antar studi kasus dengan tombol `[` / `]` terasa instan.
+- [x] **Quick-Jump 5 Kategori Proyek di `CommandPalette` (`Ctrl+K`)**
+  - File terkait: `components/shared/CommandPalette.tsx`
+  - Tambahkan grup `"Categories"` di `CommandPalette` (terfilter oleh `query`) sehingga pengguna bisa langsung melompat ke `/projects?category=...` dari `Cmd+K` / `Ctrl+K`.
+- [x] **Proportional Domain Breakdown Bar & CTA Link pada Kartu Domain `/about`**
+  - File terkait: `app/about/page.tsx`
+  - Tambahkan bar proporsi jumlah proyek terhadap total 16 proyek dan tautan CTA `"Explore category →"` pada bagian bawah setiap kartu domain di `/about`.
+- [x] **Explicit `motion-reduce:animate-none` pada `ProjectCarousel`/`ScreenshotLightbox` & Test Kategori `CommandPalette`**
+  - File terkait: `components/project/ProjectCarousel.tsx`, `components/project/ScreenshotLightbox.tsx`, `tests/portfolio.test.ts`
+  - Tambahkan kelas `motion-reduce:animate-none` pada transisi slide `ProjectCarousel` dan modal `ScreenshotLightbox`, serta tambahkan verifikasi grup kategori `CommandPalette` di `tests/portfolio.test.ts`.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**

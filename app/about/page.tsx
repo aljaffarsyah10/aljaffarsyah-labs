@@ -206,6 +206,12 @@ export default function AboutPage() {
               const categoryProjects = publishedProjects.filter(
                 (p) => p.category === domain.category
               );
+              const sharePercent =
+                publishedProjects.length > 0
+                  ? Math.round(
+                      (categoryProjects.length / publishedProjects.length) * 100
+                    )
+                  : 0;
               return (
                 <div
                   key={domain.category}
@@ -218,8 +224,18 @@ export default function AboutPage() {
                       </div>
                       <span className="font-mono text-xs text-muted-foreground">
                         {categoryProjects.length}{" "}
-                        {categoryProjects.length === 1 ? "project" : "projects"}
+                        {categoryProjects.length === 1 ? "project" : "projects"}{" "}
+                        ({sharePercent}%)
                       </span>
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+                    >
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500"
+                        style={{ width: `${sharePercent}%` }}
+                      />
                     </div>
                     <h3 className="text-lg font-bold text-foreground">
                       <Link
@@ -235,16 +251,25 @@ export default function AboutPage() {
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-border/70 flex flex-wrap gap-1.5">
-                    {categoryProjects.slice(0, 3).map((proj) => (
-                      <Link
-                        key={proj.slug}
-                        href={`/projects/${proj.slug}`}
-                        className="rounded-full bg-indigo-500/5 dark:bg-sky-400/10 border border-indigo-500/15 dark:border-sky-400/20 px-2.5 py-1 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {proj.title}
-                      </Link>
-                    ))}
+                  <div className="pt-4 border-t border-border/70 space-y-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {categoryProjects.slice(0, 3).map((proj) => (
+                        <Link
+                          key={proj.slug}
+                          href={`/projects/${proj.slug}`}
+                          className="rounded-full bg-indigo-500/5 dark:bg-sky-400/10 border border-indigo-500/15 dark:border-sky-400/20 px-2.5 py-1 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {proj.title}
+                        </Link>
+                      ))}
+                    </div>
+                    <Link
+                      href={`/projects?category=${encodeURIComponent(domain.category)}`}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-indigo-600 dark:text-sky-300 transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                    >
+                      <span>Explore category</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </div>
               );
