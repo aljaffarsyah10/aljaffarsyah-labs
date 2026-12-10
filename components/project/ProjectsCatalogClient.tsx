@@ -9,10 +9,11 @@ import { ProjectCard } from "@/components/project/ProjectCard";
 
 const categories: ("All" | ProjectCategory)[] = [
   "All",
-  "SaaS",
-  "Web App",
-  "Open Source",
-  "Infrastructure",
+  "SaaS & Productivity",
+  "Monitoring & DevOps",
+  "Web Utility",
+  "Desktop & Utility",
+  "GovTech & Data",
 ];
 
 interface ProjectsCatalogClientProps {
@@ -27,6 +28,23 @@ export function ProjectsCatalogClient({
     "All" | ProjectCategory
   >("All");
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<"All" | ProjectCategory, number> = {
+      All: initialProjects.length,
+      "SaaS & Productivity": 0,
+      "Monitoring & DevOps": 0,
+      "Web Utility": 0,
+      "Desktop & Utility": 0,
+      "GovTech & Data": 0,
+    };
+
+    for (const project of initialProjects) {
+      counts[project.category] += 1;
+    }
+
+    return counts;
+  }, [initialProjects]);
+
   const filteredProjects = useMemo(() => {
     return initialProjects.filter((project) => {
       const matchesCategory =
@@ -36,12 +54,24 @@ export function ProjectsCatalogClient({
       if (!query) return matchesCategory;
 
       const matchesTitle = project.title.toLowerCase().includes(query);
+      const matchesTagline =
+        project.tagline?.toLowerCase().includes(query) ?? false;
       const matchesDesc = project.description.toLowerCase().includes(query);
+      const matchesCategoryText = project.category
+        .toLowerCase()
+        .includes(query);
       const matchesTags = project.tags.some((tag) =>
         tag.toLowerCase().includes(query)
       );
 
-      return matchesCategory && (matchesTitle || matchesDesc || matchesTags);
+      return (
+        matchesCategory &&
+        (matchesTitle ||
+          matchesTagline ||
+          matchesDesc ||
+          matchesCategoryText ||
+          matchesTags)
+      );
     });
   }, [initialProjects, searchQuery, selectedCategory]);
 
@@ -73,7 +103,7 @@ export function ProjectsCatalogClient({
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white rounded-full hover:bg-white/10 transition-colors"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white rounded-full hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -83,9 +113,10 @@ export function ProjectsCatalogClient({
           {/* Reset button if active */}
           {hasActiveFilters && (
             <Button
+              type="button"
               variant="outline"
               onClick={handleResetFilters}
-              className="rounded-2xl border-white/15 bg-white/5 text-xs uppercase tracking-wider text-slate-200 hover:text-white hover:bg-white/10 h-12 px-5"
+              className="rounded-2xl border-white/15 bg-white/5 text-xs uppercase tracking-wider text-slate-200 hover:text-white hover:bg-white/10 h-12 px-5 focus-visible:ring-2 focus-visible:ring-slate-300"
             >
               Reset Filters
             </Button>
@@ -93,16 +124,22 @@ export function ProjectsCatalogClient({
         </div>
 
         {/* Category Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
+        <div
+          className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10"
+          role="group"
+          aria-label="Filter projects by category"
+        >
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-2">
             Categories:
           </span>
           {categories.map((category) => {
             const isSelected = selectedCategory === category;
+            const count = categoryCounts[category];
             return (
               <button
                 key={category}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedCategory(category)}
                 className={`rounded-full px-4 py-2 text-xs font-medium tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 ${
                   isSelected
@@ -110,7 +147,7 @@ export function ProjectsCatalogClient({
                     : "border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:border-white/20"
                 }`}
               >
-                {category}
+                {category} ({count})
               </button>
             );
           })}
@@ -155,8 +192,9 @@ export function ProjectsCatalogClient({
             </p>
           </div>
           <Button
+            type="button"
             onClick={handleResetFilters}
-            className="rounded-full bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-black hover:bg-slate-200"
+            className="rounded-full bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-black hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-slate-300"
           >
             Clear Filters
           </Button>

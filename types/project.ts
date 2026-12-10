@@ -21,14 +21,7 @@ export type PublicProjectCategory =
   | "Desktop & Utility"
   | "GovTech & Data";
 
-/** @deprecated Kept temporarily until Phase 2 & Phase 6 migrate all dummy projects. */
-export type LegacyProjectCategory =
-  | "SaaS"
-  | "Web App"
-  | "Open Source"
-  | "Infrastructure";
-
-export type ProjectCategory = PublicProjectCategory | LegacyProjectCategory;
+export type ProjectCategory = PublicProjectCategory;
 
 export type Project = {
   id: string;
