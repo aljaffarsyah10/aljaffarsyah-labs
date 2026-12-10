@@ -7,7 +7,11 @@ import {
   getAllPublishedProjectSlugs,
 } from "../lib/projects";
 import { contactSchema } from "../lib/validations/contact";
-import { checkRateLimit, resetRateLimitStore } from "../lib/rate-limit";
+import {
+  checkRateLimit,
+  getRateLimitStoreSize,
+  resetRateLimitStore,
+} from "../lib/rate-limit";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
 import { GET as getLlmsTxt } from "../app/llms.txt/route";
@@ -394,6 +398,18 @@ export async function runEndToEndVerification() {
     assert(!blocked.allowed, "6th rapid submission must be rate-limited");
     assert((blocked.retryAfterSeconds || 0) > 0, "Retry cooldown period must be provided");
     return "Max 5 requests allowed per 10-minute window; subsequent submissions blocked with retry countdown";
+  });
+
+  // 8b. Rate Limiter Bounded Map & Stale-Entry Pruning
+  await recordTest("Rate Limiter Bounded Map & Pruning", "Security & Reliability", () => {
+    resetRateLimitStore();
+    const maxEntries = 3;
+    for (let i = 1; i <= 5; i++) {
+      checkRateLimit(`10.0.1.${i}`, 5, 60000, maxEntries);
+    }
+    const size = getRateLimitStoreSize();
+    assert(size <= maxEntries, `Expected rate limit store size <= ${maxEntries}, got ${size}`);
+    return `Store capacity bounded at ${size}/${maxEntries} entries after inserting 5 distinct identifiers`;
   });
 
   // Print Summary Table

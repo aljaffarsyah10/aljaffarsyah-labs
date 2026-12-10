@@ -344,16 +344,67 @@ export function ProjectsCatalogClient({
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="flex items-center justify-between text-xs tracking-wide text-muted-foreground px-2 font-medium"
+        className="flex flex-wrap items-center justify-between gap-3 text-xs tracking-wide text-muted-foreground px-2 font-medium"
       >
         <span>
           Showing <strong className="text-foreground">{filteredProjects.length}</strong> of{" "}
           {initialProjects.length} projects
         </span>
         {hasActiveFilters && (
-          <span className="text-indigo-600 dark:text-sky-300">
-            Filtered view active
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {searchQuery.trim() && (
+              <button
+                type="button"
+                onClick={() =>
+                  updateFilters("", selectedCategory, sortBy, featuredOnly)
+                }
+                aria-label={`Remove search filter ${searchQuery}`}
+                className="inline-flex items-center gap-1 rounded-full border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-2.5 py-0.5 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:bg-indigo-500/20 dark:hover:bg-sky-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span>Query: &quot;{searchQuery.trim()}&quot;</span>
+                <X className="h-3 w-3" />
+              </button>
+            )}
+            {selectedCategory !== "All" && (
+              <button
+                type="button"
+                onClick={() =>
+                  updateFilters(searchQuery, "All", sortBy, featuredOnly)
+                }
+                aria-label={`Remove category filter ${selectedCategory}`}
+                className="inline-flex items-center gap-1 rounded-full border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-2.5 py-0.5 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:bg-indigo-500/20 dark:hover:bg-sky-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span>Category: {selectedCategory}</span>
+                <X className="h-3 w-3" />
+              </button>
+            )}
+            {featuredOnly && (
+              <button
+                type="button"
+                onClick={() =>
+                  updateFilters(searchQuery, selectedCategory, sortBy, false)
+                }
+                aria-label="Remove featured only filter"
+                className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-700 dark:text-amber-300 transition hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span>Featured Only</span>
+                <X className="h-3 w-3" />
+              </button>
+            )}
+            {sortBy !== "order" && (
+              <button
+                type="button"
+                onClick={() =>
+                  updateFilters(searchQuery, selectedCategory, "order", featuredOnly)
+                }
+                aria-label={`Reset sort ${sortBy}`}
+                className="inline-flex items-center gap-1 rounded-full border border-border bg-card/80 px-2.5 py-0.5 font-mono text-[11px] text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span>Sort: {sortBy}</span>
+                <X className="h-3 w-3" />
+              </button>
+            )}
+          </div>
         )}
       </div>
 

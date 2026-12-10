@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Keyboard, X } from "lucide-react";
+import { trapDialogFocus } from "@/lib/focus-trap";
 
 const shortcuts = [
   { keys: ["Ctrl", "K"], description: "Open Quick Command Palette" },
@@ -18,10 +19,16 @@ export function KeyboardShortcutsModal() {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Tab" && open) {
+        trapDialogFocus(e, dialogRef.current);
+        return;
+      }
+
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       if (e.key === "Escape" && open) {
@@ -93,6 +100,7 @@ export function KeyboardShortcutsModal() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 px-4 backdrop-blur-sm"
         >
           <div
+            ref={dialogRef}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md overflow-hidden rounded-3xl border border-border bg-background/95 p-6 shadow-2xl backdrop-blur-xl space-y-5"
           >

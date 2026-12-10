@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (17/17 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (18/18 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -128,6 +128,12 @@
 - [x] **Section Quick-Jump Pills & `scroll-mt-24` pada Detail Studi Kasus (`/projects/[slug]`)**
   - File terkait: `app/projects/[slug]/page.tsx`
   - Tambahkan bar tautan cepat (`Problem & Solution`, `Key Features`, `Tech Stack`, `Related`) dengan `print:hidden` di bawah header proyek serta `scroll-mt-24` pada masing-masing section agar lompatan anchor tidak tertutup navbar fixed.
+- [x] **Focus Trap (`Tab` / `Shift+Tab`) pada Seluruh Modal Dialog**
+  - File terkait: `components/shared/CommandPalette.tsx`, `components/project/ScreenshotLightbox.tsx`, `components/shared/KeyboardShortcutsModal.tsx`
+  - Terapkan focus trap (`Tab` dan `Shift+Tab` berputar di dalam elemen fokusabel dialog) pada `CommandPalette`, `ScreenshotLightbox`, dan `KeyboardShortcutsModal` agar navigasi keyboard mematuhi pola WCAG dialog sepenuhnya.
+- [x] **Removable Active-Filter Chips pada Katalog (`/projects`)**
+  - File terkait: `components/project/ProjectsCatalogClient.tsx`
+  - Tampilkan chip filter aktif yang dapat dihapus satu per satu (`Query: "..." ×`, `Category: ... ×`, `Featured Only ×`) di baris ringkasan hasil `/projects` sehingga pengguna bisa melepas filter tertentu tanpa me-reset semuanya.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -211,3 +217,6 @@
 - [x] **Verifikasi Security Headers, `images.formats` & URL Invariants di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memastikan `next.config.ts` menyertakan header keamanan (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`) dan format `image/avif` + `image/webp`, serta memvalidasi seluruh `demoUrl`/`githubUrl` bernilai `#` atau `https://`.
+- [x] **Bounded Map & Stale-Entry Pruning pada Rate Limiter (`lib/rate-limit.ts`)**
+  - File terkait: `lib/rate-limit.ts`, `tests/portfolio.test.ts`
+  - Tambahkan pembersihan otomatis entri kedaluwarsa dan batas kapasitas `Map` pada `lib/rate-limit.ts` agar penggunaan memori tetap terkendali pada proses jangka panjang, serta tambahkan skenario uji di `tests/portfolio.test.ts`.

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { trapDialogFocus } from "@/lib/focus-trap";
 
 export interface LightboxImage {
   src: string;
@@ -29,6 +30,7 @@ export function ScreenshotLightbox({
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
   const touchStartXRef = useRef<number | null>(null);
 
@@ -50,7 +52,9 @@ export function ScreenshotLightbox({
       closeButtonRef.current?.focus();
 
       const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
+        if (e.key === "Tab") {
+          trapDialogFocus(e, dialogRef.current);
+        } else if (e.key === "Escape") {
           setIsOpen(false);
         } else if (hasMultiple && e.key === "ArrowLeft") {
           e.preventDefault();
@@ -131,6 +135,7 @@ export function ScreenshotLightbox({
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 sm:p-8 backdrop-blur-md animate-in fade-in duration-200"
         >
           <div
+            ref={dialogRef}
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-6xl rounded-3xl border border-white/15 bg-zinc-950 p-3 sm:p-6 shadow-2xl"
           >

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
+import { trapDialogFocus } from "@/lib/focus-trap";
 import {
   ArrowRight,
   Compass,
@@ -46,6 +47,7 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -134,7 +136,9 @@ export function CommandPalette({
       }
       if (!open) return;
 
-      if (e.key === "Escape") {
+      if (e.key === "Tab") {
+        trapDialogFocus(e, dialogRef.current);
+      } else if (e.key === "Escape") {
         setOpen(false);
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
@@ -198,6 +202,7 @@ export function CommandPalette({
           className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/75 pt-20 sm:pt-28 px-4 backdrop-blur-sm"
         >
           <div
+            ref={dialogRef}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-xl overflow-hidden rounded-3xl border border-border bg-background/95 shadow-2xl backdrop-blur-xl"
           >
