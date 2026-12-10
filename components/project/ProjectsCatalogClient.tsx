@@ -470,54 +470,56 @@ export function ProjectsCatalogClient({
       </div>
 
       {/* Projects View (Grid or Animated Carousel) or Empty State */}
-      {filteredProjects.length > 0 ? (
-        viewMode === "carousel" ? (
-          <ProjectCarousel projects={filteredProjects} />
+      <div role="region" aria-label="Project results">
+        {filteredProjects.length > 0 ? (
+          viewMode === "carousel" ? (
+            <ProjectCarousel projects={filteredProjects} />
+          ) : (
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {filteredProjects.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+          )
         ) : (
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
+          <div className="glass-card rounded-3xl border border-dashed border-border p-12 sm:p-16 text-center space-y-6">
+            <div className="mx-auto inline-flex p-4 rounded-2xl bg-indigo-500/10 dark:bg-sky-400/10 text-amber-500 border border-indigo-500/20 dark:border-sky-400/20">
+              <Sparkles className="h-6 w-6" />
+            </div>
+            <div className="space-y-2 max-w-md mx-auto">
+              <h3 className="text-2xl font-bold text-foreground">
+                No matching projects found
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                No projects matched your criteria for &quot;
+                {searchQuery || selectedCategory}&quot;. Try adjusting your keywords
+                or reset the category filter.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2 max-w-md mx-auto">
+              <span className="w-full font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-1">
+                Try Popular Stacks:
+              </span>
+              {quickTechTags.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => updateFilters(tag, "All", sortBy, false)}
+                  className="rounded-full border border-indigo-500/20 dark:border-sky-400/20 bg-indigo-500/5 dark:bg-sky-400/10 px-3 py-1 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+            <Button
+              onClick={handleResetFilters}
+              className="gradient-cta rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-wider focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Clear Filters
+            </Button>
           </div>
-        )
-      ) : (
-        <div className="glass-card rounded-3xl border border-dashed border-border p-12 sm:p-16 text-center space-y-6">
-          <div className="mx-auto inline-flex p-4 rounded-2xl bg-indigo-500/10 dark:bg-sky-400/10 text-amber-500 border border-indigo-500/20 dark:border-sky-400/20">
-            <Sparkles className="h-6 w-6" />
-          </div>
-          <div className="space-y-2 max-w-md mx-auto">
-            <h3 className="text-2xl font-bold text-foreground">
-              No matching projects found
-            </h3>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              No projects matched your criteria for &quot;
-              {searchQuery || selectedCategory}&quot;. Try adjusting your keywords
-              or reset the category filter.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2 max-w-md mx-auto">
-            <span className="w-full font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-1">
-              Try Popular Stacks:
-            </span>
-            {quickTechTags.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => updateFilters(tag, "All", sortBy, false)}
-                className="rounded-full border border-indigo-500/20 dark:border-sky-400/20 bg-indigo-500/5 dark:bg-sky-400/10 px-3 py-1 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
-          <Button
-            onClick={handleResetFilters}
-            className="gradient-cta rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-wider focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            Clear Filters
-          </Button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

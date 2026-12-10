@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (20/20 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (21/21 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -146,12 +146,18 @@
 - [x] **ARIA Combobox/Listbox Semantics (`aria-activedescendant`, `role="listbox"`) pada `CommandPalette`**
   - File terkait: `components/shared/CommandPalette.tsx`
   - Lengkapi `CommandPalette` dengan `role="combobox"`, `aria-activedescendant`, `role="listbox"`, dan `role="option"` + `aria-selected` agar screen reader mengumumkan item yang sedang disorot saat navigasi `ArrowUp`/`ArrowDown`.
-- [ ] **Graceful Image Error Fallback pada `ScreenshotLightbox`**
+- [x] **Graceful Image Error Fallback pada `ScreenshotLightbox`**
   - File terkait: `components/project/ScreenshotLightbox.tsx`
   - Tambahkan handler `onError` pada `<Image>` di `ScreenshotLightbox` (thumbnail dan modal zoom) agar menampilkan fallback UI yang rapi bila gambar gagal dimuat.
-- [ ] **Accessible Results Region & Chip `aria-label` Polish pada `ProjectsCatalogClient`**
+- [x] **Accessible Results Region & Chip `aria-label` Polish pada `ProjectsCatalogClient`**
   - File terkait: `components/project/ProjectsCatalogClient.tsx`
   - Bungkus daftar hasil proyek dengan `role="region"` + `aria-label="Project results"` dan pastikan setiap tombol chip filter aktif memiliki `aria-label` deskriptif.
+- [x] **Pause-on-Focus, `Home`/`End` Keys & `aria-live` pada `ProjectCarousel`**
+  - File terkait: `components/project/ProjectCarousel.tsx`
+  - Jeda auto-advance `ProjectCarousel` saat menerima fokus keyboard (`onFocusCapture`/`onBlurCapture` selain hover), tambahkan navigasi `Home`/`End` ke slide pertama/terakhir, dan tambahkan pengumuman `aria-live` saat pengguna berpindah slide secara manual.
+- [x] **Interactive Tech Tags pada `ProjectCarousel` & Entri Carousel di `CommandPalette`**
+  - File terkait: `components/project/ProjectCarousel.tsx`, `components/shared/CommandPalette.tsx`
+  - Jadikan `TechBadge` pada slide `ProjectCarousel` dapat diklik menuju `/projects?q=<tag>` dan tambahkan opsi cepat `"Projects (Carousel View)"` (`/projects?view=carousel`) di `CommandPalette`.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -244,6 +250,6 @@
 - [x] **Pengujian Server Action `submitContactInquiry` & Batas 3000 Karakter di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji untuk memverifikasi penolakan honeypot, error validasi field, serta batas maksimal `3000` karakter pada `contactSchema` dan `submitContactInquiry` tanpa memerlukan `RESEND_API_KEY`.
-- [ ] **Root Error Boundary (`app/global-error.tsx`) & Verifikasi Error/404 Exports di `tests/portfolio.test.ts`**
+- [x] **Root Error Boundary (`app/global-error.tsx`) & Verifikasi Error/404 Exports di `tests/portfolio.test.ts`**
   - File terkait: `app/global-error.tsx`, `tests/portfolio.test.ts`
   - Tambahkan `app/global-error.tsx` (dengan `<html>`/`<body>`, tombol `Try Again`, dan tautan ke `/`) sebagai fallback tingkat root layout di Next.js App Router, serta verifikasi eksistensi dan ekspor `app/error.tsx`, `app/global-error.tsx`, dan `app/not-found.tsx` di `tests/portfolio.test.ts`.

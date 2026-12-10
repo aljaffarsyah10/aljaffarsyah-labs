@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Compass,
   FolderKanban,
+  GalleryHorizontalEnd,
   Mail,
   Moon,
   Search,
@@ -33,6 +34,11 @@ interface CommandPaletteProps {
 const pageItems = [
   { label: "Home", href: "/", icon: Compass },
   { label: "All Projects (16)", href: "/projects", icon: FolderKanban },
+  {
+    label: "Projects (Carousel View)",
+    href: "/projects?view=carousel",
+    icon: GalleryHorizontalEnd,
+  },
   { label: "About the Lab", href: "/about", icon: User },
   { label: "Contact", href: "/contact", icon: Mail },
 ];

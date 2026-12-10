@@ -25,6 +25,9 @@ import {
   generateStaticParams as generateProjectStaticParams,
   generateMetadata as generateProjectMetadata,
 } from "../app/projects/[slug]/page";
+import ErrorBoundary from "../app/error";
+import GlobalErrorBoundary from "../app/global-error";
+import NotFoundPage from "../app/not-found";
 import type { PublicProjectCategory } from "../types/project";
 
 type TestResult = {
@@ -352,6 +355,14 @@ export async function runEndToEndVerification() {
       `Expected "Project Not Found" fallback title, got ${String(missingMeta.title)}`
     );
     return `Verified ${staticParams.length} static params, canonical OG metadata, and 404 metadata fallback`;
+  });
+
+  // 5a-ter. Error & 404 Boundary Exports
+  await recordTest("Error & 404 Boundary Exports", "Routing & Reliability", () => {
+    assert(typeof ErrorBoundary === "function", "app/error.tsx must export a default component");
+    assert(typeof GlobalErrorBoundary === "function", "app/global-error.tsx must export a default component");
+    assert(typeof NotFoundPage === "function", "app/not-found.tsx must export a default component");
+    return "Verified app/error.tsx, app/global-error.tsx, and app/not-found.tsx default component exports";
   });
 
   // 5b. PublicProjectCategory Coverage & Validity

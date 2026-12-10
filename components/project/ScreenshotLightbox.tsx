@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageOff, Maximize2, X } from "lucide-react";
 import { trapDialogFocus } from "@/lib/focus-trap";
 
 export interface LightboxImage {
@@ -30,6 +30,7 @@ export function ScreenshotLightbox({
 }: ScreenshotLightboxProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(initialIndex);
+  const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -107,14 +108,26 @@ export function ScreenshotLightbox({
           className="group relative block w-full overflow-hidden rounded-3xl border border-border bg-slate-900/95 dark:bg-zinc-950 shadow-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <div className="relative aspect-video max-h-[640px] w-full p-2 sm:p-4">
-            <Image
-              src={src}
-              alt={alt}
-              fill
-              priority={priority}
-              sizes="(max-width: 1200px) 100vw, 1200px"
-              className="object-contain transition-transform duration-300 group-hover:scale-[1.01]"
-            />
+            {failedSrcs[src] ? (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-2xl bg-slate-950/80 p-6 text-center text-slate-400">
+                <ImageOff className="h-7 w-7" />
+                <span className="font-mono text-xs uppercase tracking-wider">
+                  Preview unavailable
+                </span>
+              </div>
+            ) : (
+              <Image
+                src={src}
+                alt={alt}
+                fill
+                priority={priority}
+                sizes="(max-width: 1200px) 100vw, 1200px"
+                onError={() =>
+                  setFailedSrcs((prev) => ({ ...prev, [src]: true }))
+                }
+                className="object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+              />
+            )}
           </div>
           <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-100 backdrop-blur-md transition group-hover:bg-indigo-600 group-hover:border-indigo-400/50">
             <Maximize2 className="h-3.5 w-3.5" />
@@ -182,13 +195,31 @@ export function ScreenshotLightbox({
               }}
               className="relative h-[75vh] w-full overflow-hidden rounded-2xl bg-black/60"
             >
-              <Image
-                src={currentSlide.src}
-                alt={currentSlide.alt}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
+              {failedSrcs[currentSlide.src] ? (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center text-slate-400">
+                  <ImageOff className="h-8 w-8" />
+                  <span className="font-mono text-xs uppercase tracking-wider">
+                    Preview unavailable
+                  </span>
+                  <span className="text-xs text-slate-500 max-w-md">
+                    {currentSlide.alt}
+                  </span>
+                </div>
+              ) : (
+                <Image
+                  src={currentSlide.src}
+                  alt={currentSlide.alt}
+                  fill
+                  sizes="100vw"
+                  onError={() =>
+                    setFailedSrcs((prev) => ({
+                      ...prev,
+                      [currentSlide.src]: true,
+                    }))
+                  }
+                  className="object-contain"
+                />
+              )}
               {hasMultiple && (
                 <>
                   <button

@@ -23,6 +23,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
   const [rawIndex, setRawIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const total = projects.length;
@@ -36,8 +37,10 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
   const goPrev = () => goTo(activeIndex - 1);
   const goNext = () => goTo(activeIndex + 1);
 
+  const isAutoAdvancing = isPlaying && !isHovered && !isFocused && total > 1;
+
   useEffect(() => {
-    if (!isPlaying || isHovered || total <= 1) return;
+    if (!isAutoAdvancing) return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -50,7 +53,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
     }, 5500);
 
     return () => window.clearInterval(timer);
-  }, [isPlaying, isHovered, total]);
+  }, [isAutoAdvancing, total]);
 
   if (total === 0) return null;
 
@@ -65,6 +68,12 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
       tabIndex={0}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsFocused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setIsFocused(false);
+        }
+      }}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") {
           e.preventDefault();
@@ -72,6 +81,12 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
         } else if (e.key === "ArrowRight") {
           e.preventDefault();
           goNext();
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          goTo(total - 1);
         }
       }}
       onTouchStart={(e) => {
@@ -93,6 +108,15 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
       }}
       className="space-y-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-3xl"
     >
+      {/* Polite live region when paused or manually navigated */}
+      <div
+        aria-live={isAutoAdvancing ? "off" : "polite"}
+        aria-atomic="true"
+        className="sr-only"
+      >
+        Slide {activeIndex + 1} of {total}: {activeProject.title}
+      </div>
+
       {/* Top Controls & Counter */}
       <div className="flex flex-wrap items-center justify-between gap-4 px-1">
         <div className="flex items-center gap-3">
@@ -151,7 +175,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
       {/* Main Animated Showcase Slide */}
       <div className="relative overflow-hidden rounded-[2rem] border border-indigo-500/20 dark:border-sky-400/20 glass-card p-5 sm:p-8 shadow-2xl">
         {/* Animated Autoplay Progress Line */}
-        {isPlaying && !isHovered && total > 1 && (
+        {isAutoAdvancing && (
           <div
             key={`progress-${activeProject.slug}-${activeIndex}`}
             aria-hidden="true"
@@ -232,7 +256,11 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
               <div className="flex flex-wrap gap-1.5 pt-2">
                 {activeProject.tags.slice(0, 4).map((tag) => (
-                  <TechBadge key={tag} label={tag} />
+                  <TechBadge
+                    key={tag}
+                    label={tag}
+                    href={`/projects?q=${encodeURIComponent(tag)}`}
+                  />
                 ))}
               </div>
             </div>
