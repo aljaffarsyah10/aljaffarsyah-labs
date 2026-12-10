@@ -146,6 +146,12 @@
 - [x] **ARIA Combobox/Listbox Semantics (`aria-activedescendant`, `role="listbox"`) pada `CommandPalette`**
   - File terkait: `components/shared/CommandPalette.tsx`
   - Lengkapi `CommandPalette` dengan `role="combobox"`, `aria-activedescendant`, `role="listbox"`, dan `role="option"` + `aria-selected` agar screen reader mengumumkan item yang sedang disorot saat navigasi `ArrowUp`/`ArrowDown`.
+- [ ] **Graceful Image Error Fallback pada `ScreenshotLightbox`**
+  - File terkait: `components/project/ScreenshotLightbox.tsx`
+  - Tambahkan handler `onError` pada `<Image>` di `ScreenshotLightbox` (thumbnail dan modal zoom) agar menampilkan fallback UI yang rapi bila gambar gagal dimuat.
+- [ ] **Accessible Results Region & Chip `aria-label` Polish pada `ProjectsCatalogClient`**
+  - File terkait: `components/project/ProjectsCatalogClient.tsx`
+  - Bungkus daftar hasil proyek dengan `role="region"` + `aria-label="Project results"` dan pastikan setiap tombol chip filter aktif memiliki `aria-label` deskriptif.
 
 ### 2. Branding & SEO Visual
 - [x] **Ganti Favicon Default + Tambah Apple Icon & Web Manifest**
@@ -238,3 +244,6 @@
 - [x] **Pengujian Server Action `submitContactInquiry` & Batas 3000 Karakter di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji untuk memverifikasi penolakan honeypot, error validasi field, serta batas maksimal `3000` karakter pada `contactSchema` dan `submitContactInquiry` tanpa memerlukan `RESEND_API_KEY`.
+- [ ] **Root Error Boundary (`app/global-error.tsx`) & Verifikasi Error/404 Exports di `tests/portfolio.test.ts`**
+  - File terkait: `app/global-error.tsx`, `tests/portfolio.test.ts`
+  - Tambahkan `app/global-error.tsx` (dengan `<html>`/`<body>`, tombol `Try Again`, dan tautan ke `/`) sebagai fallback tingkat root layout di Next.js App Router, serta verifikasi eksistensi dan ekspor `app/error.tsx`, `app/global-error.tsx`, dan `app/not-found.tsx` di `tests/portfolio.test.ts`.

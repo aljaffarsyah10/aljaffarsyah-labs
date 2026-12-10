@@ -2,11 +2,19 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Search, X, Sparkles, ArrowUpDown } from "lucide-react";
+import {
+  Search,
+  X,
+  Sparkles,
+  ArrowUpDown,
+  LayoutGrid,
+  GalleryHorizontalEnd,
+} from "lucide-react";
 import type { Project, PublicProjectCategory } from "@/types/project";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/project/ProjectCard";
+import { ProjectCarousel } from "@/components/project/ProjectCarousel";
 
 const categories: ("All" | PublicProjectCategory)[] = [
   "All",
@@ -27,6 +35,7 @@ const quickTechTags = [
 ];
 
 type SortOption = "order" | "title" | "featured";
+type ViewMode = "grid" | "carousel";
 
 interface ProjectsCatalogClientProps {
   initialProjects: Project[];
@@ -64,6 +73,8 @@ export function ProjectsCatalogClient({
   const categoryParam = searchParams.get("category");
   const sortParam = searchParams.get("sort");
   const featuredOnly = searchParams.get("featured") === "true";
+  const viewParam = searchParams.get("view");
+  const viewMode: ViewMode = viewParam === "carousel" ? "carousel" : "grid";
 
   const selectedCategory: "All" | PublicProjectCategory = categories.includes(
     categoryParam as "All" | PublicProjectCategory
@@ -73,6 +84,19 @@ export function ProjectsCatalogClient({
 
   const sortBy: SortOption =
     sortParam === "title" || sortParam === "featured" ? sortParam : "order";
+
+  const updateViewMode = (nextView: ViewMode) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (nextView === "carousel") {
+      params.set("view", "carousel");
+    } else {
+      params.delete("view");
+    }
+    const queryString = params.toString();
+    router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
+  };
 
   const updateFilters = (
     nextQuery: string,
@@ -340,81 +364,122 @@ export function ProjectsCatalogClient({
         </div>
       </div>
 
-      {/* Results Count Banner */}
-      <div
-        aria-live="polite"
-        aria-atomic="true"
-        className="flex flex-wrap items-center justify-between gap-3 text-xs tracking-wide text-muted-foreground px-2 font-medium"
-      >
-        <span>
-          Showing <strong className="text-foreground">{filteredProjects.length}</strong> of{" "}
-          {initialProjects.length} projects
-        </span>
-        {hasActiveFilters && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            {searchQuery.trim() && (
-              <button
-                type="button"
-                onClick={() =>
-                  updateFilters("", selectedCategory, sortBy, featuredOnly)
-                }
-                aria-label={`Remove search filter ${searchQuery}`}
-                className="inline-flex items-center gap-1 rounded-full border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-2.5 py-0.5 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:bg-indigo-500/20 dark:hover:bg-sky-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span>Query: &quot;{searchQuery.trim()}&quot;</span>
-                <X className="h-3 w-3" />
-              </button>
-            )}
-            {selectedCategory !== "All" && (
-              <button
-                type="button"
-                onClick={() =>
-                  updateFilters(searchQuery, "All", sortBy, featuredOnly)
-                }
-                aria-label={`Remove category filter ${selectedCategory}`}
-                className="inline-flex items-center gap-1 rounded-full border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-2.5 py-0.5 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:bg-indigo-500/20 dark:hover:bg-sky-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span>Category: {selectedCategory}</span>
-                <X className="h-3 w-3" />
-              </button>
-            )}
-            {featuredOnly && (
-              <button
-                type="button"
-                onClick={() =>
-                  updateFilters(searchQuery, selectedCategory, sortBy, false)
-                }
-                aria-label="Remove featured only filter"
-                className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-700 dark:text-amber-300 transition hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span>Featured Only</span>
-                <X className="h-3 w-3" />
-              </button>
-            )}
-            {sortBy !== "order" && (
-              <button
-                type="button"
-                onClick={() =>
-                  updateFilters(searchQuery, selectedCategory, "order", featuredOnly)
-                }
-                aria-label={`Reset sort ${sortBy}`}
-                className="inline-flex items-center gap-1 rounded-full border border-border bg-card/80 px-2.5 py-0.5 font-mono text-[11px] text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span>Sort: {sortBy}</span>
-                <X className="h-3 w-3" />
-              </button>
-            )}
-          </div>
-        )}
+      {/* Results Count & View Switcher Banner */}
+      <div className="flex flex-wrap items-center justify-between gap-4 px-2">
+        <div
+          aria-live="polite"
+          aria-atomic="true"
+          className="flex flex-wrap items-center gap-3 text-xs tracking-wide text-muted-foreground font-medium"
+        >
+          <span>
+            Showing{" "}
+            <strong className="text-foreground">{filteredProjects.length}</strong>{" "}
+            of {initialProjects.length} projects
+          </span>
+          {hasActiveFilters && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {searchQuery.trim() && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateFilters("", selectedCategory, sortBy, featuredOnly)
+                  }
+                  aria-label={`Remove search filter ${searchQuery}`}
+                  className="inline-flex items-center gap-1 rounded-full border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-2.5 py-0.5 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:bg-indigo-500/20 dark:hover:bg-sky-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span>Query: &quot;{searchQuery.trim()}&quot;</span>
+                  <X className="h-3 w-3" />
+                </button>
+              )}
+              {selectedCategory !== "All" && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateFilters(searchQuery, "All", sortBy, featuredOnly)
+                  }
+                  aria-label={`Remove category filter ${selectedCategory}`}
+                  className="inline-flex items-center gap-1 rounded-full border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-2.5 py-0.5 font-mono text-[11px] text-indigo-700 dark:text-sky-200 transition hover:bg-indigo-500/20 dark:hover:bg-sky-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span>Category: {selectedCategory}</span>
+                  <X className="h-3 w-3" />
+                </button>
+              )}
+              {featuredOnly && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateFilters(searchQuery, selectedCategory, sortBy, false)
+                  }
+                  aria-label="Remove featured only filter"
+                  className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-700 dark:text-amber-300 transition hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span>Featured Only</span>
+                  <X className="h-3 w-3" />
+                </button>
+              )}
+              {sortBy !== "order" && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateFilters(searchQuery, selectedCategory, "order", featuredOnly)
+                  }
+                  aria-label={`Reset sort ${sortBy}`}
+                  className="inline-flex items-center gap-1 rounded-full border border-border bg-card/80 px-2.5 py-0.5 font-mono text-[11px] text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span>Sort: {sortBy}</span>
+                  <X className="h-3 w-3" />
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* View Mode Switcher: Grid | Carousel */}
+        <div
+          role="group"
+          aria-label="Choose project layout view"
+          className="inline-flex items-center rounded-full border border-border bg-card/80 p-1 shadow-sm backdrop-blur-md"
+        >
+          <button
+            type="button"
+            aria-pressed={viewMode === "grid"}
+            onClick={() => updateViewMode("grid")}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              viewMode === "grid"
+                ? "gradient-cta font-semibold shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <LayoutGrid className="h-3.5 w-3.5" />
+            <span>Grid</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={viewMode === "carousel"}
+            onClick={() => updateViewMode("carousel")}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              viewMode === "carousel"
+                ? "gradient-cta font-semibold shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <GalleryHorizontalEnd className="h-3.5 w-3.5" />
+            <span>Carousel</span>
+          </button>
+        </div>
       </div>
 
-      {/* Projects Grid or Empty State */}
+      {/* Projects View (Grid or Animated Carousel) or Empty State */}
       {filteredProjects.length > 0 ? (
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
+        viewMode === "carousel" ? (
+          <ProjectCarousel projects={filteredProjects} />
+        ) : (
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        )
       ) : (
         <div className="glass-card rounded-3xl border border-dashed border-border p-12 sm:p-16 text-center space-y-6">
           <div className="mx-auto inline-flex p-4 rounded-2xl bg-indigo-500/10 dark:bg-sky-400/10 text-amber-500 border border-indigo-500/20 dark:border-sky-400/20">
