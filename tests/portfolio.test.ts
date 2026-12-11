@@ -810,6 +810,34 @@ export async function runEndToEndVerification() {
     return "Verified deterministic sitemap lastModified, dialog ARIA triggers, and #visual-gallery pill";
   });
 
+  // 17. Carousel Slide ARIA, RSS Dates & Machine-Readable Endpoints
+  await recordTest("Carousel Slide ARIA, RSS Dates & Machine Endpoints", "SEO & Accessibility", async () => {
+    const carouselSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ProjectCarousel.tsx"),
+      "utf-8"
+    );
+    assert(
+      carouselSrc.includes('role="group"') &&
+        carouselSrc.includes('aria-roledescription="slide"'),
+      'ProjectCarousel must set role="group" and aria-roledescription="slide"'
+    );
+
+    const rssBody = await getFeedXml().text();
+    assert(rssBody.includes("<lastBuildDate>"), "feed.xml must include <lastBuildDate>");
+    assert(rssBody.includes("<pubDate>"), "feed.xml must include <pubDate> per item");
+
+    const llmsBody = await getLlmsTxt().text();
+    assert(
+      llmsBody.includes("## Machine-Readable Endpoints") &&
+        llmsBody.includes("/projects.json") &&
+        llmsBody.includes("/feed.xml") &&
+        llmsBody.includes("/sitemap.xml"),
+      "llms.txt must list Machine-Readable Endpoints (/projects.json, /feed.xml, /sitemap.xml)"
+    );
+
+    return "Verified Carousel slide ARIA semantics, RSS pubDate/lastBuildDate, and llms.txt machine endpoints";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

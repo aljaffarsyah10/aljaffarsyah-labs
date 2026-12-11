@@ -17,6 +17,11 @@ export function GET() {
     `- About the Lab: ${siteUrl}/about`,
     `- Contact: ${siteUrl}/contact`,
     "",
+    "## Machine-Readable Endpoints",
+    `- Projects JSON Feed: ${siteUrl}/projects.json`,
+    `- RSS 2.0 Feed: ${siteUrl}/feed.xml`,
+    `- XML Sitemap: ${siteUrl}/sitemap.xml`,
+    "",
     "## Published Projects",
   ];
 

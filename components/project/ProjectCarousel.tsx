@@ -249,6 +249,9 @@ export function ProjectCarousel({
 
         <div
           key={activeProject.slug}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${activeIndex + 1} of ${total}: ${activeProject.title}`}
           className="grid gap-8 lg:grid-cols-[1.25fr_1fr] items-center animate-in fade-in slide-in-from-right-4 duration-300 motion-reduce:animate-none"
         >
           {/* Left: Screenshot Preview */}

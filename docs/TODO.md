@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (30/30 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (31/31 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -348,3 +348,17 @@
 - [x] **Deterministic `lastModified` pada `app/sitemap.ts` & Verifikasi di `tests/portfolio.test.ts`**
   - File terkait: `app/sitemap.ts`, `tests/portfolio.test.ts`
   - Hitung `lastModified` rute statis di `app/sitemap.ts` dari tanggal `updatedAt || createdAt` terbaru pada `getPublishedProjects()` (alih-alih `new Date()`) agar output `sitemap.xml` deterministik antar build, dan verifikasi di `tests/portfolio.test.ts`.
+
+---
+
+## Cycle 8 — Iteration 2 Improvements
+
+- [x] **WAI-ARIA Slide Semantics (`role="group"`, `aria-roledescription="slide"`) pada `ProjectCarousel`**
+  - File terkait: `components/project/ProjectCarousel.tsx`
+  - Tambahkan `role="group"`, `aria-roledescription="slide"`, dan `aria-label` berformat `"{index} of {total}: {title}"` pada kontainer slide aktif di `ProjectCarousel` sesuai pola WAI-ARIA Carousel.
+- [x] **RFC 2822 `<pubDate>` & `<lastBuildDate>` pada RSS Feed (`app/feed.xml/route.ts`)**
+  - File terkait: `app/feed.xml/route.ts`
+  - Sertakan `<pubDate>` per item (dari `updatedAt || createdAt`) dan `<lastBuildDate>` deterministik pada `<channel>` di `app/feed.xml/route.ts` agar feed reader dapat mengurutkan pembaruan dengan akurat.
+- [x] **Daftar Machine-Readable Endpoints di `app/llms.txt/route.ts` & Verifikasi di `tests/portfolio.test.ts`**
+  - File terkait: `app/llms.txt/route.ts`, `tests/portfolio.test.ts`
+  - Tambahkan seksi `## Machine-Readable Endpoints` (`/projects.json`, `/feed.xml`, `/sitemap.xml`) di `app/llms.txt/route.ts`, serta verifikasi `<pubDate>`/`<lastBuildDate>` pada `/feed.xml` dan `aria-roledescription="slide"` pada `ProjectCarousel` di `tests/portfolio.test.ts`.
