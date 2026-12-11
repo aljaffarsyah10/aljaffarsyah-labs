@@ -838,6 +838,44 @@ export async function runEndToEndVerification() {
     return "Verified Carousel slide ARIA semantics, RSS pubDate/lastBuildDate, and llms.txt machine endpoints";
   });
 
+  // 18. Static Feed Cache-Control, SearchAction & Lightbox Dots
+  await recordTest("Static Feed Cache-Control, SearchAction & Lightbox Dots", "SEO & UX", () => {
+    const expectedCache = "public, max-age=3600, stale-while-revalidate=86400";
+    for (const [name, res] of [
+      ["projects.json", getProjectsJson()],
+      ["feed.xml", getFeedXml()],
+      ["llms.txt", getLlmsTxt()],
+    ] as const) {
+      const cc = res.headers.get("Cache-Control") || "";
+      assert(
+        cc.includes(expectedCache),
+        `${name} Cache-Control must include "${expectedCache}", got "${cc}"`
+      );
+    }
+
+    const layoutSrc = fs.readFileSync(
+      path.join(process.cwd(), "app", "layout.tsx"),
+      "utf-8"
+    );
+    assert(
+      layoutSrc.includes("SearchAction") &&
+        layoutSrc.includes("/projects?q={search_term_string}"),
+      "app/layout.tsx must define WebSite SearchAction JSON-LD"
+    );
+
+    const lightboxSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ScreenshotLightbox.tsx"),
+      "utf-8"
+    );
+    assert(
+      lightboxSrc.includes('aria-label="Select screenshot"') &&
+        lightboxSrc.includes('role="tab"'),
+      "ScreenshotLightbox must render clickable slide dots"
+    );
+
+    return "Verified feed Cache-Control headers, WebSite SearchAction JSON-LD, and Lightbox slide dots";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

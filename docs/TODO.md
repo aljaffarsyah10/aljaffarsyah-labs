@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (31/31 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (32/32 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -362,3 +362,17 @@
 - [x] **Daftar Machine-Readable Endpoints di `app/llms.txt/route.ts` & Verifikasi di `tests/portfolio.test.ts`**
   - File terkait: `app/llms.txt/route.ts`, `tests/portfolio.test.ts`
   - Tambahkan seksi `## Machine-Readable Endpoints` (`/projects.json`, `/feed.xml`, `/sitemap.xml`) di `app/llms.txt/route.ts`, serta verifikasi `<pubDate>`/`<lastBuildDate>` pada `/feed.xml` dan `aria-roledescription="slide"` pada `ProjectCarousel` di `tests/portfolio.test.ts`.
+
+---
+
+## Cycle 8 — Iteration 3 Improvements
+
+- [x] **Clickable Slide Dots pada Modal `ScreenshotLightbox`**
+  - File terkait: `components/project/ScreenshotLightbox.tsx`
+  - Tambahkan indikator dot yang dapat diklik di bagian bawah modal `ScreenshotLightbox` saat `slides.length > 1` (dengan `aria-label` dan status aktif) agar pengguna dapat melompat langsung ke screenshot tertentu.
+- [x] **Schema.org `SearchAction` pada `WebSite` JSON-LD (`app/layout.tsx`)**
+  - File terkait: `app/layout.tsx`
+  - Lengkapi `WebSite` JSON-LD di `app/layout.tsx` dengan `potentialAction` bertipe `SearchAction` (`target: "${siteUrl}/projects?q={search_term_string}"`) untuk mendukung integrasi pencarian katalog oleh mesin pencari.
+- [x] **Header `Cache-Control` pada Static Feeds (`/projects.json`, `/feed.xml`, `/llms.txt`) & Verifikasi di `tests/portfolio.test.ts`**
+  - File terkait: `app/projects.json/route.ts`, `app/feed.xml/route.ts`, `app/llms.txt/route.ts`, `tests/portfolio.test.ts`
+  - Tambahkan header `Cache-Control: public, max-age=3600, stale-while-revalidate=86400` pada ketiga endpoint feed statis, dan verifikasi header tersebut beserta `SearchAction` JSON-LD di `tests/portfolio.test.ts`.

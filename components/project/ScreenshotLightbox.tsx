@@ -248,6 +248,32 @@ export function ScreenshotLightbox({
                 {currentSlide.caption}
               </p>
             )}
+            {hasMultiple && (
+              <div
+                role="tablist"
+                aria-label="Select screenshot"
+                className="mt-3 flex flex-wrap items-center justify-center gap-1.5"
+              >
+                {slides.map((slide, idx) => {
+                  const isSelected = idx === safeIndex;
+                  return (
+                    <button
+                      key={`${slide.src}-${idx}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      aria-label={`View screenshot ${idx + 1} of ${slides.length}: ${slide.alt}`}
+                      onClick={() => setActiveIndex(idx)}
+                      className={`h-2 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                        isSelected
+                          ? "w-7 bg-sky-400"
+                          : "w-2 bg-white/25 hover:bg-white/50"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       )}

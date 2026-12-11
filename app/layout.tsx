@@ -100,6 +100,11 @@ export default function RootLayout({
       "@type": "Person",
       name: "Aljaffarsyah",
     },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${siteUrl}/projects?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
   };
 
   return (
