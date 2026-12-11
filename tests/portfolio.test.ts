@@ -876,6 +876,44 @@ export async function runEndToEndVerification() {
     return "Verified feed Cache-Control headers, WebSite SearchAction JSON-LD, and Lightbox slide dots";
   });
 
+  // 19. Article OG Timestamps, Homepage Carousel Link & Reduced-Motion Skeletons
+  await recordTest("Article OG Timestamps & Reduced-Motion Skeletons", "SEO & Accessibility", async () => {
+    const firstSlug = generateProjectStaticParams()[0].slug;
+    const meta = await generateProjectMetadata({
+      params: Promise.resolve({ slug: firstSlug }),
+    });
+    assert(
+      Array.isArray(meta.keywords) && meta.keywords.includes("Aljaffarsyah Labs"),
+      "Project metadata must include keywords with Aljaffarsyah Labs"
+    );
+    const og = meta.openGraph as { publishedTime?: string; modifiedTime?: string } | undefined;
+    assert(
+      Boolean(og?.publishedTime && og?.modifiedTime),
+      "Project OpenGraph article metadata must include publishedTime and modifiedTime"
+    );
+
+    const homeSrc = fs.readFileSync(path.join(process.cwd(), "app", "page.tsx"), "utf-8");
+    assert(
+      homeSrc.includes("/projects?view=carousel"),
+      "Homepage must include Browse Carousel link (/projects?view=carousel)"
+    );
+
+    for (const relPath of [
+      "app/projects/loading.tsx",
+      "app/projects/[slug]/loading.tsx",
+      "app/about/loading.tsx",
+      "app/contact/loading.tsx",
+    ]) {
+      const src = fs.readFileSync(path.join(process.cwd(), relPath), "utf-8");
+      assert(
+        src.includes("motion-reduce:animate-none"),
+        `${relPath} must include motion-reduce:animate-none`
+      );
+    }
+
+    return "Verified article OG keywords/timestamps, homepage carousel link, and 4 reduced-motion skeletons";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

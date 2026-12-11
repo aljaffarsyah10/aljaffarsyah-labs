@@ -40,6 +40,7 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.description,
+    keywords: [...project.tags, project.category, "Aljaffarsyah Labs"],
     alternates: {
       canonical: `/projects/${project.slug}`,
     },
@@ -48,6 +49,8 @@ export async function generateMetadata({
       description: project.description,
       type: "article",
       url: `/projects/${project.slug}`,
+      publishedTime: project.createdAt,
+      modifiedTime: project.updatedAt || project.createdAt,
     },
     twitter: {
       card: "summary_large_image",

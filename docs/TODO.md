@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (32/32 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (33/33 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -376,3 +376,17 @@
 - [x] **Header `Cache-Control` pada Static Feeds (`/projects.json`, `/feed.xml`, `/llms.txt`) & Verifikasi di `tests/portfolio.test.ts`**
   - File terkait: `app/projects.json/route.ts`, `app/feed.xml/route.ts`, `app/llms.txt/route.ts`, `tests/portfolio.test.ts`
   - Tambahkan header `Cache-Control: public, max-age=3600, stale-while-revalidate=86400` pada ketiga endpoint feed statis, dan verifikasi header tersebut beserta `SearchAction` JSON-LD di `tests/portfolio.test.ts`.
+
+---
+
+## Cycle 8 — Iteration 4 Improvements
+
+- [x] **Tautan Cepat `Browse Carousel` pada Seksi Featured di Halaman Utama (`app/page.tsx`)**
+  - File terkait: `app/page.tsx`
+  - Tambahkan tombol/pill ringkas `Browse Carousel` (`/projects?view=carousel`) di sebelah `View All Archive` pada seksi *Featured Case Studies* di `app/page.tsx` agar showcase carousel interaktif langsung dapat diakses dari beranda.
+- [x] **Per-Project `keywords` & `openGraph.publishedTime`/`modifiedTime` di `generateMetadata()` (`app/projects/[slug]/page.tsx`)**
+  - File terkait: `app/projects/[slug]/page.tsx`
+  - Sertakan `keywords` (`[...project.tags, project.category, "Aljaffarsyah Labs"]`) serta `publishedTime` dan `modifiedTime` pada `openGraph` (`type: "article"`) di `generateMetadata()` untuk memperkaya metadata SEO tiap studi kasus.
+- [x] **Explicit `motion-reduce:animate-none` pada Loading Skeletons & Verifikasi `keywords`/`publishedTime` di `tests/portfolio.test.ts`**
+  - File terkait: `app/projects/loading.tsx`, `app/projects/[slug]/loading.tsx`, `app/about/loading.tsx`, `app/contact/loading.tsx`, `tests/portfolio.test.ts`
+  - Tambahkan `motion-reduce:animate-none` pada elemen `animate-pulse` di seluruh `loading.tsx`, serta verifikasi `keywords` dan `openGraph.publishedTime` dari `generateMetadata()` di `tests/portfolio.test.ts`.

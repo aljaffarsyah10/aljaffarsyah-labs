@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Terminal, Zap, Shield, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, GalleryHorizontalEnd, Terminal, Zap, Shield, Sparkles } from "lucide-react";
 import { getFeaturedProjects, getPublishedProjects } from "@/lib/projects";
 import type { PublicProjectCategory } from "@/types/project";
 import { ProjectCard } from "@/components/project/ProjectCard";
@@ -152,13 +152,22 @@ export default function HomePage() {
                 Featured Case Studies
               </h2>
             </div>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-foreground transition-all hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              View All Archive ({allProjectsCount})
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/projects?view=carousel"
+                className="inline-flex items-center gap-2 rounded-full border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-4 py-2.5 text-xs font-semibold tracking-wider uppercase text-indigo-700 dark:text-sky-200 transition-all hover:border-indigo-500/45 dark:hover:border-sky-400/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <GalleryHorizontalEnd className="h-3.5 w-3.5" />
+                Browse Carousel
+              </Link>
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-foreground transition-all hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                View All Archive ({allProjectsCount})
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
 
           <nav
