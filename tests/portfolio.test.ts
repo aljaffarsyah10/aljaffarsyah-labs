@@ -775,6 +775,41 @@ export async function runEndToEndVerification() {
     return "Verified Carousel ?slide=/P/Space, ProjectKeyboardNav prefetch, and Reset shortcut R";
   });
 
+  // 16. Deterministic Sitemap & Dialog ARIA Triggers
+  await recordTest("Deterministic Sitemap & Dialog ARIA Triggers", "SEO & Accessibility", async () => {
+    const firstMap = sitemap();
+    await new Promise((resolve) => setTimeout(resolve, 15));
+    const secondMap = sitemap();
+
+    const firstMod = firstMap[0]?.lastModified;
+    const secondMod = secondMap[0]?.lastModified;
+    assert(
+      firstMod instanceof Date && secondMod instanceof Date && firstMod.getTime() === secondMod.getTime(),
+      "sitemap() static route lastModified must be deterministic across invocations"
+    );
+
+    for (const relPath of [
+      "components/shared/CommandPalette.tsx",
+      "components/shared/KeyboardShortcutsModal.tsx",
+      "components/project/ScreenshotLightbox.tsx",
+    ]) {
+      const src = fs.readFileSync(path.join(process.cwd(), relPath), "utf-8");
+      assert(src.includes('aria-haspopup="dialog"'), `${relPath} must set aria-haspopup="dialog"`);
+      assert(src.includes("aria-expanded="), `${relPath} must set aria-expanded`);
+    }
+
+    const detailSrc = fs.readFileSync(
+      path.join(process.cwd(), "app", "projects", "[slug]", "page.tsx"),
+      "utf-8"
+    );
+    assert(
+      detailSrc.includes('id="visual-gallery"') && detailSrc.includes('href="#visual-gallery"'),
+      "Project detail page must include #visual-gallery section and quick-jump pill"
+    );
+
+    return "Verified deterministic sitemap lastModified, dialog ARIA triggers, and #visual-gallery pill";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

@@ -105,6 +105,8 @@ export function ScreenshotLightbox({
           type="button"
           onClick={handleOpen}
           aria-label={`Zoom screenshot: ${alt}`}
+          aria-haspopup="dialog"
+          aria-expanded={isOpen}
           className="group relative block w-full overflow-hidden rounded-3xl border border-border bg-slate-900/95 dark:bg-zinc-950 shadow-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <div className="relative aspect-video max-h-[640px] w-full p-2 sm:p-4">

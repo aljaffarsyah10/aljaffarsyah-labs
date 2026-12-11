@@ -272,6 +272,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             aria-label="Case study sections"
             className="print:hidden flex flex-wrap items-center gap-2 pt-2"
           >
+            {project.gallery && project.gallery.length > 0 && (
+              <a
+                href="#visual-gallery"
+                className="rounded-full border border-border bg-card/70 px-3.5 py-1 font-mono text-[11px] text-muted-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Visual Gallery
+              </a>
+            )}
             <a
               href="#problem-solution"
               className="rounded-full border border-border bg-card/70 px-3.5 py-1 font-mono text-[11px] text-muted-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -319,7 +327,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* Multi-Screenshot Gallery (when available) */}
         {project.gallery && project.gallery.length > 0 && (
-          <section className="space-y-6">
+          <section id="visual-gallery" className="scroll-mt-24 space-y-6">
             <h2 className="text-2xl font-bold text-foreground">
               Visual Gallery
             </h2>

@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (29/29 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (30/30 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -334,3 +334,17 @@
 - [x] **Verifikasi `ProjectCarousel` `?slide=`, `ProjectKeyboardNav` Prefetch & Shortcut `R` di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` yang memverifikasi dukungan `?slide=` & `P`/`Space` pada `ProjectCarousel`, pemanggilan `router.prefetch` di `ProjectKeyboardNav`, serta dokumentasi pintasan `R` di `KeyboardShortcutsModal`.
+
+---
+
+## Cycle 8 — Iteration 1 Improvements
+
+- [x] **Quick-Jump Pill `#visual-gallery` pada Detail Studi Kasus (`app/projects/[slug]/page.tsx`)**
+  - File terkait: `app/projects/[slug]/page.tsx`
+  - Tambahkan `id="visual-gallery"` + `scroll-mt-24` pada seksi *Visual Gallery* serta tautan pill `Visual Gallery` pada nav `"Case study sections"` saat proyek memiliki `gallery` screenshot.
+- [x] **ARIA `aria-haspopup="dialog"` & `aria-expanded` pada Trigger Modal (`CommandPalette`, `KeyboardShortcutsModal`, `ScreenshotLightbox`)**
+  - File terkait: `components/shared/CommandPalette.tsx`, `components/shared/KeyboardShortcutsModal.tsx`, `components/project/ScreenshotLightbox.tsx`
+  - Tambahkan `aria-haspopup="dialog"` dan `aria-expanded={open}` / `aria-expanded={isOpen}` pada tombol pemicu ketiga modal agar assistive technology mengetahui status terbuka/tertutup dialog.
+- [x] **Deterministic `lastModified` pada `app/sitemap.ts` & Verifikasi di `tests/portfolio.test.ts`**
+  - File terkait: `app/sitemap.ts`, `tests/portfolio.test.ts`
+  - Hitung `lastModified` rute statis di `app/sitemap.ts` dari tanggal `updatedAt || createdAt` terbaru pada `getPublishedProjects()` (alih-alih `new Date()`) agar output `sitemap.xml` deterministik antar build, dan verifikasi di `tests/portfolio.test.ts`.

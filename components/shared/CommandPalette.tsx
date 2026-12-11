@@ -216,6 +216,8 @@ export function CommandPalette({
           setOpen(true);
         }}
         aria-label="Open quick command palette (Ctrl+K)"
+        aria-haspopup="dialog"
+        aria-expanded={open}
         title="Quick Jump (Ctrl+K)"
         className={
           compact

@@ -85,6 +85,8 @@ export function KeyboardShortcutsModal() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open keyboard shortcuts (?)"
+        aria-haspopup="dialog"
+        aria-expanded={open}
         className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
       >
         <Keyboard className="h-3.5 w-3.5" />
