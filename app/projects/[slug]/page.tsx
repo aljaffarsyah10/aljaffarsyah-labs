@@ -100,6 +100,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     name: project.title,
     description: project.description,
     applicationCategory: project.category,
+    keywords: project.tags.join(", "),
+    datePublished: project.createdAt,
+    dateModified: project.updatedAt || project.createdAt,
     url: `${siteUrl}/projects/${project.slug}`,
     image: project.heroImage?.src ? `${siteUrl}${project.heroImage.src}` : undefined,
     author: {

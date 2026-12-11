@@ -6,6 +6,7 @@ import { trapDialogFocus } from "@/lib/focus-trap";
 
 const shortcuts = [
   { keys: ["Ctrl", "K"], description: "Open Quick Command Palette" },
+  { keys: ["T"], description: "Toggle Light / Dark theme" },
   { keys: ["/"], description: "Focus search input on Projects catalog" },
   { keys: ["V"], description: "Toggle Grid / Carousel view on Projects catalog" },
   { keys: ["R"], description: "Reset active filters on Projects catalog" },

@@ -914,6 +914,47 @@ export async function runEndToEndVerification() {
     return "Verified article OG keywords/timestamps, homepage carousel link, and 4 reduced-motion skeletons";
   });
 
+  // 20. ThemeToggle ARIA/Shortcut, ReadingProgressBar & SoftwareApplication JSON-LD
+  await recordTest("ThemeToggle, ReadingProgressBar & SoftwareApplication JSON-LD", "SEO & Accessibility", () => {
+    const themeSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "shared", "ThemeToggle.tsx"),
+      "utf-8"
+    );
+    assert(
+      themeSrc.includes("aria-pressed={isDark}") &&
+        themeSrc.includes('aria-keyshortcuts="t"'),
+      "ThemeToggle must include aria-pressed and aria-keyshortcuts=\"t\""
+    );
+
+    const shortcutsSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "shared", "KeyboardShortcutsModal.tsx"),
+      "utf-8"
+    );
+    assert(shortcutsSrc.includes('"T"'), 'KeyboardShortcutsModal must document "T" shortcut');
+
+    const progressSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ReadingProgressBar.tsx"),
+      "utf-8"
+    );
+    assert(
+      progressSrc.includes("motion-reduce:transition-none"),
+      "ReadingProgressBar must include motion-reduce:transition-none"
+    );
+
+    const detailSrc = fs.readFileSync(
+      path.join(process.cwd(), "app", "projects", "[slug]", "page.tsx"),
+      "utf-8"
+    );
+    assert(
+      detailSrc.includes("datePublished:") &&
+        detailSrc.includes("dateModified:") &&
+        detailSrc.includes("keywords:"),
+      "SoftwareApplication JSON-LD must include datePublished, dateModified, and keywords"
+    );
+
+    return "Verified ThemeToggle ARIA/T shortcut, ReadingProgressBar reduced-motion, and SoftwareApplication JSON-LD";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

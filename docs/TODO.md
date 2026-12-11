@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (33/33 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (34/34 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -390,3 +390,17 @@
 - [x] **Explicit `motion-reduce:animate-none` pada Loading Skeletons & Verifikasi `keywords`/`publishedTime` di `tests/portfolio.test.ts`**
   - File terkait: `app/projects/loading.tsx`, `app/projects/[slug]/loading.tsx`, `app/about/loading.tsx`, `app/contact/loading.tsx`, `tests/portfolio.test.ts`
   - Tambahkan `motion-reduce:animate-none` pada elemen `animate-pulse` di seluruh `loading.tsx`, serta verifikasi `keywords` dan `openGraph.publishedTime` dari `generateMetadata()` di `tests/portfolio.test.ts`.
+
+---
+
+## Cycle 8 — Iteration 5 Improvements
+
+- [x] **ARIA `aria-pressed` & Pintasan Keyboard `T` pada `ThemeToggle` (plus Dokumentasi di `KeyboardShortcutsModal`)**
+  - File terkait: `components/shared/ThemeToggle.tsx`, `components/shared/KeyboardShortcutsModal.tsx`
+  - Tambahkan `aria-pressed={isDark}` serta `aria-keyshortcuts="t"` pada `ThemeToggle`, dukung pintasan tombol `t` (saat tidak fokus di input/modal) untuk beralih tema Light/Dark, dan dokumentasikan `T` di `KeyboardShortcutsModal`.
+- [x] **Enrich `SoftwareApplication` JSON-LD (`keywords`, `datePublished`, `dateModified`) & `ReadingProgressBar` Reduced-Motion**
+  - File terkait: `app/projects/[slug]/page.tsx`, `components/project/ReadingProgressBar.tsx`
+  - Sertakan `keywords`, `datePublished`, dan `dateModified` pada `SoftwareApplication` JSON-LD di `/projects/[slug]`, serta tambahkan `motion-reduce:transition-none` pada `ReadingProgressBar`.
+- [x] **Verifikasi `ThemeToggle` `aria-pressed`, `ReadingProgressBar` & `SoftwareApplication` JSON-LD di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memastikan `ThemeToggle` menyertakan `aria-pressed`, `KeyboardShortcutsModal` mendokumentasikan `T`, `ReadingProgressBar` menyertakan `motion-reduce:transition-none`, dan `SoftwareApplication` JSON-LD menyertakan `datePublished` serta `keywords`.

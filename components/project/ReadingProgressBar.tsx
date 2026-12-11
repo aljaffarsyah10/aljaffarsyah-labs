@@ -33,7 +33,7 @@ export function ReadingProgressBar() {
       className="fixed top-20 left-0 right-0 z-40 h-0.5 bg-transparent pointer-events-none print:hidden"
     >
       <div
-        className="h-full bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500 transition-[width] duration-75"
+        className="h-full bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500 transition-[width] duration-75 motion-reduce:transition-none"
         style={{ width: `${progress}%` }}
       />
     </div>
