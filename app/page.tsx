@@ -59,7 +59,7 @@ export default function HomePage() {
       <section className="min-h-[85vh] flex items-center px-6 py-20 sm:px-8">
         <div className="mx-auto w-full max-w-5xl space-y-8">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-indigo-500/25 dark:border-sky-400/25 bg-indigo-500/10 dark:bg-sky-400/10 px-4 py-2 text-xs font-medium tracking-wide text-indigo-700 dark:text-sky-200 backdrop-blur-md shadow-sm">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none" />
             <span>Open for SaaS Engineering &amp; Strategic Collaborations</span>
           </div>
 

@@ -997,6 +997,40 @@ export async function runEndToEndVerification() {
     return `Verified ContactPage JSON-LD, Navbar drawer reset, and monotonic order (1..${prevOrder})`;
   });
 
+  // 22. Footer Dynamic Count, Reduced-Motion Dots & Tech Counts
+  await recordTest("Footer Dynamic Count, Reduced-Motion Dots & Tech Counts", "Data & Accessibility", () => {
+    const footerSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "layout", "footer.tsx"),
+      "utf-8"
+    );
+    assert(
+      footerSrc.includes("getPublishedProjects().length") &&
+        footerSrc.includes("print:hidden") &&
+        footerSrc.includes("motion-reduce:animate-none"),
+      "Footer must use dynamic project count, print:hidden, and motion-reduce:animate-none"
+    );
+
+    const homeSrc = fs.readFileSync(
+      path.join(process.cwd(), "app", "page.tsx"),
+      "utf-8"
+    );
+    assert(
+      homeSrc.includes("motion-reduce:animate-none"),
+      "Homepage status dot must include motion-reduce:animate-none"
+    );
+
+    const published = getPublishedProjects();
+    for (const p of published) {
+      const totalTech = p.techStack.reduce((sum, g) => sum + g.items.length, 0);
+      assert(
+        totalTech >= 3,
+        `Project ${p.slug} must have at least 3 techStack items, got ${totalTech}`
+      );
+    }
+
+    return `Verified Footer dynamic count, reduced-motion dots, and >= 3 techStack items across ${published.length} projects`;
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

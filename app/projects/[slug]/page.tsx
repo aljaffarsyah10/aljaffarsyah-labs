@@ -92,6 +92,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     ...(project.gallery ?? []),
   ];
   const heroOffset = project.heroImage?.src ? 1 : 0;
+  const totalTechCount = project.techStack.reduce(
+    (sum, group) => sum + group.items.length,
+    0
+  );
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aljaffarsyah.com";
   const structuredData = {
@@ -226,6 +230,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             )}
             <span className="inline-flex items-center rounded-full border border-border bg-card/80 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground">
               {project.category}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-border bg-card/80 px-4 py-1.5 font-mono text-xs text-muted-foreground">
+              {project.highlights.length} highlights · {totalTechCount} technologies
             </span>
           </div>
 

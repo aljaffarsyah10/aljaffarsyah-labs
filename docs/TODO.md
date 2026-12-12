@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (35/35 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (36/36 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -418,3 +418,17 @@
 - [x] **Verifikasi `ContactPage` JSON-LD, `Navbar` Drawer Reset & `lib/projects.ts` Edge Cases di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi `ContactPage` JSON-LD di `app/contact/page.tsx`, reset drawer mobile di `Navbar`, serta edge case `getProjectBySlug("")` dan urutan `order` proyek yang monotonik.
+
+---
+
+## Cycle 9 — Iteration 2 Improvements
+
+- [x] **Dynamic Project Count, `print:hidden` & `motion-reduce:animate-none` pada `Footer` dan Status Badge Beranda**
+  - File terkait: `components/layout/footer.tsx`, `app/page.tsx`
+  - Ganti angka statis `"16"` di `Footer` dengan `getPublishedProjects().length`, tambahkan `print:hidden` pada `<footer>`, serta tambahkan `motion-reduce:animate-none` pada titik status `animate-pulse` di `Footer` dan `app/page.tsx`.
+- [x] **Pill Ringkasan `Highlights & Tech Count` pada Header Detail Studi Kasus (`app/projects/[slug]/page.tsx`)**
+  - File terkait: `app/projects/[slug]/page.tsx`
+  - Tampilkan pill ringkas yang dihitung langsung dari data nyata (`{highlights.length} highlights · {totalTechCount} technologies`) di baris badge metadata `/projects/[slug]` untuk memberi gambaran cepat cakupan studi kasus.
+- [x] **Verifikasi `Footer` Dynamic Count, `motion-reduce:animate-none` Status Dots & Tech/Highlight Counts di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memastikan `Footer` memakai `getPublishedProjects().length` dan `print:hidden`, titik status beranda/footer menyertakan `motion-reduce:animate-none`, serta setiap proyek memiliki total item `techStack` >= 3.
