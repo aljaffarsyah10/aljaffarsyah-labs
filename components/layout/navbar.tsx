@@ -31,7 +31,9 @@ interface NavbarProps {
 export function Navbar({ projects = [] }: NavbarProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+  const [openPathname, setOpenPathname] = useState<string | null>(null);
+  const isOpen = openPathname === pathname;
+  const setIsOpen = (next: boolean) => setOpenPathname(next ? pathname : null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -42,7 +44,7 @@ export function Navbar({ projects = [] }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`print:hidden fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? "bg-background/85 border-b border-border shadow-lg shadow-slate-950/5 dark:shadow-black/40 backdrop-blur-xl"
           : "bg-background/60 border-b border-border/50 backdrop-blur-md"
@@ -105,6 +107,7 @@ export function Navbar({ projects = [] }: NavbarProps) {
               <button
                 type="button"
                 aria-label="Open menu"
+                aria-expanded={isOpen}
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Menu className="h-6 w-6" />

@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (34/34 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (35/35 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -404,3 +404,17 @@
 - [x] **Verifikasi `ThemeToggle` `aria-pressed`, `ReadingProgressBar` & `SoftwareApplication` JSON-LD di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memastikan `ThemeToggle` menyertakan `aria-pressed`, `KeyboardShortcutsModal` mendokumentasikan `T`, `ReadingProgressBar` menyertakan `motion-reduce:transition-none`, dan `SoftwareApplication` JSON-LD menyertakan `datePublished` serta `keywords`.
+
+---
+
+## Cycle 9 — Iteration 1 Improvements
+
+- [x] **Auto-Close Mobile Drawer pada Perubahan Route & `aria-expanded` di `Navbar`**
+  - File terkait: `components/layout/navbar.tsx`
+  - Tutup drawer mobile (`setIsOpen(false)`) otomatis saat `pathname` berubah (mis. navigasi back/forward atau lewat `CommandPalette`), serta tambahkan `aria-expanded={isOpen}` pada tombol menu mobile dan `print:hidden` pada `<header>`.
+- [x] **Schema.org `ContactPage` JSON-LD pada Halaman Kontak (`app/contact/page.tsx`)**
+  - File terkait: `app/contact/page.tsx`
+  - Tambahkan `<script type="application/ld+json">` bertipe `ContactPage` di `app/contact/page.tsx` agar seluruh rute utama (`/`, `/projects`, `/projects/[slug]`, `/about`, `/contact`) memiliki structured data Schema.org yang lengkap.
+- [x] **Verifikasi `ContactPage` JSON-LD, `Navbar` Drawer Reset & `lib/projects.ts` Edge Cases di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi `ContactPage` JSON-LD di `app/contact/page.tsx`, reset drawer mobile di `Navbar`, serta edge case `getProjectBySlug("")` dan urutan `order` proyek yang monotonik.

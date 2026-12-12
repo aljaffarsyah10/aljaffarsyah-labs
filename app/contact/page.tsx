@@ -27,8 +27,28 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aljaffarsyah.com";
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact | Aljaffarsyah Labs",
+    description:
+      "Get in touch with Aljaffarsyah Labs for project inquiries, software architecture, and collaboration.",
+    url: `${siteUrl}/contact`,
+    mainEntity: {
+      "@type": "Person",
+      name: "Aljaffarsyah",
+      email: "contact@aljaffarsyah.com",
+      url: siteUrl,
+    },
+  };
+
   return (
     <div className="relative min-h-screen pt-28 pb-20 overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 space-y-16">
         {/* Header */}
         <section className="space-y-4 max-w-2xl">

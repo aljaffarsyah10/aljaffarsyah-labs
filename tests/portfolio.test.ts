@@ -955,6 +955,48 @@ export async function runEndToEndVerification() {
     return "Verified ThemeToggle ARIA/T shortcut, ReadingProgressBar reduced-motion, and SoftwareApplication JSON-LD";
   });
 
+  // 21. ContactPage JSON-LD, Navbar Drawer & Project Order Invariants
+  await recordTest("ContactPage JSON-LD, Navbar Drawer & Order Invariants", "SEO & Reliability", () => {
+    const contactSrc = fs.readFileSync(
+      path.join(process.cwd(), "app", "contact", "page.tsx"),
+      "utf-8"
+    );
+    assert(
+      contactSrc.includes('"@type": "ContactPage"') &&
+        contactSrc.includes("application/ld+json"),
+      "app/contact/page.tsx must include ContactPage JSON-LD"
+    );
+
+    const navbarSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "layout", "navbar.tsx"),
+      "utf-8"
+    );
+    assert(
+      navbarSrc.includes("openPathname") &&
+        navbarSrc.includes("aria-expanded={isOpen}") &&
+        navbarSrc.includes("print:hidden"),
+      "Navbar must auto-close drawer on pathname change, set aria-expanded, and include print:hidden"
+    );
+
+    assert(
+      getProjectBySlug("") === undefined,
+      'getProjectBySlug("") must return undefined'
+    );
+    const published = getPublishedProjects();
+    let prevOrder = 0;
+    for (const p of published) {
+      assert(
+        typeof p.order === "number" && p.order > prevOrder,
+        `Project ${p.slug} order (${p.order}) must be strictly greater than ${prevOrder}`
+      );
+      if (typeof p.order === "number") {
+        prevOrder = p.order;
+      }
+    }
+
+    return `Verified ContactPage JSON-LD, Navbar drawer reset, and monotonic order (1..${prevOrder})`;
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");
