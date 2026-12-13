@@ -1031,6 +1031,41 @@ export async function runEndToEndVerification() {
     return `Verified Footer dynamic count, reduced-motion dots, and >= 3 techStack items across ${published.length} projects`;
   });
 
+  // 23. 404 Metadata, CommandPalette & Catalog Tooltips
+  await recordTest("404 Metadata, CommandPalette & Catalog Tooltips", "SEO & Accessibility", async () => {
+    const notFoundMod = await import("../app/not-found");
+    const robots = notFoundMod.metadata?.robots as { index?: boolean; follow?: boolean } | undefined;
+    assert(
+      notFoundMod.metadata?.title === "Page Not Found" &&
+        robots?.index === false &&
+        robots?.follow === true,
+      "app/not-found.tsx must export metadata with title 'Page Not Found' and robots { index: false, follow: true }"
+    );
+
+    const paletteSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "shared", "CommandPalette.tsx"),
+      "utf-8"
+    );
+    assert(
+      paletteSrc.includes('aria-keyshortcuts="Control+k Meta+k"') &&
+        paletteSrc.includes("overscroll-contain"),
+      "CommandPalette must include aria-keyshortcuts='Control+k Meta+k' and overscroll-contain"
+    );
+
+    const catalogSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ProjectsCatalogClient.tsx"),
+      "utf-8"
+    );
+    assert(
+      catalogSrc.includes('title="Grid view (V)"') &&
+        catalogSrc.includes('title="Carousel view (V)"') &&
+        catalogSrc.includes('title="Reset filters (R)"'),
+      "ProjectsCatalogClient must include shortcut title tooltips on Grid, Carousel, and Reset buttons"
+    );
+
+    return "Verified 404 noindex metadata, CommandPalette aria-keyshortcuts/overscroll-contain, and catalog shortcut tooltips";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

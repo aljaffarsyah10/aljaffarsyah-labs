@@ -330,6 +330,7 @@ export function ProjectsCatalogClient({
               <Button
                 variant="outline"
                 aria-keyshortcuts="r"
+                title="Reset filters (R)"
                 onClick={handleResetFilters}
                 className="rounded-2xl border-border bg-card/80 text-xs uppercase tracking-wider text-foreground hover:bg-muted h-12 px-4 focus-visible:ring-2 focus-visible:ring-ring"
               >
@@ -525,6 +526,7 @@ export function ProjectsCatalogClient({
               type="button"
               aria-pressed={viewMode === "grid"}
               aria-keyshortcuts="v"
+              title="Grid view (V)"
               onClick={() => updateViewMode("grid")}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 viewMode === "grid"
@@ -539,6 +541,7 @@ export function ProjectsCatalogClient({
               type="button"
               aria-pressed={viewMode === "carousel"}
               aria-keyshortcuts="v"
+              title="Carousel view (V)"
               onClick={() => updateViewMode("carousel")}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 viewMode === "carousel"

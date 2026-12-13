@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (36/36 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (37/37 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -432,3 +432,17 @@
 - [x] **Verifikasi `Footer` Dynamic Count, `motion-reduce:animate-none` Status Dots & Tech/Highlight Counts di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memastikan `Footer` memakai `getPublishedProjects().length` dan `print:hidden`, titik status beranda/footer menyertakan `motion-reduce:animate-none`, serta setiap proyek memiliki total item `techStack` >= 3.
+
+---
+
+## Cycle 9 — Iteration 3 Improvements
+
+- [x] **Tooltip Pintasan pada View Switcher/Reset (`ProjectsCatalogClient`) & `overscroll-contain` pada Modal**
+  - File terkait: `components/project/ProjectsCatalogClient.tsx`, `components/shared/CommandPalette.tsx`
+  - Tambahkan `title` petunjuk pintasan pada tombol `Grid` (`V`), `Carousel` (`V`), dan `Reset` (`R`) di `ProjectsCatalogClient`, serta tambahkan `aria-keyshortcuts="Control+k Meta+k"` pada trigger `CommandPalette` dan `overscroll-contain` pada daftar hasil yang dapat di-scroll.
+- [x] **Metadata `404` (`robots: { index: false, follow: true }`) pada `app/not-found.tsx`**
+  - File terkait: `app/not-found.tsx`
+  - Ekspor `metadata: Metadata` dengan `title: "Page Not Found"` dan `robots: { index: false, follow: true }` di `app/not-found.tsx` agar halaman 404 memiliki judul tab yang jelas dan tidak terindeks mesin pencari.
+- [x] **Verifikasi `not-found.tsx` Metadata, `CommandPalette` `aria-keyshortcuts` & `overscroll-contain` di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi `metadata` pada `app/not-found.tsx` (`robots.index === false`), `aria-keyshortcuts` dan `overscroll-contain` pada `CommandPalette`, serta tooltip pintasan di `ProjectsCatalogClient`.

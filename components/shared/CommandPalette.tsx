@@ -218,6 +218,7 @@ export function CommandPalette({
         aria-label="Open quick command palette (Ctrl+K)"
         aria-haspopup="dialog"
         aria-expanded={open}
+        aria-keyshortcuts="Control+k Meta+k"
         title="Quick Jump (Ctrl+K)"
         className={
           compact
@@ -285,7 +286,7 @@ export function CommandPalette({
               id="command-palette-listbox"
               role="listbox"
               aria-label="Command palette results"
-              className="max-h-[60vh] overflow-y-auto p-3 space-y-4"
+              className="max-h-[60vh] overflow-y-auto overscroll-contain p-3 space-y-4"
             >
               {/* Theme Action */}
               <div>

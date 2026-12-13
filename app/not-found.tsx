@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Compass } from "lucide-react";
 import type { PublicProjectCategory } from "@/types/project";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 const quickCategories: PublicProjectCategory[] = [
   "SaaS & Productivity",
