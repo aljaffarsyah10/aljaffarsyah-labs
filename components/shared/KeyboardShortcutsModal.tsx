@@ -88,6 +88,7 @@ export function KeyboardShortcutsModal() {
         aria-label="Open keyboard shortcuts (?)"
         aria-haspopup="dialog"
         aria-expanded={open}
+        aria-keyshortcuts="?"
         className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
       >
         <Keyboard className="h-3.5 w-3.5" />
@@ -108,7 +109,7 @@ export function KeyboardShortcutsModal() {
           <div
             ref={dialogRef}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md overflow-hidden rounded-3xl border border-border bg-background/95 p-6 shadow-2xl backdrop-blur-xl space-y-5"
+            className="w-full max-w-md max-h-[85vh] overflow-y-auto overscroll-contain rounded-3xl border border-border bg-background/95 p-6 shadow-2xl backdrop-blur-xl space-y-5"
           >
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">

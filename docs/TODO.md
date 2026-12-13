@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (37/37 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (38/38 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -446,3 +446,17 @@
 - [x] **Verifikasi `not-found.tsx` Metadata, `CommandPalette` `aria-keyshortcuts` & `overscroll-contain` di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi `metadata` pada `app/not-found.tsx` (`robots.index === false`), `aria-keyshortcuts` dan `overscroll-contain` pada `CommandPalette`, serta tooltip pintasan di `ProjectsCatalogClient`.
+
+---
+
+## Cycle 9 — Iteration 4 Improvements
+
+- [x] **Tautan `"View in Carousel"` Deep-Link pada Detail Studi Kasus (`app/projects/[slug]/page.tsx`)**
+  - File terkait: `app/projects/[slug]/page.tsx`
+  - Tambahkan tautan ringkas `"View in Carousel"` (`/projects?view=carousel&slide=${project.slug}`) pada baris navigasi kembali di `/projects/[slug]` agar pengunjung dapat langsung membuka proyek tersebut dalam mode Carousel.
+- [x] **`aria-keyshortcuts="?"` & `overscroll-contain` Responsif pada `KeyboardShortcutsModal` dan `ScreenshotLightbox`**
+  - File terkait: `components/shared/KeyboardShortcutsModal.tsx`, `components/project/ScreenshotLightbox.tsx`
+  - Tambahkan `aria-keyshortcuts="?"` pada tombol pemicu `KeyboardShortcutsModal` serta `max-h-[85vh] overflow-y-auto overscroll-contain` agar modal tetap nyaman di layar ponsel pendek tanpa scroll-chaining.
+- [x] **Verifikasi `View in Carousel` Deep-Link & `KeyboardShortcutsModal` A11y di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi tautan `/projects?view=carousel&slide=` pada `app/projects/[slug]/page.tsx` serta `aria-keyshortcuts="?"` dan `overscroll-contain` pada `KeyboardShortcutsModal`.

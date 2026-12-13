@@ -1066,6 +1066,40 @@ export async function runEndToEndVerification() {
     return "Verified 404 noindex metadata, CommandPalette aria-keyshortcuts/overscroll-contain, and catalog shortcut tooltips";
   });
 
+  // 24. View in Carousel Deep-Link & KeyboardShortcutsModal A11y
+  await recordTest("View in Carousel Deep-Link & KeyboardShortcutsModal A11y", "Navigation & Accessibility", () => {
+    const detailSrc = fs.readFileSync(
+      path.join(process.cwd(), "app", "projects", "[slug]", "page.tsx"),
+      "utf-8"
+    );
+    assert(
+      detailSrc.includes("/projects?view=carousel&slide=") &&
+        detailSrc.includes("View in Carousel"),
+      "app/projects/[slug]/page.tsx must include View in Carousel deep-link"
+    );
+
+    const shortcutsSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "shared", "KeyboardShortcutsModal.tsx"),
+      "utf-8"
+    );
+    assert(
+      shortcutsSrc.includes('aria-keyshortcuts="?"') &&
+        shortcutsSrc.includes("overscroll-contain"),
+      "KeyboardShortcutsModal must include aria-keyshortcuts='?' and overscroll-contain"
+    );
+
+    const lightboxSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ScreenshotLightbox.tsx"),
+      "utf-8"
+    );
+    assert(
+      lightboxSrc.includes("overscroll-contain"),
+      "ScreenshotLightbox must include overscroll-contain"
+    );
+
+    return "Verified View in Carousel deep-link, KeyboardShortcutsModal aria-keyshortcuts='?', and modal overscroll-contain";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

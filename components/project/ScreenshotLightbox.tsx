@@ -154,7 +154,7 @@ export function ScreenshotLightbox({
           <div
             ref={dialogRef}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-6xl rounded-3xl border border-white/15 bg-zinc-950 p-3 sm:p-6 shadow-2xl"
+            className="relative w-full max-w-6xl max-h-[85vh] overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-zinc-950 p-3 sm:p-6 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between gap-4 px-1">
               <div className="flex items-center gap-3 min-w-0">

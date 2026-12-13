@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronRight,
+  GalleryHorizontalEnd,
+} from "lucide-react";
 import {
   getAllPublishedProjectSlugs,
   getProjectBySlug,
@@ -210,13 +216,23 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </ol>
         </nav>
 
-        <Link
-          href="/projects"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to all projects
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to all projects
+          </Link>
+
+          <Link
+            href={`/projects?view=carousel&slide=${project.slug}`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-3 py-1 font-mono text-[11px] text-muted-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring print:hidden"
+          >
+            <GalleryHorizontalEnd className="h-3.5 w-3.5" />
+            <span>View in Carousel</span>
+          </Link>
+        </div>
       </div>
 
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 space-y-16">
