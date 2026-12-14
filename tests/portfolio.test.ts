@@ -1100,6 +1100,32 @@ export async function runEndToEndVerification() {
     return "Verified View in Carousel deep-link, KeyboardShortcutsModal aria-keyshortcuts='?', and modal overscroll-contain";
   });
 
+  // 25. ProjectCarousel ARIA Controls & Prev/Next Keyshortcuts
+  await recordTest("ProjectCarousel ARIA Controls & Prev/Next Keyshortcuts", "Accessibility & Navigation", () => {
+    const carouselSrc = fs.readFileSync(
+      path.join(process.cwd(), "components", "project", "ProjectCarousel.tsx"),
+      "utf-8"
+    );
+    assert(
+      carouselSrc.includes("aria-pressed={isPlaying}") &&
+        carouselSrc.includes('aria-keyshortcuts="p Space"') &&
+        carouselSrc.includes('aria-live="polite"'),
+      "ProjectCarousel must include aria-pressed={isPlaying}, aria-keyshortcuts='p Space', and aria-live='polite'"
+    );
+
+    const detailSrc = fs.readFileSync(
+      path.join(process.cwd(), "app", "projects", "[slug]", "page.tsx"),
+      "utf-8"
+    );
+    assert(
+      detailSrc.includes('aria-keyshortcuts="["') &&
+        detailSrc.includes('aria-keyshortcuts="]"'),
+      "app/projects/[slug]/page.tsx must include aria-keyshortcuts='[' and ']' on Prev/Next navigation cards"
+    );
+
+    return "Verified ProjectCarousel ARIA controls/live region and Prev/Next aria-keyshortcuts";
+  });
+
   // Print Summary Table
   console.log("\n=======================================================");
   console.log("         PUBLIC PORTFOLIO VERIFICATION REPORT          ");

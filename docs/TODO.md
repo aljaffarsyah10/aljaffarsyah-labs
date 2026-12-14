@@ -10,7 +10,7 @@
 |---|---|---|
 | Linting | `npm run lint` | **PASS** (0 error, 0 warning) |
 | TypeScript | `npx tsc --noEmit` | **PASS** (0 error) |
-| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (38/38 skenario lulus) |
+| Automated Suite | `npm test` (`tests/portfolio.test.ts`) | **PASS** (39/39 skenario lulus) |
 | Production Build | `npm run build` | **PASS** (48/48 static/SSG routes) |
 
 ---
@@ -460,3 +460,17 @@
 - [x] **Verifikasi `View in Carousel` Deep-Link & `KeyboardShortcutsModal` A11y di `tests/portfolio.test.ts`**
   - File terkait: `tests/portfolio.test.ts`
   - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi tautan `/projects?view=carousel&slide=` pada `app/projects/[slug]/page.tsx` serta `aria-keyshortcuts="?"` dan `overscroll-contain` pada `KeyboardShortcutsModal`.
+
+---
+
+## Cycle 9 — Iteration 5 Improvements
+
+- [x] **ARIA `aria-pressed`, `aria-keyshortcuts` & `aria-live` Copy Feedback pada `ProjectCarousel`**
+  - File terkait: `components/project/ProjectCarousel.tsx`
+  - Tambahkan `<span className="sr-only" aria-live="polite">` pada tombol `Copy Slide Link` di `ProjectCarousel`, serta tambahkan `aria-pressed={isPlaying}` dan `aria-keyshortcuts="p Space"` pada tombol Play/Pause auto-advance.
+- [x] **ARIA `aria-keyshortcuts="["` & `aria-keyshortcuts="]"` pada Kartu Navigasi Prev/Next (`app/projects/[slug]/page.tsx`)**
+  - File terkait: `app/projects/[slug]/page.tsx`
+  - Tambahkan `aria-keyshortcuts="["` pada kartu tautan *Previous Project* dan `aria-keyshortcuts="]"` pada kartu tautan *Next Project* di `/projects/[slug]` agar pembaca layar mengumumkan pintasan navigasinya.
+- [x] **Verifikasi `ProjectCarousel` ARIA Controls & Prev/Next `aria-keyshortcuts` di `tests/portfolio.test.ts`**
+  - File terkait: `tests/portfolio.test.ts`
+  - Tambahkan skenario uji di `tests/portfolio.test.ts` untuk memverifikasi `aria-pressed={isPlaying}`, `aria-keyshortcuts="p Space"`, dan `aria-live="polite"` pada `ProjectCarousel`, serta `aria-keyshortcuts="["` / `"]"` pada `app/projects/[slug]/page.tsx`.

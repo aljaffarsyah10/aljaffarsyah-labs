@@ -192,6 +192,9 @@ export function ProjectCarousel({
                 <span className="hidden sm:inline">Copy Slide Link</span>
               </>
             )}
+            <span className="sr-only" aria-live="polite">
+              {copiedSlide ? "Slide link copied to clipboard" : ""}
+            </span>
           </button>
 
           {total > 1 && (
@@ -199,6 +202,8 @@ export function ProjectCarousel({
               type="button"
               onClick={() => setIsPlaying((prev) => !prev)}
               aria-label={isPlaying ? "Pause auto-advance" : "Play auto-advance"}
+              aria-pressed={isPlaying}
+              aria-keyshortcuts="p Space"
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card/80 px-3.5 font-mono text-xs text-foreground transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {isPlaying ? (

@@ -502,6 +502,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {previousProject ? (
               <Link
                 href={`/projects/${previousProject.slug}`}
+                aria-keyshortcuts="["
                 className="group glass-card flex flex-col justify-between rounded-3xl border border-border p-6 transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground group-hover:text-foreground">
@@ -524,6 +525,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {nextProject && (
               <Link
                 href={`/projects/${nextProject.slug}`}
+                aria-keyshortcuts="]"
                 className="group glass-card flex flex-col items-end justify-between rounded-3xl border border-border p-6 text-right transition hover:border-indigo-500/40 dark:hover:border-sky-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground group-hover:text-foreground">
